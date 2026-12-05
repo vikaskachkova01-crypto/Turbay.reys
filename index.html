@@ -410,7 +410,7 @@
 
         .tabs {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 8px;
             margin-bottom: 20px;
         }
@@ -555,6 +555,32 @@
                 </table>
             </div>
         </div>
+
+        <div class="card">
+            <h2>Написать диспетчеру</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+                Если заметили неточность в рейсах или нужно передать информацию диспетчеру, оставьте сообщение.
+            </p>
+            <div id="driverMsgSuccess" class="save-toast hidden"></div>
+            <div id="driverMsgError" class="error-alert hidden"></div>
+            <form onsubmit="sendDriverMessage(event)">
+                <div class="row">
+                    <div class="form-group">
+                        <label>Табельный номер</label>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgTabelInput" placeholder="Например: 1045" oninput="enforceDigitsOnly(this)">
+                    </div>
+                    <div class="form-group">
+                        <label>Гаражный номер самосвала</label>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgGarageInput" placeholder="Например: 052" oninput="enforceDigitsOnly(this)">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Сообщение *</label>
+                    <textarea id="msgTextInput" required placeholder="Напишите ваше сообщение..."></textarea>
+                </div>
+                <button type="submit">Отправить сообщение</button>
+            </form>
+        </div>
     </div>
 
     <!-- ==================== КАБИНЕТ ДИСПЕТЧЕРА ==================== -->
@@ -564,6 +590,7 @@
             <button class="tab-btn" id="tabDriversBtn" onclick="switchAdminTab('drivers')">👥 База водителей</button>
             <button class="tab-btn" id="tabGaragesBtn" onclick="switchAdminTab('garages')">🚜 База самосвалов</button>
             <button class="tab-btn" id="tabHistoryBtn" onclick="switchAdminTab('history')">📋 Журнал рейсов</button>
+            <button class="tab-btn" id="tabMessagesBtn" onclick="switchAdminTab('messages')">💬 Сообщения</button>
         </div>
 
         <div id="adminAddTab" class="card">
@@ -725,6 +752,14 @@
                 </table>
             </div>
         </div>
+
+        <div id="adminMessagesTab" class="card hidden">
+            <h2>Сообщения от водителей</h2>
+            <div class="stats-bar">
+                <span>Всего сообщений: <strong id="adminMessagesCount">0</strong></span>
+            </div>
+            <div id="adminMessagesList"></div>
+        </div>
     </div>
 
 </div>
@@ -838,6 +873,7 @@
         tabel: normalizeCode(item.tabel),
         garage: normalizeCode(item.garage)
     }));
+    let driverMessages = safeJsonParse('dump_driver_messages', []) || [];
     let adminAccount = safeJsonParse('dump_admin_acc_v2', null);
     let queueDrafts = {};
 
@@ -862,6 +898,12 @@
         if (el) el.textContent = text;
     }
 
+    function updateMessagesTabBadge() {
+        const btn = document.getElementById('tabMessagesBtn');
+        if (!btn) return;
+        btn.textContent = driverMessages.length ? `💬 Сообщения (${driverMessages.length})` : '💬 Сообщения';
+    }
+
     async function pushToCloud() {
         if (!hasCloudDb()) return;
         try {
@@ -870,6 +912,7 @@
                 garagesMap,
                 garagesOrder,
                 tripsLog,
+                driverMessages,
                 updatedAt: Date.now()
             });
             updateSyncBadge('Облако: синхронизировано');
@@ -901,7 +944,11 @@
                             garage: normalizeCode(item.garage)
                         }));
                     }
+                    if (Array.isArray(data.driverMessages)) {
+                        driverMessages = data.driverMessages;
+                    }
                     saveLocalOnly();
+                    updateMessagesTabBadge();
                     updateSyncBadge('Облако: актуально');
                     if (document.getElementById('driverResultsSection') && !document.getElementById('driverResultsSection').classList.contains('hidden')) {
                         renderDriverTable();
@@ -911,6 +958,7 @@
                         renderDriversBaseTable();
                         renderGaragesBaseTable();
                         renderAdminTable();
+                        renderAdminMessages();
                     }
                 }
             } else {
@@ -928,6 +976,7 @@
         try { localStorage.setItem('dump_garages_map', JSON.stringify(garagesMap)); } catch (e) {}
         try { localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder)); } catch (e) {}
         try { localStorage.setItem('dump_trips_log', JSON.stringify(tripsLog)); } catch (e) {}
+        try { localStorage.setItem('dump_driver_messages', JSON.stringify(driverMessages)); } catch (e) {}
     }
 
     function saveData() {
@@ -1096,6 +1145,7 @@
         document.getElementById('homeHeaderBtn').classList.remove('hidden');
         document.getElementById('logoutHeaderBtn').classList.remove('hidden');
 
+        updateMessagesTabBadge();
         switchAdminTab('add');
         switchEntryMode('queue');
     }
@@ -1120,7 +1170,7 @@
 
     function switchAdminTab(tab) {
         if (!requireAdminAuth()) return;
-        ['add', 'drivers', 'garages', 'history'].forEach(t => {
+        ['add', 'drivers', 'garages', 'history', 'messages'].forEach(t => {
             document.getElementById(`admin${t[0].toUpperCase() + t.slice(1)}Tab`).classList.add('hidden');
             document.getElementById(`tab${t[0].toUpperCase() + t.slice(1)}Btn`).classList.remove('active');
         });
@@ -1131,6 +1181,100 @@
         if (tab === 'drivers') renderDriversBaseTable();
         if (tab === 'garages') renderGaragesBaseTable();
         if (tab === 'history') renderAdminTable();
+        if (tab === 'messages') renderAdminMessages();
+    }
+
+    async function sendDriverMessage(e) {
+        e.preventDefault();
+        const tEl = document.getElementById('msgTabelInput');
+        const gEl = document.getElementById('msgGarageInput');
+        const txtEl = document.getElementById('msgTextInput');
+        const okBox = document.getElementById('driverMsgSuccess');
+        const errBox = document.getElementById('driverMsgError');
+
+        okBox.classList.add('hidden');
+        errBox.classList.add('hidden');
+
+        enforceDigitsOnly(tEl);
+        enforceDigitsOnly(gEl);
+
+        const tabel = normalizeCode(tEl.value.trim());
+        const garage = normalizeCode(gEl.value.trim());
+        const text = txtEl.value.trim();
+
+        if (!tabel && !garage) {
+            errBox.textContent = 'Укажите табельный номер или гаражный номер самосвала.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+        if (!text) {
+            errBox.textContent = 'Введите текст сообщения.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        await pullFromCloud();
+
+        driverMessages.unshift({
+            id: Date.now() + Math.floor(Math.random() * 10000),
+            tabel,
+            garage,
+            driverName: tabel && driversMap[tabel] ? driversMap[tabel] : '',
+            text,
+            createdAt: getNowFormatted()
+        });
+
+        saveData();
+        updateMessagesTabBadge();
+
+        tEl.value = '';
+        gEl.value = '';
+        txtEl.value = '';
+        okBox.textContent = '✓ Сообщение отправлено диспетчеру.';
+        okBox.classList.remove('hidden');
+    }
+
+    function deleteDriverMessage(id) {
+        if (!requireAdminAuth()) return;
+        if (!confirm('Удалить сообщение?')) return;
+        driverMessages = driverMessages.filter(m => m.id !== id);
+        saveData();
+        updateMessagesTabBadge();
+        renderAdminMessages();
+    }
+
+    function renderAdminMessages() {
+        const listEl = document.getElementById('adminMessagesList');
+        const countEl = document.getElementById('adminMessagesCount');
+        if (!listEl || !countEl) return;
+
+        countEl.textContent = driverMessages.length;
+        updateMessagesTabBadge();
+
+        if (!driverMessages.length) {
+            listEl.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:15px;">Сообщений пока нет</div>';
+            return;
+        }
+
+        listEl.innerHTML = driverMessages.map(m => {
+            const normT = normalizeCode(m.tabel);
+            const normG = normalizeCode(m.garage);
+            const name = m.driverName || (normT && driversMap[normT]) || '';
+            const who = [
+                normT ? `Табель №${escapeHtml(normT)}${name ? ` (${escapeHtml(name)})` : ''}` : '',
+                normG ? `Гар. №${escapeHtml(normG)}` : ''
+            ].filter(Boolean).join(' • ');
+
+            return `
+                <div class="audit-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                    <div style="flex:1;">
+                        <div style="margin-bottom:4px;"><strong>${who || 'Водитель'}</strong> <span style="color:var(--text-muted);font-size:0.8rem;">— ${escapeHtml(m.createdAt || '')}</span></div>
+                        <div style="white-space:pre-line;color:var(--text);">${escapeHtml(m.text)}</div>
+                    </div>
+                    <button class="danger" onclick="deleteDriverMessage(${m.id})">Удалить</button>
+                </div>
+            `;
+        }).join('');
     }
 
     function registerDriverInBase(e) {
@@ -1629,6 +1773,8 @@
     window.handleAuth = handleAuth;
     window.switchEntryMode = switchEntryMode;
     window.switchAdminTab = switchAdminTab;
+    window.sendDriverMessage = sendDriverMessage;
+    window.deleteDriverMessage = deleteDriverMessage;
     window.registerDriverInBase = registerDriverInBase;
     window.deleteDriverFromBase = deleteDriverFromBase;
     window.registerGarageInBase = registerGarageInBase;
@@ -1656,6 +1802,7 @@
 
     normalizeGaragesOrder();
     setInitialDates();
+    updateMessagesTabBadge();
     goToHomePage();
     pullFromCloud();
 
