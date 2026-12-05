@@ -30,13 +30,13 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.5;
-            padding-bottom: 40px;
+            padding-bottom: 48px;
         }
 
         header {
             background-color: var(--card);
             border-bottom: 1px solid var(--border);
-            padding: 15px 20px;
+            padding: 14px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -49,7 +49,7 @@
 
         .logo {
             font-weight: 800;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: var(--primary);
             display: flex;
             align-items: center;
@@ -62,12 +62,12 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .user-pill {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             background: rgba(34, 197, 94, 0.14);
             color: var(--success);
             border: 1px solid rgba(34, 197, 94, 0.4);
@@ -77,57 +77,69 @@
         }
 
         .container {
-            max-width: 1040px;
-            margin: 20px auto;
-            padding: 0 15px;
+            max-width: 1060px;
+            margin: 18px auto;
+            padding: 0 14px;
         }
 
         .card {
             background-color: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.22);
         }
 
         h2 {
-            font-size: 1.2rem;
-            margin-bottom: 15px;
+            font-size: 1.18rem;
+            margin-bottom: 12px;
             color: var(--text);
         }
 
+        .shortcut-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
         .form-group {
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         label {
             display: block;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
             margin-bottom: 5px;
         }
 
         input, select, textarea {
             width: 100%;
-            padding: 12px;
+            padding: 11px 12px;
             border-radius: 8px;
             border: 1px solid var(--border);
             background-color: var(--bg);
             color: var(--text);
-            font-size: 1rem;
+            font-size: 0.98rem;
             outline: none;
             font-family: inherit;
+            transition: border-color 0.15s, background-color 0.15s;
         }
 
         input.compact-input {
             padding: 9px 10px;
             font-size: 0.92rem;
+            min-height: 40px;
         }
 
         input.input-invalid {
             border-color: var(--danger) !important;
-            background-color: rgba(239, 68, 68, 0.12);
+            background-color: rgba(239, 68, 68, 0.14) !important;
+        }
+
+        input.input-ok {
+            border-color: rgba(34, 197, 94, 0.55);
         }
 
         input[readonly] {
@@ -172,6 +184,7 @@
 
         @media (max-width: 600px) {
             .row, .row-3, .filter-grid { grid-template-columns: 1fr; }
+            .card { padding: 15px; }
         }
 
         button {
@@ -179,12 +192,13 @@
             color: #000;
             font-weight: 700;
             border: none;
-            padding: 12px 18px;
+            padding: 12px 16px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 0.95rem;
-            transition: 0.2s;
+            font-size: 0.94rem;
+            transition: 0.18s;
             width: 100%;
+            touch-action: manipulation;
         }
 
         button:hover { background-color: var(--primary-hover); }
@@ -194,11 +208,28 @@
             border: 1px solid var(--border);
             color: var(--text);
             width: auto;
-            padding: 8px 14px;
-            font-size: 0.85rem;
+            padding: 8px 13px;
+            font-size: 0.84rem;
         }
 
         button.secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        button.step-btn {
+            background-color: rgba(148, 163, 184, 0.16);
+            color: var(--text);
+            border: 1px solid var(--border);
+            width: 34px;
+            height: 34px;
+            padding: 0;
+            font-size: 1rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        button.step-btn:hover {
             border-color: var(--primary);
             color: var(--primary);
         }
@@ -207,8 +238,8 @@
             background-color: rgba(148, 163, 184, 0.14);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 5px 9px;
-            font-size: 0.8rem;
+            padding: 6px 10px;
+            font-size: 0.82rem;
             width: auto;
             margin-right: 4px;
             margin-bottom: 4px;
@@ -219,7 +250,7 @@
             color: var(--info);
             border: 1px solid var(--info);
             padding: 6px 10px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             width: auto;
             margin-right: 5px;
             margin-bottom: 4px;
@@ -230,7 +261,7 @@
             color: var(--warning);
             border: 1px solid var(--warning);
             padding: 6px 10px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             width: auto;
             margin-right: 5px;
             margin-bottom: 4px;
@@ -241,22 +272,16 @@
             color: var(--danger);
             border: 1px solid var(--danger);
             padding: 6px 10px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             width: auto;
             margin-bottom: 4px;
-        }
-
-        .form-actions {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 10px;
         }
 
         .mode-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 18px;
+            gap: 8px;
+            margin-bottom: 16px;
             background: var(--bg);
             padding: 6px;
             border-radius: 10px;
@@ -282,10 +307,15 @@
             gap: 12px;
             align-items: end;
             background: var(--bg);
-            padding: 14px;
+            padding: 13px;
             border-radius: 10px;
             border: 1px solid var(--border);
-            margin-bottom: 15px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .queue-toolbar { grid-template-columns: 1fr; }
+            .queue-toolbar button.secondary { width: 100%; }
         }
 
         .queue-pos-badge {
@@ -307,10 +337,10 @@
             background: rgba(34, 197, 94, 0.15);
             border: 1px solid rgba(34, 197, 94, 0.5);
             color: var(--success);
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: 8px;
             font-size: 0.88rem;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             font-weight: 600;
             white-space: pre-line;
         }
@@ -321,8 +351,8 @@
             color: #fca5a5;
             padding: 12px 14px;
             border-radius: 8px;
-            font-size: 0.9rem;
-            margin-bottom: 15px;
+            font-size: 0.89rem;
+            margin-bottom: 14px;
             font-weight: 600;
             line-height: 1.45;
             white-space: pre-line;
@@ -332,9 +362,9 @@
             background: rgba(234, 179, 8, 0.12);
             border: 1px solid rgba(234, 179, 8, 0.55);
             color: #fde047;
-            padding: 10px 14px;
+            padding: 10px 13px;
             border-radius: 8px;
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             margin-bottom: 12px;
             font-weight: 600;
         }
@@ -343,6 +373,10 @@
             background-color: rgba(234, 179, 8, 0.12) !important;
             border-top: 1px solid rgba(234, 179, 8, 0.45);
             border-bottom: 1px solid rgba(234, 179, 8, 0.45);
+        }
+
+        tr.row-error td {
+            background-color: rgba(239, 68, 68, 0.09) !important;
         }
 
         .driver-badge {
@@ -365,34 +399,36 @@
             flex-wrap: wrap;
             gap: 10px;
             background: var(--bg);
-            padding: 12px 15px;
+            padding: 11px 14px;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             border: 1px solid var(--border);
         }
 
         .stats-bar span strong {
             color: var(--primary);
-            font-size: 1.1rem;
+            font-size: 1.08rem;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
+            margin-top: 8px;
+            min-width: 560px;
         }
 
         th, td {
             text-align: left;
-            padding: 12px 10px;
+            padding: 10px 9px;
             border-bottom: 1px solid var(--border);
-            font-size: 0.9rem;
-            vertical-align: top;
+            font-size: 0.89rem;
+            vertical-align: middle;
         }
 
         th {
             color: var(--text-muted);
             font-weight: 600;
+            font-size: 0.82rem;
         }
 
         .shift-day { color: #fbbf24; font-weight: 600; }
@@ -403,10 +439,31 @@
             background: rgba(234, 179, 8, 0.14);
             border: 1px solid rgba(234, 179, 8, 0.45);
             color: #fde047;
-            padding: 4px 11px;
+            padding: 4px 10px;
             border-radius: 8px;
-            font-size: 1.08rem;
+            font-size: 1rem;
             font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .sub-note {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .sub-note-warn {
+            font-size: 0.76rem;
+            color: #fbbf24;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .sub-note-err {
+            font-size: 0.76rem;
+            color: #fca5a5;
+            font-weight: 600;
+            margin-top: 2px;
         }
 
         .edited-badge {
@@ -421,27 +478,51 @@
             margin-top: 4px;
         }
 
+        .trips-cell-wrap {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .trips-cell-wrap input {
+            width: 68px;
+            text-align: center;
+            padding: 8px 6px;
+        }
+
         .hidden { display: none !important; }
         .hint { font-size: 0.8rem; color: var(--success); margin-top: 4px; }
+        .hint-warn { font-size: 0.8rem; color: #fbbf24; margin-top: 4px; font-weight: 600; }
         .hint-error { font-size: 0.8rem; color: #fca5a5; margin-top: 4px; font-weight: 600; }
 
         .tabs {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            margin-bottom: 20px;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 7px;
+            margin-bottom: 18px;
         }
 
-        @media (max-width: 720px) {
-            .tabs { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 900px) {
+            .tabs {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 4px;
+                scrollbar-width: thin;
+            }
+            .tab-btn {
+                white-space: nowrap;
+                width: auto;
+                flex-shrink: 0;
+                padding: 10px 13px;
+            }
         }
 
         .tab-btn {
             background: var(--card);
             color: var(--text-muted);
             border: 1px solid var(--border);
-            padding: 10px;
-            font-size: 0.86rem;
+            padding: 10px 8px;
+            font-size: 0.84rem;
         }
 
         .tab-btn.active {
@@ -465,7 +546,7 @@
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 25px;
+            padding: 22px;
             width: 100%;
             max-width: 460px;
             max-height: 90vh;
@@ -610,15 +691,18 @@
     <!-- ==================== КАБИНЕТ ДИСПЕТЧЕРА ==================== -->
     <div id="adminView" class="hidden">
         <div class="tabs">
-            <button class="tab-btn active" id="tabAddBtn" onclick="switchAdminTab('add')">➕ Внести рейсы</button>
-            <button class="tab-btn" id="tabDriversBtn" onclick="switchAdminTab('drivers')">👥 База водителей</button>
-            <button class="tab-btn" id="tabGaragesBtn" onclick="switchAdminTab('garages')">🚜 База самосвалов</button>
-            <button class="tab-btn" id="tabHistoryBtn" onclick="switchAdminTab('history')">📋 Журнал рейсов</button>
-            <button class="tab-btn" id="tabMessagesBtn" onclick="switchAdminTab('messages')">💬 Сообщения</button>
+            <button class="tab-btn active" id="tabAddBtn" onclick="switchAdminTab('add')" title="Alt + 1">➕ Внести рейсы</button>
+            <button class="tab-btn" id="tabRepeatBtn" onclick="switchAdminTab('repeat')" title="Alt + 2">🔁 Повтор</button>
+            <button class="tab-btn" id="tabDriversBtn" onclick="switchAdminTab('drivers')" title="Alt + 3">👥 Водители</button>
+            <button class="tab-btn" id="tabGaragesBtn" onclick="switchAdminTab('garages')" title="Alt + 4">🚜 Самосвалы</button>
+            <button class="tab-btn" id="tabHistoryBtn" onclick="switchAdminTab('history')" title="Alt + 5">📋 Журнал</button>
+            <button class="tab-btn" id="tabMessagesBtn" onclick="switchAdminTab('messages')" title="Alt + 6">💬 Сообщения</button>
         </div>
 
+        <!-- Вкладка 1: Внесение рейсов -->
         <div id="adminAddTab" class="card">
             <h2>Внесение рейсов за смену</h2>
+            <div class="shortcut-hint">Подсказка: <strong>Enter</strong> в поле табеля переносит к рейсам, а <strong>Ctrl/Cmd + Enter</strong> сохраняет заполненные строки.</div>
             <div class="mode-switch">
                 <button type="button" id="modeQueueBtn" class="mode-btn active" onclick="switchEntryMode('queue')">⚡ По списку самосвалов</button>
                 <button type="button" id="modeSingleBtn" class="mode-btn" onclick="switchEntryMode('single')">✍️ По одному</button>
@@ -630,11 +714,11 @@
                 <div class="queue-toolbar">
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Дата смены *</label>
-                        <input type="date" id="queueDate" onchange="syncSharedDate('queueDate')">
+                        <input type="date" id="queueDate" onchange="onShiftOrDateChanged('queueDate')">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Смена *</label>
-                        <select id="queueShift" onchange="syncSharedShift('queueShift')">
+                        <select id="queueShift" onchange="onShiftOrDateChanged('queueShift')">
                             <option value="День">☀️ День</option>
                             <option value="Ночь">🌙 Ночь</option>
                         </select>
@@ -653,11 +737,11 @@
                     <table>
                         <thead>
                             <tr>
-                                <th style="width:54px;">№</th>
+                                <th style="width:52px;">№</th>
                                 <th>Самосвал</th>
-                                <th style="width:140px;">Табель</th>
+                                <th style="width:130px;">Табель</th>
                                 <th>Водитель</th>
-                                <th style="width:120px;">Рейсов</th>
+                                <th style="width:110px;">Рейсов</th>
                             </tr>
                         </thead>
                         <tbody id="queueEntryTableBody"></tbody>
@@ -694,11 +778,11 @@
                     <div class="row">
                         <div class="form-group">
                             <label>Дата *</label>
-                            <input type="date" id="adminDate" required onchange="syncSharedDate('adminDate')">
+                            <input type="date" id="adminDate" required onchange="onShiftOrDateChanged('adminDate')">
                         </div>
                         <div class="form-group">
                             <label>Смена *</label>
-                            <select id="adminShift" required onchange="syncSharedShift('adminShift')">
+                            <select id="adminShift" required onchange="onShiftOrDateChanged('adminShift')">
                                 <option value="День">☀️ День</option>
                                 <option value="Ночь">🌙 Ночь</option>
                             </select>
@@ -709,6 +793,61 @@
             </div>
         </div>
 
+        <!-- Вкладка 2: Повтор за смену -->
+        <div id="adminRepeatTab" class="card hidden">
+            <h2>Повтор пары «Гаражный № + Табель» за смену</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+                Подставляет назначенных водителей с предыдущего дня в соответствующей смене (день → день, ночь → ночь) либо сохранённые назначения за выбранную смену. Ручные правки сохраняются только за выбранную дату и смену и не перезаписываются повторно.
+            </p>
+            <div id="repeatToast" class="save-toast hidden"></div>
+            <div id="repeatErrorAlert" class="error-alert hidden"></div>
+
+            <div class="queue-toolbar">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Дата смены *</label>
+                    <input type="date" id="repeatDate" onchange="onShiftOrDateChanged('repeatDate');">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Смена *</label>
+                    <select id="repeatShift" onchange="onShiftOrDateChanged('repeatShift');">
+                        <option value="День">☀️ День</option>
+                        <option value="Ночь">🌙 Ночь</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="secondary" onclick="rebuildRepeatRows(true)">Обновить из смены</button>
+                    <button type="button" class="secondary" onclick="clearRepeatTripsOnly()">Сбросить рейсы</button>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <span>Строк в списке: <strong id="repeatRowsCount">0</strong></span>
+                <span>Рейсов к добавлению: <strong id="repeatTripsSum">0</strong></span>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:52px;">№</th>
+                            <th style="width:140px;">Гаражный № *</th>
+                            <th style="width:140px;">Табель *</th>
+                            <th>Водитель / Статус базы</th>
+                            <th style="width:155px;">Рейсов</th>
+                            <th style="width:70px; text-align:right;">—</th>
+                        </tr>
+                    </thead>
+                    <tbody id="repeatEntryTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="row" style="margin-top: 14px;">
+                <button type="button" class="secondary" style="width:100%;" onclick="addEmptyRepeatRow()">+ Добавить строку вручную</button>
+                <button type="button" onclick="saveRepeatTrips()">Сохранить повторные рейсы</button>
+            </div>
+        </div>
+
+        <!-- Вкладка 3: База водителей -->
         <div id="adminDriversTab" class="card hidden">
             <h2>База водителей</h2>
             <div id="driversBaseAlert" class="error-alert hidden"></div>
@@ -743,6 +882,7 @@
             </div>
         </div>
 
+        <!-- Вкладка 4: База самосвалов -->
         <div id="adminGaragesTab" class="card hidden">
             <h2>База самосвалов</h2>
             <div id="garagesBaseAlert" class="error-alert hidden"></div>
@@ -777,6 +917,7 @@
             </div>
         </div>
 
+        <!-- Вкладка 5: Журнал рейсов -->
         <div id="adminHistoryTab" class="card hidden">
             <h2>Журнал всех рейсов</h2>
             <div class="filter-grid">
@@ -801,6 +942,7 @@
             </div>
         </div>
 
+        <!-- Вкладка 6: Сообщения -->
         <div id="adminMessagesTab" class="card hidden">
             <h2>Сообщения от водителей</h2>
             <div class="stats-bar">
@@ -928,7 +1070,6 @@
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
 
     const FIREBASE_CONFIG = {
         apiKey: "AIzaSyDeRip-U4mR9A8u1SS9TJWngKaJUp0nk28",
@@ -941,12 +1082,12 @@
         measurementId: "G-RRFVVN3KVY"
     };
 
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getDatabase(app);
+    let db = null;
     try {
-        getAnalytics(app);
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getDatabase(app);
     } catch (e) {
-        // Аналитика может не запуститься на локальном адресе — это нормально
+        db = null;
     }
 
     const SESSION_KEY = 'dump_admin_session';
@@ -985,7 +1126,15 @@
     }));
     let driverMessages = safeJsonParse('dump_driver_messages', []) || [];
     let adminAccount = safeJsonParse('dump_admin_acc_v2', null);
+
+    // Хранилище ручных/актуальных назначений по ключу `${date}|${shift}` -> { [garage]: tabel }
+    let shiftAssignments = safeJsonParse('dump_shift_assignments', {}) || {};
+    // Флаг ручного редактирования для защиты от случайной перезаписи
+    let manualLocks = safeJsonParse('dump_manual_locks', {}) || {};
+
     let queueDrafts = {};
+    let repeatRows = [];
+    let repeatInitializedForShift = '';
     let activeQueueRowIndex = null;
     let duplicateConfirmResolver = null;
 
@@ -994,6 +1143,140 @@
     let currentSearch = { tabel: '', garage: '' };
     let logoClickCount = 0;
     let logoClickTimer = null;
+
+    /* ==================== НАЗНАЧЕНИЯ ПО ДАТАМ И СМЕНАМ ==================== */
+    function getShiftKey(dateStr, shift) {
+        return `${String(dateStr || '')}|${String(shift || 'День')}`;
+    }
+
+    function getPreviousDayStr(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() - 1);
+        return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDayIndexInWeek(dateStr) {
+        if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 0;
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const day = dt.getDay();
+        return day === 0 ? 7 : day; // 1..7 (пн..вс)
+    }
+
+    function seedAssignmentsFromLogIfMissing() {
+        // Восстанавливаем историю назначений из tripsLog, если ключ ещё пуст
+        const chronological = tripsLog.slice().reverse();
+        chronological.forEach(item => {
+            const g = normalizeCode(item.garage);
+            const t = normalizeCode(item.tabel);
+            if (!item.date || !item.shift || !g || !t) return;
+            const k = getShiftKey(item.date, item.shift);
+            if (!shiftAssignments[k]) shiftAssignments[k] = {};
+            if (!shiftAssignments[k][g]) {
+                shiftAssignments[k][g] = t;
+            }
+        });
+    }
+
+    function recordManualAssignment(dateStr, shift, garage, tabel) {
+        const g = normalizeCode(garage);
+        const t = normalizeCode(tabel);
+        if (!dateStr || !shift || !g || !t) return;
+        const k = getShiftKey(dateStr, shift);
+        if (!shiftAssignments[k]) shiftAssignments[k] = {};
+        shiftAssignments[k][g] = t;
+
+        if (!manualLocks[k]) manualLocks[k] = {};
+        manualLocks[k][g] = true;
+    }
+
+    function getInheritedAssignmentsForShift(dateStr, shift) {
+        const currentKey = getShiftKey(dateStr, shift);
+        const result = {};
+
+        // 1. Сначала берём предыдущий день в той же смене (день -> день, ночь -> ночь)
+        const prevDate = getPreviousDayStr(dateStr);
+        const prevKey = prevDate ? getShiftKey(prevDate, shift) : '';
+        if (prevKey && shiftAssignments[prevKey]) {
+            Object.entries(shiftAssignments[prevKey]).forEach(([g, t]) => {
+                const gn = normalizeCode(g);
+                const tn = normalizeCode(t);
+                if (gn && tn) result[gn] = tn;
+            });
+        }
+
+        // 2. Поверх накладываем уже сохранённые назначения самой текущей даты+смены
+        if (shiftAssignments[currentKey]) {
+            Object.entries(shiftAssignments[currentKey]).forEach(([g, t]) => {
+                const gn = normalizeCode(g);
+                const tn = normalizeCode(t);
+                if (gn && tn) result[gn] = tn;
+            });
+        }
+
+        return result;
+    }
+
+    function getDriverAvailabilityWarning(tabel, dateStr, shift) {
+        const tn = normalizeCode(tabel);
+        if (!tn) return '';
+        if (!Object.prototype.hasOwnProperty.call(driversMap, tn)) {
+            return `Табель №${tn} не найден в базе водителей`;
+        }
+
+        const prevDate = getPreviousDayStr(dateStr);
+        const prevMap = prevDate ? (shiftAssignments[getShiftKey(prevDate, shift)] || {}) : {};
+        const wasOnThisShiftYesterday = Object.values(prevMap).map(normalizeCode).includes(tn);
+        const dayInWeek = getDayIndexInWeek(dateStr);
+
+        // Если водитель работает в смене уже 7-й день подряд и на предыдущий день не был закреплён в этой смене
+        if (dayInWeek === 7 && !wasOnThisShiftYesterday) {
+            return `⚠ Заканчивается неделя смены (${shift}) — проверьте назначение или укажите замену вручную`;
+        }
+        return '';
+    }
+
+    function populateQueueFromDateShift(dateStr, shift, overwriteManual = false) {
+        normalizeGaragesOrder();
+        const inherited = getInheritedAssignmentsForShift(dateStr, shift);
+        const k = getShiftKey(dateStr, shift);
+        const locks = manualLocks[k] || {};
+
+        garagesOrder.forEach(g => {
+            if (!queueDrafts[g]) queueDrafts[g] = { tabel: '', trips: '' };
+            const isManualLocked = Boolean(locks[g]) || (String(queueDrafts[g].trips || '').trim().length > 0);
+            if (!overwriteManual && isManualLocked) {
+                return;
+            }
+            if (inherited[g]) {
+                queueDrafts[g].tabel = inherited[g];
+            } else if (!overwriteManual) {
+                queueDrafts[g].tabel = '';
+            }
+        });
+    }
+
+    function onShiftOrDateChanged(sourceId) {
+        const val = document.getElementById(sourceId)?.value;
+        if (val) {
+            if (sourceId.toLowerCase().includes('date')) {
+                document.getElementById('adminDate').value = val;
+                document.getElementById('queueDate').value = val;
+                document.getElementById('repeatDate').value = val;
+            } else if (sourceId.toLowerCase().includes('shift')) {
+                document.getElementById('adminShift').value = val;
+                document.getElementById('queueShift').value = val;
+                document.getElementById('repeatShift').value = val;
+            }
+        }
+        const dateStr = document.getElementById('queueDate')?.value || '';
+        const shift = document.getElementById('queueShift')?.value || 'День';
+        populateQueueFromDateShift(dateStr, shift, false);
+        renderQueueEntryTable();
+        rebuildRepeatRows(false);
+    }
 
     function restoreSavedSession() {
         if (!adminAccount || !adminAccount.login) return false;
@@ -1023,7 +1306,7 @@
     }
 
     function hasCloudDb() {
-        return Boolean(FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.startsWith('http'));
+        return Boolean(db && FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.startsWith('http'));
     }
 
     function updateSyncBadge(text) {
@@ -1046,6 +1329,8 @@
                 garagesOrder,
                 tripsLog,
                 driverMessages,
+                shiftAssignments,
+                manualLocks,
                 updatedAt: Date.now()
             });
             updateSyncBadge('Облако: синхронизировано');
@@ -1081,6 +1366,13 @@
                     if (Array.isArray(data.driverMessages)) {
                         driverMessages = data.driverMessages;
                     }
+                    if (data.shiftAssignments && typeof data.shiftAssignments === 'object') {
+                        shiftAssignments = data.shiftAssignments;
+                    }
+                    if (data.manualLocks && typeof data.manualLocks === 'object') {
+                        manualLocks = data.manualLocks;
+                    }
+                    seedAssignmentsFromLogIfMissing();
                     saveLocalOnly();
                     updateMessagesTabBadge();
                     updateSyncBadge('Облако: актуально');
@@ -1088,7 +1380,9 @@
                         renderDriverTable();
                     }
                     if (!document.getElementById('adminView').classList.contains('hidden')) {
+                        populateQueueFromDateShift(document.getElementById('queueDate').value, document.getElementById('queueShift').value, false);
                         renderQueueEntryTable();
+                        renderRepeatTable();
                         renderDriversBaseTable();
                         renderGaragesBaseTable();
                         renderAdminTable();
@@ -1111,6 +1405,8 @@
         try { localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder)); } catch (e) {}
         try { localStorage.setItem('dump_trips_log', JSON.stringify(tripsLog)); } catch (e) {}
         try { localStorage.setItem('dump_driver_messages', JSON.stringify(driverMessages)); } catch (e) {}
+        try { localStorage.setItem('dump_shift_assignments', JSON.stringify(shiftAssignments)); } catch (e) {}
+        try { localStorage.setItem('dump_manual_locks', JSON.stringify(manualLocks)); } catch (e) {}
     }
 
     function saveData() {
@@ -1174,20 +1470,7 @@
         const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         document.getElementById('adminDate').value = todayStr;
         document.getElementById('queueDate').value = todayStr;
-    }
-
-    function syncSharedDate(id) {
-        const v = document.getElementById(id).value;
-        if (!v) return;
-        document.getElementById('adminDate').value = v;
-        document.getElementById('queueDate').value = v;
-    }
-
-    function syncSharedShift(id) {
-        const v = document.getElementById(id).value;
-        if (!v) return;
-        document.getElementById('adminShift').value = v;
-        document.getElementById('queueShift').value = v;
+        document.getElementById('repeatDate').value = todayStr;
     }
 
     function handleLogoSecretClick() {
@@ -1290,6 +1573,7 @@
         document.getElementById('homeHeaderBtn').classList.remove('hidden');
         document.getElementById('logoutHeaderBtn').classList.remove('hidden');
 
+        populateQueueFromDateShift(document.getElementById('queueDate').value, document.getElementById('queueShift').value, false);
         updateMessagesTabBadge();
         switchAdminTab('add');
         switchEntryMode('queue');
@@ -1313,19 +1597,29 @@
         document.getElementById('entrySingleMode').classList.toggle('hidden', isQueue);
         document.getElementById('modeQueueBtn').classList.toggle('active', isQueue);
         document.getElementById('modeSingleBtn').classList.toggle('active', !isQueue);
-        if (isQueue) renderQueueEntryTable();
+        if (isQueue) {
+            populateQueueFromDateShift(document.getElementById('queueDate').value, document.getElementById('queueShift').value, false);
+            renderQueueEntryTable();
+        }
     }
 
     function switchAdminTab(tab) {
         if (!requireAdminAuth()) return;
-        ['add', 'drivers', 'garages', 'history', 'messages'].forEach(t => {
+        ['add', 'repeat', 'drivers', 'garages', 'history', 'messages'].forEach(t => {
             document.getElementById(`admin${t[0].toUpperCase() + t.slice(1)}Tab`).classList.add('hidden');
             document.getElementById(`tab${t[0].toUpperCase() + t.slice(1)}Btn`).classList.remove('active');
         });
         document.getElementById(`admin${tab[0].toUpperCase() + tab.slice(1)}Tab`).classList.remove('hidden');
         document.getElementById(`tab${tab[0].toUpperCase() + tab.slice(1)}Btn`).classList.add('active');
 
-        if (tab === 'add') renderQueueEntryTable();
+        if (tab === 'add') {
+            populateQueueFromDateShift(document.getElementById('queueDate').value, document.getElementById('queueShift').value, false);
+            renderQueueEntryTable();
+        }
+        if (tab === 'repeat') {
+            if (!repeatRows.length) rebuildRepeatRows(false);
+            else renderRepeatTable();
+        }
         if (tab === 'drivers') renderDriversBaseTable();
         if (tab === 'garages') renderGaragesBaseTable();
         if (tab === 'history') renderAdminTable();
@@ -1416,6 +1710,418 @@
         banner.classList.remove('hidden');
     }
 
+    /* ==================== ЛОГИКА ВКЛАДКИ «ПОВТОР ЗА СМЕНУ» ==================== */
+    function rebuildRepeatRows(forceFromLog = false) {
+        const date = document.getElementById('repeatDate')?.value || '';
+        const shift = document.getElementById('repeatShift')?.value || 'День';
+        const key = `${date}|${shift}`;
+
+        if (!forceFromLog && repeatInitializedForShift === key && repeatRows.length) {
+            renderRepeatTable();
+            return;
+        }
+
+        const inherited = getInheritedAssignmentsForShift(date, shift);
+        const prevMap = repeatRows.reduce((acc, r) => {
+            const g = normalizeCode(r.garage);
+            if (g) acc[g] = r;
+            return acc;
+        }, {});
+
+        const built = [];
+        Object.entries(inherited).forEach(([g, t]) => {
+            const existingRow = prevMap[g];
+            const hasManualTrips = existingRow && String(existingRow.trips || '').trim().length > 0;
+            built.push({
+                uid: existingRow ? existingRow.uid : (Date.now() + Math.random()),
+                garage: g,
+                tabel: (existingRow && !forceFromLog && String(existingRow.tabel || '').trim()) ? existingRow.tabel : t,
+                trips: hasManualTrips ? existingRow.trips : ''
+            });
+        });
+
+        if (!built.length) {
+            const shiftMatches = tripsLog
+                .filter(item => item.date === date && item.shift === shift && normalizeCode(item.garage) && normalizeCode(item.tabel))
+                .slice()
+                .reverse();
+            const sourceList = shiftMatches.length
+                ? shiftMatches
+                : tripsLog
+                    .filter(item => normalizeCode(item.garage) && normalizeCode(item.tabel))
+                    .slice()
+                    .reverse();
+
+            const seenPairs = new Set();
+            sourceList.forEach(item => {
+                const g = normalizeCode(item.garage);
+                const t = normalizeCode(item.tabel);
+                const pairKey = `${g}__${t}`;
+                if (!seenPairs.has(pairKey)) {
+                    seenPairs.add(pairKey);
+                    built.push({
+                        uid: Date.now() + Math.random(),
+                        garage: g,
+                        tabel: t,
+                        trips: ''
+                    });
+                }
+            });
+        }
+
+        built.sort((a, b) => compareNumericAsc(a.garage, b.garage));
+        repeatRows = built;
+        repeatInitializedForShift = key;
+        document.getElementById('repeatErrorAlert').classList.add('hidden');
+        renderRepeatTable();
+    }
+
+    function addEmptyRepeatRow() {
+        if (!requireAdminAuth()) return;
+        repeatRows.push({
+            uid: Date.now() + Math.random(),
+            garage: '',
+            tabel: '',
+            trips: ''
+        });
+        renderRepeatTable();
+    }
+
+    function removeRepeatRow(idx) {
+        if (!requireAdminAuth()) return;
+        repeatRows.splice(idx, 1);
+        renderRepeatTable();
+    }
+
+    function clearRepeatTripsOnly() {
+        repeatRows.forEach(r => { r.trips = ''; });
+        document.getElementById('repeatErrorAlert').classList.add('hidden');
+        renderRepeatTable();
+    }
+
+    function updateRepeatRowMeta(idx) {
+        const row = repeatRows[idx];
+        if (!row) return;
+        const dateStr = document.getElementById('repeatDate')?.value || '';
+        const shift = document.getElementById('repeatShift')?.value || 'День';
+        const gNorm = normalizeCode(row.garage);
+        const tNorm = normalizeCode(row.tabel);
+        const gInput = document.getElementById(`repGarage_${idx}`);
+        const tInput = document.getElementById(`repTabel_${idx}`);
+        const statusEl = document.getElementById(`repStatus_${idx}`);
+        const trEl = document.getElementById(`repTr_${idx}`);
+
+        const gHasInput = String(row.garage || '').trim().length > 0;
+        const tHasInput = String(row.tabel || '').trim().length > 0;
+        const gValid = gHasInput && Object.prototype.hasOwnProperty.call(garagesMap, gNorm);
+        const tValid = tHasInput && Object.prototype.hasOwnProperty.call(driversMap, tNorm);
+
+        if (gInput) {
+            gInput.classList.toggle('input-invalid', gHasInput && !gValid);
+            gInput.classList.toggle('input-ok', gValid);
+        }
+        if (tInput) {
+            tInput.classList.toggle('input-invalid', tHasInput && !tValid);
+            tInput.classList.toggle('input-ok', tValid);
+        }
+
+        const issues = [];
+        if (gHasInput && !gValid) issues.push(`Гар. №${gNorm} нет в базе самосвалов`);
+        if (tHasInput && !tValid) issues.push(`Таб. №${tNorm} нет в базе водителей`);
+
+        if (trEl) {
+            trEl.classList.toggle('row-error', issues.length > 0);
+        }
+
+        if (statusEl) {
+            if (issues.length) {
+                statusEl.className = 'sub-note-err';
+                statusEl.textContent = '❌ ' + issues.join(' • ');
+            } else {
+                const driverName = tValid ? driversMap[tNorm] : '—';
+                const garageNote = gValid && garagesMap[gNorm] ? ` • ${garagesMap[gNorm]}` : '';
+                const availWarn = tValid ? getDriverAvailabilityWarning(tNorm, dateStr, shift) : '';
+                if (availWarn) {
+                    statusEl.className = 'sub-note-warn';
+                    statusEl.textContent = `${driverName}${garageNote} — ${availWarn}`;
+                } else {
+                    statusEl.className = 'sub-note';
+                    statusEl.textContent = `${driverName}${garageNote}`;
+                }
+            }
+        }
+    }
+
+    function onRepeatFieldChange(idx, field, val) {
+        if (!repeatRows[idx]) return;
+        repeatRows[idx][field] = String(val || '').trim();
+        const dateStr = document.getElementById('repeatDate')?.value || '';
+        const shift = document.getElementById('repeatShift')?.value || 'День';
+        const gNorm = normalizeCode(repeatRows[idx].garage);
+        const tNorm = normalizeCode(repeatRows[idx].tabel);
+        if (field === 'tabel' && dateStr && gNorm && tNorm && Object.prototype.hasOwnProperty.call(driversMap, tNorm)) {
+            recordManualAssignment(dateStr, shift, gNorm, tNorm);
+            saveLocalOnly();
+        }
+        updateRepeatRowMeta(idx);
+        updateRepeatStats();
+    }
+
+    function stepRepeatTrips(idx, delta) {
+        if (!repeatRows[idx]) return;
+        const cur = parseInt(repeatRows[idx].trips, 10) || 0;
+        const next = Math.max(0, Math.min(100, cur + delta));
+        repeatRows[idx].trips = next > 0 ? String(next) : '';
+        const input = document.getElementById(`repTrips_${idx}`);
+        if (input) input.value = repeatRows[idx].trips;
+        updateRepeatStats();
+    }
+
+    function updateRepeatStats() {
+        let sum = 0;
+        repeatRows.forEach(r => {
+            const n = parseInt(r.trips, 10);
+            if (!isNaN(n) && n > 0) sum += n;
+        });
+        const countEl = document.getElementById('repeatRowsCount');
+        const sumEl = document.getElementById('repeatTripsSum');
+        if (countEl) countEl.textContent = repeatRows.length;
+        if (sumEl) sumEl.textContent = sum;
+    }
+
+    function renderRepeatTable() {
+        const tbody = document.getElementById('repeatEntryTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = '';
+
+        if (!repeatRows.length) {
+            tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);text-align:center;">Нет сохранённых пар за смену. Нажмите «+ Добавить строку вручную» или внесите рейсы на главной вкладке.</td></tr>';
+            updateRepeatStats();
+            return;
+        }
+
+        repeatRows.forEach((r, idx) => {
+            const tr = document.createElement('tr');
+            tr.id = `repTr_${idx}`;
+
+            const tdNum = document.createElement('td');
+            tdNum.innerHTML = `<span class="queue-pos-badge">${idx + 1}</span>`;
+
+            const tdGarage = document.createElement('td');
+            const gInp = document.createElement('input');
+            gInp.type = 'text';
+            gInp.inputMode = 'numeric';
+            gInp.id = `repGarage_${idx}`;
+            gInp.className = 'compact-input';
+            gInp.value = r.garage || '';
+            gInp.placeholder = 'Гар. №';
+            gInp.addEventListener('input', () => {
+                enforceDigitsOnly(gInp);
+                onRepeatFieldChange(idx, 'garage', gInp.value);
+            });
+            gInp.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    document.getElementById(`repTabel_${idx}`)?.focus();
+                }
+            });
+            tdGarage.appendChild(gInp);
+
+            const tdTabel = document.createElement('td');
+            const tInp = document.createElement('input');
+            tInp.type = 'text';
+            tInp.inputMode = 'numeric';
+            tInp.id = `repTabel_${idx}`;
+            tInp.className = 'compact-input';
+            tInp.value = r.tabel || '';
+            tInp.placeholder = 'Табель';
+            tInp.addEventListener('input', () => {
+                enforceDigitsOnly(tInp);
+                onRepeatFieldChange(idx, 'tabel', tInp.value);
+            });
+            tInp.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    document.getElementById(`repTrips_${idx}`)?.focus();
+                }
+            });
+            tdTabel.appendChild(tInp);
+
+            const tdStatus = document.createElement('td');
+            const statusDiv = document.createElement('div');
+            statusDiv.id = `repStatus_${idx}`;
+            statusDiv.className = 'sub-note';
+            tdStatus.appendChild(statusDiv);
+
+            const tdTrips = document.createElement('td');
+            const wrap = document.createElement('div');
+            wrap.className = 'trips-cell-wrap';
+
+            const minusBtn = document.createElement('button');
+            minusBtn.type = 'button';
+            minusBtn.className = 'step-btn';
+            minusBtn.textContent = '−';
+            minusBtn.title = 'Уменьшить';
+            minusBtn.addEventListener('click', () => stepRepeatTrips(idx, -1));
+
+            const tripsInp = document.createElement('input');
+            tripsInp.type = 'number';
+            tripsInp.min = '1';
+            tripsInp.max = '100';
+            tripsInp.id = `repTrips_${idx}`;
+            tripsInp.className = 'compact-input';
+            tripsInp.value = r.trips || '';
+            tripsInp.placeholder = '0';
+            tripsInp.addEventListener('input', () => {
+                onRepeatFieldChange(idx, 'trips', tripsInp.value);
+            });
+            tripsInp.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter') {
+                    ev.preventDefault();
+                    const nextInp = document.getElementById(`repTrips_${idx + 1}`) || document.getElementById(`repGarage_${idx + 1}`);
+                    if (nextInp) nextInp.focus();
+                    else saveRepeatTrips();
+                }
+            });
+
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.className = 'step-btn';
+            plusBtn.textContent = '+';
+            plusBtn.title = 'Увеличить';
+            plusBtn.addEventListener('click', () => stepRepeatTrips(idx, 1));
+
+            wrap.appendChild(minusBtn);
+            wrap.appendChild(tripsInp);
+            wrap.appendChild(plusBtn);
+            tdTrips.appendChild(wrap);
+
+            const tdDel = document.createElement('td');
+            tdDel.style.textAlign = 'right';
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'danger';
+            delBtn.textContent = '✕';
+            delBtn.title = 'Удалить строку';
+            delBtn.addEventListener('click', () => removeRepeatRow(idx));
+            tdDel.appendChild(delBtn);
+
+            tr.appendChild(tdNum);
+            tr.appendChild(tdGarage);
+            tr.appendChild(tdTabel);
+            tr.appendChild(tdStatus);
+            tr.appendChild(tdTrips);
+            tr.appendChild(tdDel);
+
+            tbody.appendChild(tr);
+            updateRepeatRowMeta(idx);
+        });
+
+        updateRepeatStats();
+    }
+
+    async function saveRepeatTrips() {
+        if (!requireAdminAuth()) return;
+        const date = document.getElementById('repeatDate').value;
+        const shift = document.getElementById('repeatShift').value;
+        const toast = document.getElementById('repeatToast');
+        const errBox = document.getElementById('repeatErrorAlert');
+        toast.classList.add('hidden');
+        errBox.classList.add('hidden');
+
+        if (!date) return alert('Выберите дату смены');
+
+        const errs = [];
+        const candidates = [];
+
+        repeatRows.forEach((r, idx) => {
+            const gNorm = normalizeCode(r.garage);
+            const tNorm = normalizeCode(r.tabel);
+            const hasTrips = String(r.trips || '').trim().length > 0;
+            const tripsVal = parseInt(r.trips, 10);
+
+            if (!hasTrips && !gNorm && !tNorm) return;
+
+            const gOk = gNorm && Object.prototype.hasOwnProperty.call(garagesMap, gNorm);
+            const tOk = tNorm && Object.prototype.hasOwnProperty.call(driversMap, tNorm);
+
+            if (!gOk) {
+                errs.push(`Строка ${idx + 1}: гаражный №${gNorm || '—'} не найден в базе самосвалов`);
+            }
+            if (!tOk) {
+                errs.push(`Строка ${idx + 1}: табельный №${tNorm || '—'} не найден в базе водителей`);
+            }
+            if (hasTrips && (isNaN(tripsVal) || tripsVal < 1 || tripsVal > 100)) {
+                errs.push(`Строка ${idx + 1}: укажите количество рейсов от 1 до 100`);
+            }
+
+            if (hasTrips && gOk && tOk && !isNaN(tripsVal) && tripsVal >= 1 && tripsVal <= 100) {
+                candidates.push({ rowIndex: idx, garage: gNorm, tabel: tNorm, trips: tripsVal });
+            }
+        });
+
+        if (errs.length) {
+            errBox.textContent = '❌ Ошибка проверки по базе:\n' + errs.join('\n');
+            errBox.classList.remove('hidden');
+            errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+        }
+
+        if (!candidates.length) {
+            errBox.textContent = '❌ Укажите количество рейсов хотя бы в одной строке.';
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        const savedList = [];
+        for (const c of candidates) {
+            const dupGarage = findExistingShiftGarageRecord(c.garage, date, shift);
+            const dupTabel = findExistingShiftTabelRecord(c.tabel, date, shift);
+            if (dupGarage || dupTabel) {
+                const ok = await confirmDuplicateShiftEntry(c.garage, c.tabel, date, shift, c.trips, dupGarage, dupTabel);
+                if (!ok) continue;
+            }
+            savedList.push(c);
+        }
+
+        if (!savedList.length) {
+            toast.textContent = 'Повторные записи не добавлены.';
+            toast.classList.remove('hidden');
+            return;
+        }
+
+        const now = getNowFormatted();
+        savedList.forEach(c => {
+            recordManualAssignment(date, shift, c.garage, c.tabel);
+            tripsLog.unshift({
+                id: Date.now() + Math.floor(Math.random() * 10000),
+                tabel: c.tabel,
+                garage: c.garage,
+                date,
+                shift,
+                trips: c.trips,
+                createdBy: currentOperator,
+                createdAt: now,
+                isEdited: false,
+                history: [{
+                    action: 'Создано (повтор)',
+                    user: currentOperator,
+                    at: now,
+                    summary: `Рейсов: ${c.trips}, ${shift}, ${formatDateRu(date)}, гар. №${c.garage}, таб. №${c.tabel}`
+                }]
+            });
+            repeatRows[c.rowIndex].garage = c.garage;
+            repeatRows[c.rowIndex].tabel = c.tabel;
+            repeatRows[c.rowIndex].trips = '';
+        });
+
+        saveData();
+        renderRepeatTable();
+        toast.textContent = `✓ Добавлено записей: ${savedList.length} (${formatDateRu(date)}, ${shift})`;
+        toast.classList.remove('hidden');
+    }
+
+    /* ==================== СООБЩЕНИЯ ВОДИТЕЛЕЙ ==================== */
     async function sendDriverMessage(e) {
         e.preventDefault();
         const tEl = document.getElementById('msgTabelInput');
@@ -1509,6 +2215,7 @@
         }).join('');
     }
 
+    /* ==================== БАЗА ВОДИТЕЛЕЙ ==================== */
     function hideDriversBaseAlert() {
         const el = document.getElementById('driversBaseAlert');
         if (el) el.classList.add('hidden');
@@ -1538,6 +2245,7 @@
         nameEl.value = '';
         renderDriversBaseTable();
         renderQueueEntryTable();
+        renderRepeatTable();
     }
 
     function openEditDriverModal(tabel) {
@@ -1584,12 +2292,21 @@
             Object.keys(queueDrafts).forEach(g => {
                 if (normalizeCode(queueDrafts[g]?.tabel) === oldTabel) queueDrafts[g].tabel = newTabel;
             });
+            repeatRows.forEach(r => {
+                if (normalizeCode(r.tabel) === oldTabel) r.tabel = newTabel;
+            });
+            Object.keys(shiftAssignments).forEach(k => {
+                Object.keys(shiftAssignments[k] || {}).forEach(g => {
+                    if (normalizeCode(shiftAssignments[k][g]) === oldTabel) shiftAssignments[k][g] = newTabel;
+                });
+            });
         }
 
         saveData();
         closeEditDriverModal();
         renderDriversBaseTable();
         renderQueueEntryTable();
+        renderRepeatTable();
         renderAdminTable();
     }
 
@@ -1601,6 +2318,7 @@
         saveData();
         renderDriversBaseTable();
         renderQueueEntryTable();
+        renderRepeatTable();
     }
 
     function renderDriversBaseTable() {
@@ -1635,6 +2353,7 @@
         });
     }
 
+    /* ==================== БАЗА САМОСВАЛОВ ==================== */
     function hideGaragesBaseAlert() {
         const el = document.getElementById('garagesBaseAlert');
         if (el) el.classList.add('hidden');
@@ -1665,6 +2384,7 @@
         noteEl.value = '';
         renderGaragesBaseTable();
         renderQueueEntryTable();
+        renderRepeatTable();
     }
 
     function openEditGarageModal(garage) {
@@ -1710,8 +2430,17 @@
                 queueDrafts[newG] = queueDrafts[oldG];
                 delete queueDrafts[oldG];
             }
+            repeatRows.forEach(r => {
+                if (normalizeCode(r.garage) === oldG) r.garage = newG;
+            });
             tripsLog.forEach(item => {
                 if (normalizeCode(item.garage) === oldG) item.garage = newG;
+            });
+            Object.keys(shiftAssignments).forEach(k => {
+                if (shiftAssignments[k] && Object.prototype.hasOwnProperty.call(shiftAssignments[k], oldG)) {
+                    shiftAssignments[k][newG] = shiftAssignments[k][oldG];
+                    delete shiftAssignments[k][oldG];
+                }
             });
         }
 
@@ -1719,6 +2448,7 @@
         closeEditGarageModal();
         renderGaragesBaseTable();
         renderQueueEntryTable();
+        renderRepeatTable();
         renderAdminTable();
     }
 
@@ -1744,6 +2474,7 @@
         saveData();
         renderGaragesBaseTable();
         renderQueueEntryTable();
+        renderRepeatTable();
     }
 
     function renderGaragesBaseTable() {
@@ -1784,13 +2515,17 @@
         });
     }
 
+    /* ==================== ВВОД ПО СПИСКУ И ПО ОДНОМУ ==================== */
     function renderQueueEntryTable() {
         const tbody = document.getElementById('queueEntryTableBody');
         normalizeGaragesOrder();
         document.getElementById('queueGaragesCount').textContent = garagesOrder.length;
+        const dateStr = document.getElementById('queueDate')?.value || '';
+        const shift = document.getElementById('queueShift')?.value || 'День';
+
         tbody.innerHTML = '';
         if (!garagesOrder.length) {
-            tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">Добавьте самосвалы во вкладке «База самосвалов»</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">Добавьте самосвалы во вкладке «Самосвалы»</td></tr>';
             document.getElementById('queueActiveRowBanner').classList.add('hidden');
             updateQueueStats();
             return;
@@ -1799,15 +2534,44 @@
             if (!queueDrafts[g]) queueDrafts[g] = { tabel: '', trips: '' };
             const d = queueDrafts[g];
             const normT = normalizeCode(d.tabel);
-            const driverName = normT && driversMap[normT] ? driversMap[normT] : '';
+            const hasT = String(d.tabel || '').trim().length > 0;
+            const driverFound = normT && Object.prototype.hasOwnProperty.call(driversMap, normT);
+            const driverName = driverFound ? driversMap[normT] : '';
+            const note = garagesMap[g] ? `<div class="sub-note">${escapeHtml(garagesMap[g])}</div>` : '';
+            const availWarn = driverFound ? getDriverAvailabilityWarning(normT, dateStr, shift) : '';
+
+            let driverSub = '';
+            if (hasT && !driverFound) {
+                driverSub = '<div class="sub-note-err">✕ Табель не найден в базе</div>';
+            } else if (availWarn) {
+                driverSub = `<div class="sub-note-warn">${escapeHtml(availWarn)}</div>`;
+            } else if (driverFound) {
+                driverSub = '<div class="sub-note">✓ Из базы водителей</div>';
+            }
+
             const tr = document.createElement('tr');
             tr.onclick = () => setActiveQueueRow(idx);
             tr.innerHTML = `
                 <td><span class="queue-pos-badge">${idx + 1}</span></td>
-                <td><span class="garage-tag">№${escapeHtml(g)}</span></td>
-                <td><input type="text" inputmode="numeric" class="compact-input" value="${escapeHtml(d.tabel)}" onfocus="setActiveQueueRow(${idx})" oninput="enforceDigitsOnly(this); onQueueDraftChange('${escapeHtml(g)}', 'tabel', this.value, ${idx})"></td>
-                <td><input type="text" readonly tabindex="-1" class="compact-input" id="qDriver_${idx}" value="${escapeHtml(driverName)}"></td>
-                <td><input type="number" min="1" max="100" class="compact-input" value="${escapeHtml(d.trips)}" onfocus="setActiveQueueRow(${idx})" oninput="onQueueDraftChange('${escapeHtml(g)}', 'trips', this.value, ${idx})"></td>
+                <td><span class="garage-tag">№${escapeHtml(g)}</span>${note}</td>
+                <td>
+                    <input type="text" inputmode="numeric" id="qTabel_${idx}" class="compact-input ${hasT && !driverFound ? 'input-invalid' : ''}"
+                           value="${escapeHtml(d.tabel)}" placeholder="Табель"
+                           onfocus="setActiveQueueRow(${idx})"
+                           oninput="enforceDigitsOnly(this); onQueueDraftChange('${escapeHtml(g)}', 'tabel', this.value, ${idx})"
+                           onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('qTrips_${idx}')?.focus();}">
+                </td>
+                <td>
+                    <input type="text" readonly tabindex="-1" class="compact-input" id="qDriver_${idx}" value="${escapeHtml(driverName)}" placeholder="—">
+                    <div id="qDriverSub_${idx}">${driverSub}</div>
+                </td>
+                <td>
+                    <input type="number" min="1" max="100" id="qTrips_${idx}" class="compact-input"
+                           value="${escapeHtml(d.trips)}" placeholder="0"
+                           onfocus="setActiveQueueRow(${idx})"
+                           oninput="onQueueDraftChange('${escapeHtml(g)}', 'trips', this.value, ${idx})"
+                           onkeydown="if(event.key==='Enter'){event.preventDefault(); const nextInp=document.getElementById('qTabel_${idx + 1}'); if(nextInp) nextInp.focus(); else saveQueueTrips();}">
+                </td>
             `;
             tbody.appendChild(tr);
         });
@@ -1822,10 +2586,44 @@
     function onQueueDraftChange(garage, field, val, idx) {
         if (!queueDrafts[garage]) queueDrafts[garage] = { tabel: '', trips: '' };
         queueDrafts[garage][field] = val.trim();
+
+        const dateStr = document.getElementById('queueDate')?.value || '';
+        const shift = document.getElementById('queueShift')?.value || 'День';
+        const normT = normalizeCode(queueDrafts[garage].tabel);
+        const hasT = String(queueDrafts[garage].tabel || '').trim().length > 0;
+        const driverFound = normT && Object.prototype.hasOwnProperty.call(driversMap, normT);
+
+        if (field === 'tabel' && dateStr && normT && driverFound) {
+            recordManualAssignment(dateStr, shift, garage, normT);
+            saveLocalOnly();
+        } else if (field === 'trips' && String(val || '').trim().length > 0 && dateStr) {
+            const k = getShiftKey(dateStr, shift);
+            if (!manualLocks[k]) manualLocks[k] = {};
+            manualLocks[k][garage] = true;
+            saveLocalOnly();
+        }
+
         const driverInput = document.getElementById(`qDriver_${idx}`);
+        const tabelInput = document.getElementById(`qTabel_${idx}`);
+        const subEl = document.getElementById(`qDriverSub_${idx}`);
+
         if (driverInput) {
-            const normT = normalizeCode(queueDrafts[garage].tabel);
-            driverInput.value = normT && driversMap[normT] ? driversMap[normT] : '';
+            driverInput.value = driverFound ? driversMap[normT] : '';
+        }
+        if (tabelInput) {
+            tabelInput.classList.toggle('input-invalid', Boolean(hasT && !driverFound));
+        }
+        if (subEl) {
+            const availWarn = driverFound ? getDriverAvailabilityWarning(normT, dateStr, shift) : '';
+            if (hasT && !driverFound) {
+                subEl.innerHTML = '<div class="sub-note-err">✕ Табель не найден в базе</div>';
+            } else if (availWarn) {
+                subEl.innerHTML = `<div class="sub-note-warn">${escapeHtml(availWarn)}</div>`;
+            } else if (driverFound) {
+                subEl.innerHTML = '<div class="sub-note">✓ Из базы водителей</div>';
+            } else {
+                subEl.innerHTML = '';
+            }
         }
         setActiveQueueRow(idx);
         updateQueueStats();
@@ -1841,7 +2639,12 @@
     }
 
     function clearQueueInputsOnly() {
+        const dateStr = document.getElementById('queueDate')?.value || '';
+        const shift = document.getElementById('queueShift')?.value || 'День';
+        const k = getShiftKey(dateStr, shift);
+        if (manualLocks[k]) delete manualLocks[k];
         garagesOrder.forEach(g => { queueDrafts[g] = { tabel: '', trips: '' }; });
+        populateQueueFromDateShift(dateStr, shift, true);
         renderQueueEntryTable();
     }
 
@@ -1861,10 +2664,11 @@
         garagesOrder.forEach(g => {
             const d = queueDrafts[g] || { tabel: '', trips: '' };
             const t = normalizeCode(d.tabel);
+            const hasTrips = String(d.trips || '').trim().length > 0;
             const trips = parseInt(d.trips, 10);
-            if (!t && !d.trips) return;
+            if (!t && !hasTrips) return;
             if (!Object.prototype.hasOwnProperty.call(garagesMap, g)) return errs.push(`Гар. №${g}: самосвал не найден в базе самосвалов`);
-            if (!driversMap[t]) return errs.push(`Гар. №${g}: табель №${t || '—'} не найден в базе водителей`);
+            if (!t || !Object.prototype.hasOwnProperty.call(driversMap, t)) return errs.push(`Гар. №${g}: табель №${t || '—'} не найден в базе водителей`);
             if (isNaN(trips) || trips < 1 || trips > 100) return errs.push(`Гар. №${g}: укажите рейсы (1–100)`);
             candidateRows.push({ garage: g, tabel: t, trips });
         });
@@ -1895,6 +2699,7 @@
 
         const now = getNowFormatted();
         rows.forEach(r => {
+            recordManualAssignment(date, shift, r.garage, r.tabel);
             tripsLog.unshift({
                 id: Date.now() + Math.floor(Math.random() * 10000),
                 tabel: r.tabel,
@@ -1911,6 +2716,7 @@
         });
 
         saveData();
+        populateQueueFromDateShift(date, shift, false);
         renderQueueEntryTable();
         toast.textContent = `✓ Сохранено записей: ${rows.length}`;
         toast.classList.remove('hidden');
@@ -1918,13 +2724,21 @@
 
     function autoFillDriverName() {
         const t = normalizeCode(document.getElementById('adminTabel').value.trim());
+        const dateStr = document.getElementById('adminDate')?.value || '';
+        const shift = document.getElementById('adminShift')?.value || 'День';
         const nameEl = document.getElementById('adminFullName');
         const st = document.getElementById('autoFillStatus');
         if (!t) { nameEl.value = ''; st.textContent = ''; return; }
         if (driversMap[t]) {
             nameEl.value = driversMap[t];
-            st.className = 'hint';
-            st.textContent = '✓ Найден в базе';
+            const warn = getDriverAvailabilityWarning(t, dateStr, shift);
+            if (warn) {
+                st.className = 'hint-warn';
+                st.textContent = `✓ Найден в базе • ${warn}`;
+            } else {
+                st.className = 'hint';
+                st.textContent = '✓ Найден в базе';
+            }
         } else {
             nameEl.value = '';
             st.className = 'hint-error';
@@ -1938,7 +2752,7 @@
         if (!g) { st.textContent = ''; return; }
         if (Object.prototype.hasOwnProperty.call(garagesMap, g)) {
             st.className = 'hint';
-            st.textContent = '✓ Самосвал найден в базе';
+            st.textContent = garagesMap[g] ? `✓ Самосвал найден (${garagesMap[g]})` : '✓ Самосвал найден в базе';
         } else {
             st.className = 'hint-error';
             st.textContent = '✕ Нет в базе самосвалов';
@@ -1981,6 +2795,7 @@
         }
 
         const now = getNowFormatted();
+        recordManualAssignment(date, shift, garage, tabel);
         tripsLog.unshift({
             id: Date.now(),
             tabel,
@@ -2006,6 +2821,7 @@
         toast.classList.remove('hidden');
     }
 
+    /* ==================== ЖУРНАЛ И РЕДАКТИРОВАНИЕ ==================== */
     function promptEditTripModal(id) {
         if (!requireAdminAuth()) return;
         const item = tripsLog.find(r => r.id === id);
@@ -2077,6 +2893,7 @@
             summary: `Было: рейсов ${prevTrips}, ${prevShift}, ${formatDateRu(prevDate)}, гар. №${prevGarage || '—'}, таб. №${prevTabel} → Стало: рейсов ${newTrips}, ${newShift}, ${formatDateRu(newDate)}, гар. №${newGarage}, таб. №${newTabel}`
         });
 
+        recordManualAssignment(newDate, newShift, newGarage, newTabel);
         saveData();
         closeEditModal();
         renderAdminTable();
@@ -2153,6 +2970,7 @@
         document.getElementById('adminFilteredTripsSum').textContent = sum;
     }
 
+    /* ==================== ПОИСК ДЛЯ ВОДИТЕЛЕЙ ==================== */
     function hideDriverSearchAlert() {
         document.getElementById('driverSearchAlert').classList.add('hidden');
     }
@@ -2235,6 +3053,36 @@
         document.getElementById('totalTripsSum').textContent = totalTrips;
     }
 
+    /* ==================== ГОРЯЧИЕ КЛАВИШИ ==================== */
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (!document.getElementById('authModal').classList.contains('hidden')) closeAuthModal();
+            if (!document.getElementById('editTripModal').classList.contains('hidden')) closeEditModal();
+            if (!document.getElementById('editGarageModal').classList.contains('hidden')) closeEditGarageModal();
+            if (!document.getElementById('editDriverModal').classList.contains('hidden')) closeEditDriverModal();
+            if (!document.getElementById('historyModal').classList.contains('hidden')) closeHistoryModal();
+            if (!document.getElementById('duplicateConfirmModal').classList.contains('hidden')) resolveDuplicateConfirm(false);
+        }
+
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && isAdminLoggedIn && !document.getElementById('adminView').classList.contains('hidden')) {
+            if (!document.getElementById('adminRepeatTab').classList.contains('hidden')) {
+                e.preventDefault();
+                saveRepeatTrips();
+            } else if (!document.getElementById('adminAddTab').classList.contains('hidden') && !document.getElementById('entryQueueMode').classList.contains('hidden')) {
+                e.preventDefault();
+                saveQueueTrips();
+            }
+        }
+
+        if (e.altKey && isAdminLoggedIn && !document.getElementById('adminView').classList.contains('hidden')) {
+            const tabMap = { '1': 'add', '2': 'repeat', '3': 'drivers', '4': 'garages', '5': 'history', '6': 'messages' };
+            if (tabMap[e.key]) {
+                e.preventDefault();
+                switchAdminTab(tabMap[e.key]);
+            }
+        }
+    });
+
     window.handleLogoSecretClick = handleLogoSecretClick;
     window.goToHomePage = goToHomePage;
     window.logoutAdmin = logoutAdmin;
@@ -2243,6 +3091,14 @@
     window.handleAuth = handleAuth;
     window.switchEntryMode = switchEntryMode;
     window.switchAdminTab = switchAdminTab;
+    window.onShiftOrDateChanged = onShiftOrDateChanged;
+    window.rebuildRepeatRows = rebuildRepeatRows;
+    window.addEmptyRepeatRow = addEmptyRepeatRow;
+    window.removeRepeatRow = removeRepeatRow;
+    window.clearRepeatTripsOnly = clearRepeatTripsOnly;
+    window.onRepeatFieldChange = onRepeatFieldChange;
+    window.stepRepeatTrips = stepRepeatTrips;
+    window.saveRepeatTrips = saveRepeatTrips;
     window.sendDriverMessage = sendDriverMessage;
     window.deleteDriverMessage = deleteDriverMessage;
     window.registerDriverInBase = registerDriverInBase;
@@ -2277,12 +3133,12 @@
     window.hideDriverSearchAlert = hideDriverSearchAlert;
     window.searchDriverTrips = searchDriverTrips;
     window.resetFilters = resetFilters;
-    window.syncSharedDate = syncSharedDate;
-    window.syncSharedShift = syncSharedShift;
     window.enforceDigitsOnly = enforceDigitsOnly;
 
     normalizeGaragesOrder();
     setInitialDates();
+    seedAssignmentsFromLogIfMissing();
+    populateQueueFromDateShift(document.getElementById('queueDate').value, document.getElementById('queueShift').value, false);
     updateMessagesTabBadge();
     restoreSavedSession();
     goToHomePage();
