@@ -2459,7 +2459,7 @@
             answeredAt: null
         });
 
-        saveData();
+        await saveRecordToFirestore('questions', { id, tabel, question, createdAt, answer, answeredBy, answeredAt });
 
         document.getElementById('questionTextInput').value = '';
         const toast = document.getElementById('driverQuestionToast');
