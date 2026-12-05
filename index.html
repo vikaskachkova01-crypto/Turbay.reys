@@ -1122,11 +1122,23 @@
 
 <script>
     // =========================================================================
-    // ХРАНИЛИЩЕ ДАННЫХ И СОСТОЯНИЯ В БРАУЗЕРЕ (LOCALSTORAGE + WINDOW.NAME)
+    // ХРАНИЛИЩЕ ДАННЫХ И СОСТОЯНИЯ В БРАУЗЕРЕ
     // =========================================================================
+    const SESSION_KEY = 'dump_admin_session';
+    const SESSION_PREFIX = 'DUMP_SESSION:';
+
     function safeJsonParse(key, fallback) {
         try {
             const raw = localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+            return fallback;
+        }
+    }
+
+    function safeSessionStorageParse(key, fallback) {
+        try {
+            const raw = sessionStorage.getItem(key);
             return raw ? JSON.parse(raw) : fallback;
         } catch (err) {
             return fallback;
@@ -1139,21 +1151,48 @@
     let tripsLog = safeJsonParse('dump_trips_log', []);
     let questionsLog = safeJsonParse('dump_questions_log', []);
     let adminAccount = safeJsonParse('dump_admin_acc', null);
-    let savedSession = safeJsonParse('dump_admin_session', null);
     let queueDrafts = safeJsonParse('dump_queue_drafts', {});
 
-    function restoreSessionState() {
-        if (savedSession && savedSession.loggedIn && savedSession.operator) {
-            return savedSession.operator;
+    function saveSessionState(loggedIn, operator) {
+        if (loggedIn && operator) {
+            const payload = JSON.stringify({
+                loggedIn: true,
+                operator: String(operator)
+            });
+            try { localStorage.setItem(SESSION_KEY, payload); } catch (e) {}
+            try { sessionStorage.setItem(SESSION_KEY, payload); } catch (e) {}
+            try { window.name = SESSION_PREFIX + payload; } catch (e) {}
+        } else {
+            try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+            try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+            try {
+                if (typeof window.name === 'string' && window.name.startsWith(SESSION_PREFIX)) {
+                    window.name = '';
+                }
+            } catch (e) {}
         }
+    }
+
+    function restoreSessionState() {
+        const fromLocal = safeJsonParse(SESSION_KEY, null);
+        if (fromLocal && fromLocal.loggedIn && fromLocal.operator) {
+            return String(fromLocal.operator);
+        }
+
+        const fromSession = safeSessionStorageParse(SESSION_KEY, null);
+        if (fromSession && fromSession.loggedIn && fromSession.operator) {
+            return String(fromSession.operator);
+        }
+
         try {
-            if (typeof window.name === 'string' && window.name.startsWith('DUMP_SESSION:')) {
-                const parsed = JSON.parse(window.name.slice('DUMP_SESSION:'.length));
+            if (typeof window.name === 'string' && window.name.startsWith(SESSION_PREFIX)) {
+                const parsed = JSON.parse(window.name.slice(SESSION_PREFIX.length));
                 if (parsed && parsed.loggedIn && parsed.operator) {
-                    return parsed.operator;
+                    return String(parsed.operator);
                 }
             }
         } catch (e) {}
+
         return null;
     }
 
@@ -1163,30 +1202,6 @@
     let currentAdminTab = localStorage.getItem('dump_admin_tab') || 'add';
     let currentEntryMode = localStorage.getItem('dump_entry_mode') || 'queue';
     let currentSearch = { tabel: '', garage: '' };
-
-    function saveSessionState() {
-        if (isAdminLoggedIn && currentOperator) {
-            const payload = JSON.stringify({
-                loggedIn: true,
-                operator: currentOperator
-            });
-            try {
-                localStorage.setItem('dump_admin_session', payload);
-            } catch (e) {}
-            try {
-                window.name = 'DUMP_SESSION:' + payload;
-            } catch (e) {}
-        } else {
-            try {
-                localStorage.removeItem('dump_admin_session');
-            } catch (e) {}
-            try {
-                if (typeof window.name === 'string' && window.name.startsWith('DUMP_SESSION:')) {
-                    window.name = '';
-                }
-            } catch (e) {}
-        }
-    }
 
     function saveQueueDrafts() {
         try {
@@ -1198,11 +1213,11 @@
 
     function saveData() {
         normalizeGaragesOrder();
-        localStorage.setItem('dump_drivers_map', JSON.stringify(driversMap));
-        localStorage.setItem('dump_garages_map', JSON.stringify(garagesMap));
-        localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder));
-        localStorage.setItem('dump_trips_log', JSON.stringify(tripsLog));
-        localStorage.setItem('dump_questions_log', JSON.stringify(questionsLog));
+        try { localStorage.setItem('dump_drivers_map', JSON.stringify(driversMap)); } catch (e) {}
+        try { localStorage.setItem('dump_garages_map', JSON.stringify(garagesMap)); } catch (e) {}
+        try { localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder)); } catch (e) {}
+        try { localStorage.setItem('dump_trips_log', JSON.stringify(tripsLog)); } catch (e) {}
+        try { localStorage.setItem('dump_questions_log', JSON.stringify(questionsLog)); } catch (e) {}
         saveQueueDrafts();
         updateUnansweredBadge();
     }
@@ -1229,7 +1244,7 @@
             });
 
         garagesOrder = cleaned;
-        localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder));
+        try { localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder)); } catch (e) {}
     }
 
     function setInitialDates() {
@@ -1251,7 +1266,7 @@
     function syncSharedDate(sourceId) {
         const val = document.getElementById(sourceId).value;
         if (!val) return;
-        localStorage.setItem('dump_shared_date', val);
+        try { localStorage.setItem('dump_shared_date', val); } catch (e) {}
         document.getElementById('adminDate').value = val;
         document.getElementById('queueDate').value = val;
     }
@@ -1259,7 +1274,7 @@
     function syncSharedShift(sourceId) {
         const val = document.getElementById(sourceId).value;
         if (!val) return;
-        localStorage.setItem('dump_shared_shift', val);
+        try { localStorage.setItem('dump_shared_shift', val); } catch (e) {}
         document.getElementById('adminShift').value = val;
         document.getElementById('queueShift').value = val;
     }
@@ -1300,23 +1315,28 @@
         document.getElementById('driverView').classList.remove('hidden');
         document.getElementById('homeHeaderBtn').classList.add('hidden');
 
-        if (isAdminLoggedIn) {
+        if (isAdminLoggedIn && currentOperator) {
+            const badge = document.getElementById('activeOperatorBadge');
+            badge.textContent = `👤 ${currentOperator}`;
+            badge.classList.remove('hidden');
             document.getElementById('authHeaderBtn').textContent = 'Кабинет диспетчера';
         } else {
+            document.getElementById('activeOperatorBadge').classList.add('hidden');
             document.getElementById('authHeaderBtn').textContent = 'Вход диспетчера';
         }
     }
 
     function openAuthModal() {
-        if (isAdminLoggedIn) {
+        if (isAdminLoggedIn && currentOperator) {
             const adminViewHidden = document.getElementById('adminView').classList.contains('hidden');
             if (adminViewHidden) {
                 enterAdminMode(currentOperator);
                 return;
             }
+            // Явный выход из учётной записи по кнопке «Выйти»
             isAdminLoggedIn = false;
             currentOperator = null;
-            saveSessionState();
+            saveSessionState(false, null);
             document.getElementById('activeOperatorBadge').classList.add('hidden');
             goToHomePage();
             return;
@@ -1350,7 +1370,7 @@
 
         if (!adminAccount) {
             adminAccount = { login, pass };
-            localStorage.setItem('dump_admin_acc', JSON.stringify(adminAccount));
+            try { localStorage.setItem('dump_admin_acc', JSON.stringify(adminAccount)); } catch (err) {}
             enterAdminMode(login);
         } else {
             if (login === adminAccount.login && pass === adminAccount.pass) {
@@ -1363,12 +1383,12 @@
 
     function enterAdminMode(login) {
         isAdminLoggedIn = true;
-        currentOperator = login;
-        saveSessionState();
+        currentOperator = String(login);
+        saveSessionState(true, currentOperator);
         closeAuthModal();
 
         const badge = document.getElementById('activeOperatorBadge');
-        badge.textContent = `👤 ${login}`;
+        badge.textContent = `👤 ${currentOperator}`;
         badge.classList.remove('hidden');
         document.getElementById('driverView').classList.add('hidden');
         document.getElementById('adminView').classList.remove('hidden');
@@ -1384,7 +1404,7 @@
     // =========================================================================
     function applyEntryModeUI(mode) {
         currentEntryMode = (mode === 'single') ? 'single' : 'queue';
-        localStorage.setItem('dump_entry_mode', currentEntryMode);
+        try { localStorage.setItem('dump_entry_mode', currentEntryMode); } catch (e) {}
 
         const queueModeEl = document.getElementById('entryQueueMode');
         const singleModeEl = document.getElementById('entrySingleMode');
@@ -1413,7 +1433,7 @@
     function applyAdminTabUI(tab) {
         const validTabs = ['add', 'drivers', 'garages', 'history', 'questions'];
         currentAdminTab = validTabs.includes(tab) ? tab : 'add';
-        localStorage.setItem('dump_admin_tab', currentAdminTab);
+        try { localStorage.setItem('dump_admin_tab', currentAdminTab); } catch (e) {}
 
         document.getElementById('adminAddTab').classList.add('hidden');
         document.getElementById('adminDriversTab').classList.add('hidden');
@@ -2816,7 +2836,7 @@
     updateUnansweredBadge();
 
     if (isAdminLoggedIn && currentOperator) {
-        saveSessionState();
+        saveSessionState(true, currentOperator);
         enterAdminMode(currentOperator);
     } else {
         goToHomePage();
