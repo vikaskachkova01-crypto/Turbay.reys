@@ -328,6 +328,23 @@
             white-space: pre-line;
         }
 
+        .active-row-banner {
+            background: rgba(234, 179, 8, 0.12);
+            border: 1px solid rgba(234, 179, 8, 0.55);
+            color: #fde047;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        tr.active-entry-row td {
+            background-color: rgba(234, 179, 8, 0.12) !important;
+            border-top: 1px solid rgba(234, 179, 8, 0.45);
+            border-bottom: 1px solid rgba(234, 179, 8, 0.45);
+        }
+
         .driver-badge {
             background: rgba(234, 179, 8, 0.15);
             border: 1px solid var(--primary);
@@ -462,6 +479,13 @@
             padding: 10px 12px;
             margin-bottom: 10px;
             font-size: 0.85rem;
+        }
+
+        .confirm-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 18px;
         }
     </style>
 </head>
@@ -623,6 +647,8 @@
                     <span>Рейсов к записи: <strong id="queueTripsSum">0</strong></span>
                 </div>
 
+                <div id="queueActiveRowBanner" class="active-row-banner hidden"></div>
+
                 <div style="overflow-x: auto;">
                     <table>
                         <thead>
@@ -685,19 +711,30 @@
 
         <div id="adminDriversTab" class="card hidden">
             <h2>База водителей</h2>
-            <form onsubmit="registerDriverInBase(event)" style="margin-bottom: 20px;">
+            <div id="driversBaseAlert" class="error-alert hidden"></div>
+            <form onsubmit="registerDriverInBase(event)" style="margin-bottom: 14px;">
                 <div class="row-3">
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Табельный № *</label>
-                        <input type="text" inputmode="numeric" id="baseDriverTabel" required placeholder="1045" oninput="enforceDigitsOnly(this)">
+                        <input type="text" inputmode="numeric" id="baseDriverTabel" required placeholder="1045" oninput="enforceDigitsOnly(this); hideDriversBaseAlert();">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Фамилия Имя *</label>
-                        <input type="text" id="baseDriverName" required placeholder="Петров Алексей">
+                        <input type="text" id="baseDriverName" required placeholder="Петров Алексей" oninput="hideDriversBaseAlert();">
                     </div>
                     <button type="submit">Добавить</button>
                 </div>
             </form>
+            <div class="row" style="margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Фильтр и поиск по табельному №</label>
+                    <input type="text" inputmode="numeric" id="filterDriverTabel" placeholder="Поиск по табелю..." oninput="enforceDigitsOnly(this); renderDriversBaseTable();">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Поиск по ФИО водителя</label>
+                    <input type="text" id="filterDriverName" placeholder="Поиск по имени..." oninput="renderDriversBaseTable();">
+                </div>
+            </div>
             <div style="overflow-x: auto;">
                 <table>
                     <thead><tr><th>Табель №</th><th>Фамилия Имя</th><th style="text-align:right;">Действия</th></tr></thead>
@@ -708,19 +745,30 @@
 
         <div id="adminGaragesTab" class="card hidden">
             <h2>База самосвалов</h2>
-            <form onsubmit="registerGarageInBase(event)" style="margin-bottom: 20px;">
+            <div id="garagesBaseAlert" class="error-alert hidden"></div>
+            <form onsubmit="registerGarageInBase(event)" style="margin-bottom: 14px;">
                 <div class="row-3">
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Гаражный № *</label>
-                        <input type="text" inputmode="numeric" id="baseGarageNumber" required placeholder="052" oninput="enforceDigitsOnly(this)">
+                        <input type="text" inputmode="numeric" id="baseGarageNumber" required placeholder="052" oninput="enforceDigitsOnly(this); hideGaragesBaseAlert();">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Модель / Примечание</label>
-                        <input type="text" id="baseGarageNote" placeholder="КАМАЗ-6520">
+                        <input type="text" id="baseGarageNote" placeholder="КАМАЗ-6520" oninput="hideGaragesBaseAlert();">
                     </div>
                     <button type="submit">Добавить</button>
                 </div>
             </form>
+            <div class="row" style="margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Фильтр и поиск по гаражному №</label>
+                    <input type="text" inputmode="numeric" id="filterGarageNumber" placeholder="Поиск по гаражному №..." oninput="enforceDigitsOnly(this); renderGaragesBaseTable();">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Поиск по модели / примечанию</label>
+                    <input type="text" id="filterGarageNote" placeholder="Поиск по модели..." oninput="renderGaragesBaseTable();">
+                </div>
+            </div>
             <div style="overflow-x: auto;">
                 <table>
                     <thead><tr><th style="width:70px;">№</th><th>Гаражный №</th><th>Примечание</th><th style="text-align:right;">Действия</th></tr></thead>
@@ -764,6 +812,21 @@
 
 </div>
 
+<!-- Модалка подтверждения повтора за смену -->
+<div id="duplicateConfirmModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0;">Повтор за смену</h2>
+            <button class="secondary" onclick="resolveDuplicateConfirm(false)" style="padding:4px 10px;">✕</button>
+        </div>
+        <div id="duplicateConfirmText" style="font-size: 0.9rem; line-height: 1.5; white-space: pre-line; color: var(--text);"></div>
+        <div class="confirm-actions">
+            <button type="button" onclick="resolveDuplicateConfirm(true)">Да</button>
+            <button type="button" class="secondary" style="width:100%;" onclick="resolveDuplicateConfirm(false)">Отмена</button>
+        </div>
+    </div>
+</div>
+
 <!-- Модалка входа диспетчера -->
 <div id="authModal" class="modal-overlay hidden">
     <div class="modal">
@@ -786,7 +849,7 @@
     </div>
 </div>
 
-<!-- Модалка редактирования -->
+<!-- Модалка редактирования рейса -->
 <div id="editTripModal" class="modal-overlay hidden">
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
@@ -800,6 +863,52 @@
             <div class="form-group"><label>Дата *</label><input type="date" id="editTripDate" required></div>
             <div class="form-group"><label>Смена *</label><select id="editTripShift"><option value="День">День</option><option value="Ночь">Ночь</option></select></div>
             <div class="form-group"><label>Рейсов *</label><input type="number" id="editTripTrips" min="1" max="100" required></div>
+            <button type="submit">Сохранить</button>
+        </form>
+    </div>
+</div>
+
+<!-- Модалка изменения самосвала -->
+<div id="editGarageModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0;">Изменение самосвала</h2>
+            <button class="secondary" onclick="closeEditGarageModal()" style="padding:4px 10px;">✕</button>
+        </div>
+        <div id="editGarageError" class="error-alert hidden"></div>
+        <form onsubmit="saveEditedGarage(event)">
+            <input type="hidden" id="editGarageOldNumber">
+            <div class="form-group">
+                <label>Гаражный № *</label>
+                <input type="text" inputmode="numeric" id="editGarageNewNumber" required oninput="enforceDigitsOnly(this); hideEditGarageError();">
+            </div>
+            <div class="form-group">
+                <label>Модель / Примечание</label>
+                <input type="text" id="editGarageNewNote" oninput="hideEditGarageError();">
+            </div>
+            <button type="submit">Сохранить</button>
+        </form>
+    </div>
+</div>
+
+<!-- Модалка изменения водителя -->
+<div id="editDriverModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0;">Изменение водителя</h2>
+            <button class="secondary" onclick="closeEditDriverModal()" style="padding:4px 10px;">✕</button>
+        </div>
+        <div id="editDriverError" class="error-alert hidden"></div>
+        <form onsubmit="saveEditedDriver(event)">
+            <input type="hidden" id="editDriverOldTabel">
+            <div class="form-group">
+                <label>Табельный № *</label>
+                <input type="text" inputmode="numeric" id="editDriverNewTabel" required oninput="enforceDigitsOnly(this); hideEditDriverError();">
+            </div>
+            <div class="form-group">
+                <label>Фамилия Имя *</label>
+                <input type="text" id="editDriverNewName" required oninput="hideEditDriverError();">
+            </div>
             <button type="submit">Сохранить</button>
         </form>
     </div>
@@ -871,11 +980,14 @@
     let tripsLog = (safeJsonParse('dump_trips_log', []) || []).map(item => ({
         ...item,
         tabel: normalizeCode(item.tabel),
-        garage: normalizeCode(item.garage)
+        garage: normalizeCode(item.garage),
+        history: Array.isArray(item.history) ? item.history : []
     }));
     let driverMessages = safeJsonParse('dump_driver_messages', []) || [];
     let adminAccount = safeJsonParse('dump_admin_acc_v2', null);
     let queueDrafts = {};
+    let activeQueueRowIndex = null;
+    let duplicateConfirmResolver = null;
 
     let isAdminLoggedIn = false;
     let currentOperator = null;
@@ -962,7 +1074,8 @@
                         tripsLog = data.tripsLog.map(item => ({
                             ...item,
                             tabel: normalizeCode(item.tabel),
-                            garage: normalizeCode(item.garage)
+                            garage: normalizeCode(item.garage),
+                            history: Array.isArray(item.history) ? item.history : []
                         }));
                     }
                     if (Array.isArray(data.driverMessages)) {
@@ -1032,22 +1145,28 @@
         return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} в ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
+    function compareNumericAsc(a, b) {
+        const na = Number(a);
+        const nb = Number(b);
+        if (!Number.isNaN(na) && !Number.isNaN(nb)) {
+            return na - nb;
+        }
+        return String(a).localeCompare(String(b), undefined, { numeric: true });
+    }
+
     function normalizeGaragesOrder() {
-        const cleaned = [];
-        const seen = new Set();
+        const allKeys = new Set();
         garagesOrder.forEach(g => {
             const key = normalizeCode(g);
-            if (key && Object.prototype.hasOwnProperty.call(garagesMap, key) && !seen.has(key)) {
-                cleaned.push(key);
-                seen.add(key);
+            if (key && Object.prototype.hasOwnProperty.call(garagesMap, key)) {
+                allKeys.add(key);
             }
         });
-        Object.keys(garagesMap)
-            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-            .forEach(g => {
-                if (!seen.has(g)) { cleaned.push(g); seen.add(g); }
-            });
-        garagesOrder = cleaned;
+        Object.keys(garagesMap).forEach(g => {
+            const key = normalizeCode(g);
+            if (key) allKeys.add(key);
+        });
+        garagesOrder = Array.from(allKeys).sort(compareNumericAsc);
     }
 
     function setInitialDates() {
@@ -1086,7 +1205,10 @@
     function goToHomePage() {
         closeAuthModal();
         closeEditModal();
+        closeEditGarageModal();
+        closeEditDriverModal();
         closeHistoryModal();
+        if (duplicateConfirmResolver) resolveDuplicateConfirm(false);
         document.getElementById('adminView').classList.add('hidden');
         document.getElementById('driverView').classList.remove('hidden');
         document.getElementById('homeHeaderBtn').classList.add('hidden');
@@ -1210,27 +1332,88 @@
         if (tab === 'messages') renderAdminMessages();
     }
 
-    function findExistingShiftGarageRecord(garage, date, shift) {
+    function findExistingShiftGarageRecord(garage, date, shift, excludeId = null) {
         const normG = normalizeCode(garage);
         return tripsLog.find(item =>
+            item.id !== excludeId &&
             normalizeCode(item.garage) === normG &&
             item.date === date &&
             item.shift === shift
         ) || null;
     }
 
-    function confirmDuplicateGarageForShift(garage, date, shift, existingRecord, newTrips, newTabel) {
+    function findExistingShiftTabelRecord(tabel, date, shift, excludeId = null) {
+        const normT = normalizeCode(tabel);
+        return tripsLog.find(item =>
+            item.id !== excludeId &&
+            normalizeCode(item.tabel) === normT &&
+            item.date === date &&
+            item.shift === shift
+        ) || null;
+    }
+
+    function resolveDuplicateConfirm(choice) {
+        document.getElementById('duplicateConfirmModal').classList.add('hidden');
+        const resolver = duplicateConfirmResolver;
+        duplicateConfirmResolver = null;
+        if (resolver) resolver(Boolean(choice));
+    }
+
+    function confirmDuplicateShiftEntry(garage, tabel, date, shift, newTrips, dupGarageRec, dupTabelRec) {
         const normG = normalizeCode(garage);
-        const normOldT = normalizeCode(existingRecord.tabel);
-        const normNewT = normalizeCode(newTabel);
-        const oldName = driversMap[normOldT] || 'Водитель';
-        const newName = driversMap[normNewT] || 'Водитель';
-        return confirm(
-            `Самосвал №${normG} уже есть за смену (${formatDateRu(date)}, ${shift}).\n\n` +
-            `Уже записано: ${existingRecord.trips} рейсов (таб. №${normOldT} — ${oldName}).\n` +
-            `Новая запись: ${newTrips} рейсов (таб. №${normNewT} — ${newName}).\n\n` +
-            `Хотите добавить его повторно за эту же смену?`
-        );
+        const normT = normalizeCode(tabel);
+        const newName = driversMap[normT] || 'Водитель';
+        const reasons = [];
+
+        if (dupGarageRec) {
+            const oldT = normalizeCode(dupGarageRec.tabel);
+            const oldName = driversMap[oldT] || 'Водитель';
+            reasons.push(`• Гаражный №${normG} уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupGarageRec.trips} рейсов (таб. №${oldT} — ${oldName})`);
+        }
+        if (dupTabelRec) {
+            const oldG = normalizeCode(dupTabelRec.garage) || '—';
+            reasons.push(`• Табель №${normT} (${newName}) уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupTabelRec.trips} рейсов (гар. №${oldG})`);
+        }
+
+        if (!reasons.length) return Promise.resolve(true);
+
+        const message =
+            `Повтор за смену (${formatDateRu(date)}, ${shift}):\n\n` +
+            reasons.join('\n') +
+            `\n\nНовая запись: гар. №${normG}, таб. №${normT} (${newName}), рейсов: ${newTrips}.\n\n` +
+            `Сохранить повторную запись?`;
+
+        return new Promise(resolve => {
+            duplicateConfirmResolver = resolve;
+            document.getElementById('duplicateConfirmText').textContent = message;
+            document.getElementById('duplicateConfirmModal').classList.remove('hidden');
+        });
+    }
+
+    function setActiveQueueRow(idx) {
+        activeQueueRowIndex = idx;
+        const tbody = document.getElementById('queueEntryTableBody');
+        const banner = document.getElementById('queueActiveRowBanner');
+        if (!tbody || !banner) return;
+
+        const trList = tbody.querySelectorAll('tr');
+        trList.forEach((tr, i) => {
+            tr.classList.toggle('active-entry-row', i === idx);
+        });
+
+        const garage = garagesOrder[idx];
+        if (!garage) {
+            banner.classList.add('hidden');
+            return;
+        }
+        const d = queueDrafts[garage] || { tabel: '', trips: '' };
+        const normT = normalizeCode(d.tabel);
+        const driverName = normT && driversMap[normT] ? driversMap[normT] : 'не выбран';
+        const note = garagesMap[garage] ? ` (${garagesMap[garage]})` : '';
+        const tripsVal = d.trips ? d.trips : '—';
+
+        banner.textContent = `Строка ${idx + 1}: Самосвал №${garage}${note} • Табель: ${normT || '—'} • Водитель: ${driverName} • Рейсов: ${tripsVal}`;
+        banner.classList.remove('hidden');
     }
 
     async function sendDriverMessage(e) {
@@ -1326,20 +1509,88 @@
         }).join('');
     }
 
+    function hideDriversBaseAlert() {
+        const el = document.getElementById('driversBaseAlert');
+        if (el) el.classList.add('hidden');
+    }
+
     function registerDriverInBase(e) {
         e.preventDefault();
         if (!requireAdminAuth()) return;
+        hideDriversBaseAlert();
         const el = document.getElementById('baseDriverTabel');
+        const nameEl = document.getElementById('baseDriverName');
         enforceDigitsOnly(el);
         const tabel = normalizeCode(el.value.trim());
-        const name = document.getElementById('baseDriverName').value.trim();
+        const name = nameEl.value.trim();
         if (!tabel || !name) return;
+
+        if (Object.prototype.hasOwnProperty.call(driversMap, tabel)) {
+            const errBox = document.getElementById('driversBaseAlert');
+            errBox.textContent = `❌ Ошибка: табельный №${tabel} уже внесён в базу (${driversMap[tabel]}). Повторное добавление запрещено — номер можно только изменить или удалить.`;
+            errBox.classList.remove('hidden');
+            return;
+        }
+
         driversMap[tabel] = name;
         saveData();
         el.value = '';
-        document.getElementById('baseDriverName').value = '';
+        nameEl.value = '';
         renderDriversBaseTable();
         renderQueueEntryTable();
+    }
+
+    function openEditDriverModal(tabel) {
+        if (!requireAdminAuth()) return;
+        const normT = normalizeCode(tabel);
+        if (!Object.prototype.hasOwnProperty.call(driversMap, normT)) return;
+        document.getElementById('editDriverError').classList.add('hidden');
+        document.getElementById('editDriverOldTabel').value = normT;
+        document.getElementById('editDriverNewTabel').value = normT;
+        document.getElementById('editDriverNewName').value = driversMap[normT];
+        document.getElementById('editDriverModal').classList.remove('hidden');
+    }
+
+    function closeEditDriverModal() {
+        document.getElementById('editDriverModal').classList.add('hidden');
+    }
+
+    function hideEditDriverError() {
+        document.getElementById('editDriverError').classList.add('hidden');
+    }
+
+    function saveEditedDriver(e) {
+        e.preventDefault();
+        if (!requireAdminAuth()) return;
+        const oldTabel = normalizeCode(document.getElementById('editDriverOldTabel').value);
+        const newTabel = normalizeCode(document.getElementById('editDriverNewTabel').value.trim());
+        const newName = document.getElementById('editDriverNewName').value.trim();
+
+        if (!newTabel || !newName) return;
+        if (newTabel !== oldTabel && Object.prototype.hasOwnProperty.call(driversMap, newTabel)) {
+            const errBox = document.getElementById('editDriverError');
+            errBox.textContent = `❌ Ошибка: табельный №${newTabel} уже занят (${driversMap[newTabel]}).`;
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        delete driversMap[oldTabel];
+        driversMap[newTabel] = newName;
+
+        if (newTabel !== oldTabel) {
+            tripsLog.forEach(item => {
+                if (normalizeCode(item.tabel) === oldTabel) item.tabel = newTabel;
+            });
+            Object.keys(queueDrafts).forEach(g => {
+                if (normalizeCode(queueDrafts[g]?.tabel) === oldTabel) queueDrafts[g].tabel = newTabel;
+            });
+        }
+
+        saveData();
+        closeEditDriverModal();
+        renderDriversBaseTable();
+        renderQueueEntryTable();
+        renderAdminTable();
     }
 
     function deleteDriverFromBase(tabel) {
@@ -1355,33 +1606,120 @@
     function renderDriversBaseTable() {
         const tbody = document.getElementById('driversBaseTableBody');
         tbody.innerHTML = '';
-        const entries = Object.entries(driversMap).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+        const fTabel = normalizeCode((document.getElementById('filterDriverTabel')?.value || '').trim());
+        const fName = (document.getElementById('filterDriverName')?.value || '').toLowerCase().trim();
+
+        const entries = Object.entries(driversMap)
+            .filter(([tabel, name]) => {
+                const okT = !fTabel || tabel.includes(fTabel);
+                const okN = !fName || String(name).toLowerCase().includes(fName);
+                return okT && okN;
+            })
+            .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+
         if (!entries.length) {
-            tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text-muted);text-align:center;">База водителей пуста</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text-muted);text-align:center;">Водители не найдены</td></tr>';
             return;
         }
         entries.forEach(([tabel, name]) => {
             const tr = document.createElement('tr');
-            tr.innerHTML = `<td><strong>№${escapeHtml(tabel)}</strong></td><td>${escapeHtml(name)}</td><td style="text-align:right;"><button class="danger" onclick="deleteDriverFromBase('${escapeHtml(tabel)}')">Удалить</button></td>`;
+            tr.innerHTML = `
+                <td><strong>№${escapeHtml(tabel)}</strong></td>
+                <td>${escapeHtml(name)}</td>
+                <td style="text-align:right;">
+                    <button class="edit-btn" onclick="openEditDriverModal('${escapeHtml(tabel)}')">Изменить</button>
+                    <button class="danger" onclick="deleteDriverFromBase('${escapeHtml(tabel)}')">Удалить</button>
+                </td>
+            `;
             tbody.appendChild(tr);
         });
+    }
+
+    function hideGaragesBaseAlert() {
+        const el = document.getElementById('garagesBaseAlert');
+        if (el) el.classList.add('hidden');
     }
 
     function registerGarageInBase(e) {
         e.preventDefault();
         if (!requireAdminAuth()) return;
+        hideGaragesBaseAlert();
         const el = document.getElementById('baseGarageNumber');
+        const noteEl = document.getElementById('baseGarageNote');
         enforceDigitsOnly(el);
         const garage = normalizeCode(el.value.trim());
-        const note = document.getElementById('baseGarageNote').value.trim();
+        const note = noteEl.value.trim();
         if (!garage) return;
+
+        if (Object.prototype.hasOwnProperty.call(garagesMap, garage)) {
+            const errBox = document.getElementById('garagesBaseAlert');
+            errBox.textContent = `❌ Ошибка: самосвал с гаражным №${garage} уже есть в базе. Повторно добавлять нельзя.`;
+            errBox.classList.remove('hidden');
+            return;
+        }
+
         garagesMap[garage] = note;
         if (!garagesOrder.includes(garage)) garagesOrder.push(garage);
         saveData();
         el.value = '';
-        document.getElementById('baseGarageNote').value = '';
+        noteEl.value = '';
         renderGaragesBaseTable();
         renderQueueEntryTable();
+    }
+
+    function openEditGarageModal(garage) {
+        if (!requireAdminAuth()) return;
+        const normG = normalizeCode(garage);
+        if (!Object.prototype.hasOwnProperty.call(garagesMap, normG)) return;
+        document.getElementById('editGarageError').classList.add('hidden');
+        document.getElementById('editGarageOldNumber').value = normG;
+        document.getElementById('editGarageNewNumber').value = normG;
+        document.getElementById('editGarageNewNote').value = garagesMap[normG] || '';
+        document.getElementById('editGarageModal').classList.remove('hidden');
+    }
+
+    function closeEditGarageModal() {
+        document.getElementById('editGarageModal').classList.add('hidden');
+    }
+
+    function hideEditGarageError() {
+        document.getElementById('editGarageError').classList.add('hidden');
+    }
+
+    function saveEditedGarage(e) {
+        e.preventDefault();
+        if (!requireAdminAuth()) return;
+        const oldG = normalizeCode(document.getElementById('editGarageOldNumber').value);
+        const newG = normalizeCode(document.getElementById('editGarageNewNumber').value.trim());
+        const newNote = document.getElementById('editGarageNewNote').value.trim();
+
+        if (!newG) return;
+        if (newG !== oldG && Object.prototype.hasOwnProperty.call(garagesMap, newG)) {
+            const errBox = document.getElementById('editGarageError');
+            errBox.textContent = `❌ Ошибка: самосвал с гаражным №${newG} уже есть в базе.`;
+            errBox.classList.remove('hidden');
+            return;
+        }
+
+        delete garagesMap[oldG];
+        garagesMap[newG] = newNote;
+
+        if (newG !== oldG) {
+            garagesOrder = garagesOrder.map(g => (g === oldG ? newG : g));
+            if (Object.prototype.hasOwnProperty.call(queueDrafts, oldG)) {
+                queueDrafts[newG] = queueDrafts[oldG];
+                delete queueDrafts[oldG];
+            }
+            tripsLog.forEach(item => {
+                if (normalizeCode(item.garage) === oldG) item.garage = newG;
+            });
+        }
+
+        saveData();
+        closeEditGarageModal();
+        renderGaragesBaseTable();
+        renderQueueEntryTable();
+        renderAdminTable();
     }
 
     function moveGarageInOrder(garage, dir) {
@@ -1412,17 +1750,31 @@
         const tbody = document.getElementById('garagesBaseTableBody');
         normalizeGaragesOrder();
         tbody.innerHTML = '';
-        if (!garagesOrder.length) {
-            tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">База самосвалов пуста</td></tr>';
+
+        const fGarage = normalizeCode((document.getElementById('filterGarageNumber')?.value || '').trim());
+        const fNote = (document.getElementById('filterGarageNote')?.value || '').toLowerCase().trim();
+
+        const sortedOrder = [...garagesOrder].sort(compareNumericAsc);
+        const rows = sortedOrder
+            .map((g, idx) => ({ g, displayNum: idx + 1, note: garagesMap[g] || '' }))
+            .filter(item => {
+                const okG = !fGarage || item.g.includes(fGarage);
+                const okN = !fNote || item.note.toLowerCase().includes(fNote);
+                return okG && okN;
+            });
+
+        if (!rows.length) {
+            tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">Самосвалы не найдены</td></tr>';
             return;
         }
-        garagesOrder.forEach((g, idx) => {
+        rows.forEach(({ g, displayNum, note }) => {
             const tr = document.createElement('tr');
             tr.innerHTML = `
-                <td><span class="queue-pos-badge">${idx + 1}</span></td>
+                <td><span class="queue-pos-badge">${displayNum}</span></td>
                 <td><span class="garage-tag">№${escapeHtml(g)}</span></td>
-                <td>${escapeHtml(garagesMap[g] || '—')}</td>
+                <td>${escapeHtml(note || '—')}</td>
                 <td style="text-align:right;">
+                    <button class="edit-btn" onclick="openEditGarageModal('${escapeHtml(g)}')">Изменить</button>
                     <button class="order-btn" onclick="moveGarageInOrder('${escapeHtml(g)}', -1)">↑</button>
                     <button class="order-btn" onclick="moveGarageInOrder('${escapeHtml(g)}', 1)">↓</button>
                     <button class="danger" onclick="deleteGarageFromBase('${escapeHtml(g)}')">Удалить</button>
@@ -1439,6 +1791,7 @@
         tbody.innerHTML = '';
         if (!garagesOrder.length) {
             tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">Добавьте самосвалы во вкладке «База самосвалов»</td></tr>';
+            document.getElementById('queueActiveRowBanner').classList.add('hidden');
             updateQueueStats();
             return;
         }
@@ -1448,15 +1801,21 @@
             const normT = normalizeCode(d.tabel);
             const driverName = normT && driversMap[normT] ? driversMap[normT] : '';
             const tr = document.createElement('tr');
+            tr.onclick = () => setActiveQueueRow(idx);
             tr.innerHTML = `
                 <td><span class="queue-pos-badge">${idx + 1}</span></td>
                 <td><span class="garage-tag">№${escapeHtml(g)}</span></td>
-                <td><input type="text" inputmode="numeric" class="compact-input" value="${escapeHtml(d.tabel)}" oninput="enforceDigitsOnly(this); onQueueDraftChange('${escapeHtml(g)}', 'tabel', this.value, ${idx})"></td>
+                <td><input type="text" inputmode="numeric" class="compact-input" value="${escapeHtml(d.tabel)}" onfocus="setActiveQueueRow(${idx})" oninput="enforceDigitsOnly(this); onQueueDraftChange('${escapeHtml(g)}', 'tabel', this.value, ${idx})"></td>
                 <td><input type="text" readonly tabindex="-1" class="compact-input" id="qDriver_${idx}" value="${escapeHtml(driverName)}"></td>
-                <td><input type="number" min="1" max="100" class="compact-input" value="${escapeHtml(d.trips)}" oninput="onQueueDraftChange('${escapeHtml(g)}', 'trips', this.value, ${idx})"></td>
+                <td><input type="number" min="1" max="100" class="compact-input" value="${escapeHtml(d.trips)}" onfocus="setActiveQueueRow(${idx})" oninput="onQueueDraftChange('${escapeHtml(g)}', 'trips', this.value, ${idx})"></td>
             `;
             tbody.appendChild(tr);
         });
+        if (activeQueueRowIndex !== null && activeQueueRowIndex < garagesOrder.length) {
+            setActiveQueueRow(activeQueueRowIndex);
+        } else {
+            document.getElementById('queueActiveRowBanner').classList.add('hidden');
+        }
         updateQueueStats();
     }
 
@@ -1468,6 +1827,7 @@
             const normT = normalizeCode(queueDrafts[garage].tabel);
             driverInput.value = normT && driversMap[normT] ? driversMap[normT] : '';
         }
+        setActiveQueueRow(idx);
         updateQueueStats();
     }
 
@@ -1485,7 +1845,7 @@
         renderQueueEntryTable();
     }
 
-    function saveQueueTrips() {
+    async function saveQueueTrips() {
         if (!requireAdminAuth()) return;
         const date = document.getElementById('queueDate').value;
         const shift = document.getElementById('queueShift').value;
@@ -1503,6 +1863,7 @@
             const t = normalizeCode(d.tabel);
             const trips = parseInt(d.trips, 10);
             if (!t && !d.trips) return;
+            if (!Object.prototype.hasOwnProperty.call(garagesMap, g)) return errs.push(`Гар. №${g}: самосвал не найден в базе самосвалов`);
             if (!driversMap[t]) return errs.push(`Гар. №${g}: табель №${t || '—'} не найден в базе водителей`);
             if (isNaN(trips) || trips < 1 || trips > 100) return errs.push(`Гар. №${g}: укажите рейсы (1–100)`);
             candidateRows.push({ garage: g, tabel: t, trips });
@@ -1517,9 +1878,10 @@
 
         const rows = [];
         for (const r of candidateRows) {
-            const existing = findExistingShiftGarageRecord(r.garage, date, shift);
-            if (existing) {
-                const ok = confirmDuplicateGarageForShift(r.garage, date, shift, existing, r.trips, r.tabel);
+            const dupGarage = findExistingShiftGarageRecord(r.garage, date, shift);
+            const dupTabel = findExistingShiftTabelRecord(r.tabel, date, shift);
+            if (dupGarage || dupTabel) {
+                const ok = await confirmDuplicateShiftEntry(r.garage, r.tabel, date, shift, r.trips, dupGarage, dupTabel);
                 if (!ok) continue;
             }
             rows.push(r);
@@ -1543,7 +1905,7 @@
                 createdBy: currentOperator,
                 createdAt: now,
                 isEdited: false,
-                history: [{ action: 'Создано', user: currentOperator, at: now, summary: `Рейсов: ${r.trips}, ${shift}, ${formatDateRu(date)}` }]
+                history: [{ action: 'Создано', user: currentOperator, at: now, summary: `Рейсов: ${r.trips}, ${shift}, ${formatDateRu(date)}, гар. №${r.garage}, таб. №${r.tabel}` }]
             });
             queueDrafts[r.garage] = { tabel: '', trips: '' };
         });
@@ -1583,9 +1945,14 @@
         }
     }
 
-    function addTripRecord(e) {
+    async function addTripRecord(e) {
         e.preventDefault();
         if (!requireAdminAuth()) return;
+        const toast = document.getElementById('saveToast');
+        const errBox = document.getElementById('duplicateErrorAlert');
+        toast.classList.add('hidden');
+        errBox.classList.add('hidden');
+
         const tabelEl = document.getElementById('adminTabel');
         const garageEl = document.getElementById('adminGarage');
         enforceDigitsOnly(tabelEl);
@@ -1597,12 +1964,19 @@
         const shift = document.getElementById('adminShift').value;
         const trips = parseInt(document.getElementById('adminTrips').value, 10);
 
-        if (!driversMap[tabel]) return alert('Табельный номер не найден в базе водителей');
-        if (!Object.prototype.hasOwnProperty.call(garagesMap, garage)) return alert('Гаражный номер не найден в базе самосвалов');
+        const errs = [];
+        if (!driversMap[tabel]) errs.push(`Табельный №${tabel || '—'} не найден в базе водителей`);
+        if (!Object.prototype.hasOwnProperty.call(garagesMap, garage)) errs.push(`Гаражный №${garage || '—'} не найден в базе самосвалов`);
+        if (errs.length) {
+            errBox.textContent = '❌ ' + errs.join('\n');
+            errBox.classList.remove('hidden');
+            return;
+        }
 
-        const existing = findExistingShiftGarageRecord(garage, date, shift);
-        if (existing) {
-            const ok = confirmDuplicateGarageForShift(garage, date, shift, existing, trips, tabel);
+        const dupGarage = findExistingShiftGarageRecord(garage, date, shift);
+        const dupTabel = findExistingShiftTabelRecord(tabel, date, shift);
+        if (dupGarage || dupTabel) {
+            const ok = await confirmDuplicateShiftEntry(garage, tabel, date, shift, trips, dupGarage, dupTabel);
             if (!ok) return;
         }
 
@@ -1617,7 +1991,7 @@
             createdBy: currentOperator,
             createdAt: now,
             isEdited: false,
-            history: [{ action: 'Создано', user: currentOperator, at: now, summary: `Рейсов: ${trips}, ${shift}, ${formatDateRu(date)}` }]
+            history: [{ action: 'Создано', user: currentOperator, at: now, summary: `Рейсов: ${trips}, ${shift}, ${formatDateRu(date)}, гар. №${garage}, таб. №${tabel}` }]
         });
         saveData();
 
@@ -1628,7 +2002,6 @@
         document.getElementById('autoFillStatus').textContent = '';
         document.getElementById('garageFillStatus').textContent = '';
 
-        const toast = document.getElementById('saveToast');
         toast.textContent = `✓ Запись добавлена (${formatDateRu(date)}, ${shift}, рейсов: ${trips})`;
         toast.classList.remove('hidden');
     }
@@ -1650,12 +2023,18 @@
         document.getElementById('editTripModal').classList.add('hidden');
     }
 
-    function saveEditedTrip(e) {
+    async function saveEditedTrip(e) {
         e.preventDefault();
         if (!requireAdminAuth()) return;
         const id = Number(document.getElementById('editTripId').value);
         const item = tripsLog.find(r => r.id === id);
         if (!item) return;
+
+        const prevTabel = normalizeCode(item.tabel);
+        const prevGarage = normalizeCode(item.garage);
+        const prevDate = item.date;
+        const prevShift = item.shift;
+        const prevTrips = item.trips;
 
         const newTabel = normalizeCode(document.getElementById('editTripTabel').value.trim());
         const newGarage = normalizeCode(document.getElementById('editTripGarage').value.trim());
@@ -1666,14 +2045,10 @@
         if (!driversMap[newTabel]) return alert('Табельный номер не найден в базе водителей');
         if (!Object.prototype.hasOwnProperty.call(garagesMap, newGarage)) return alert('Гаражный номер не найден в базе самосвалов');
 
-        const duplicateOther = tripsLog.find(r =>
-            r.id !== item.id &&
-            normalizeCode(r.garage) === newGarage &&
-            r.date === newDate &&
-            r.shift === newShift
-        );
-        if (duplicateOther) {
-            const ok = confirmDuplicateGarageForShift(newGarage, newDate, newShift, duplicateOther, newTrips, newTabel);
+        const dupGarageOther = findExistingShiftGarageRecord(newGarage, newDate, newShift, item.id);
+        const dupTabelOther = findExistingShiftTabelRecord(newTabel, newDate, newShift, item.id);
+        if (dupGarageOther || dupTabelOther) {
+            const ok = await confirmDuplicateShiftEntry(newGarage, newTabel, newDate, newShift, newTrips, dupGarageOther, dupTabelOther);
             if (!ok) return;
         }
 
@@ -1686,8 +2061,21 @@
         item.isEdited = true;
         item.updatedBy = currentOperator;
         item.updatedAt = now;
-        item.history = item.history || [];
-        item.history.unshift({ action: 'Изменено', user: currentOperator, at: now, summary: `Рейсов: ${newTrips}, ${newShift}, ${formatDateRu(newDate)}, гар. №${newGarage}, таб. №${newTabel}` });
+        item.history = Array.isArray(item.history) ? item.history : [];
+        if (!item.history.length && item.createdAt) {
+            item.history.push({
+                action: 'Создано',
+                user: item.createdBy || 'Диспетчер',
+                at: item.createdAt,
+                summary: `Рейсов: ${prevTrips}, ${prevShift}, ${formatDateRu(prevDate)}, гар. №${prevGarage || '—'}, таб. №${prevTabel}`
+            });
+        }
+        item.history.unshift({
+            action: 'Изменено',
+            user: currentOperator,
+            at: now,
+            summary: `Было: рейсов ${prevTrips}, ${prevShift}, ${formatDateRu(prevDate)}, гар. №${prevGarage || '—'}, таб. №${prevTabel} → Стало: рейсов ${newTrips}, ${newShift}, ${formatDateRu(newDate)}, гар. №${newGarage}, таб. №${newTabel}`
+        });
 
         saveData();
         closeEditModal();
@@ -1858,13 +2246,24 @@
     window.sendDriverMessage = sendDriverMessage;
     window.deleteDriverMessage = deleteDriverMessage;
     window.registerDriverInBase = registerDriverInBase;
+    window.openEditDriverModal = openEditDriverModal;
+    window.closeEditDriverModal = closeEditDriverModal;
+    window.hideEditDriverError = hideEditDriverError;
+    window.saveEditedDriver = saveEditedDriver;
     window.deleteDriverFromBase = deleteDriverFromBase;
+    window.hideDriversBaseAlert = hideDriversBaseAlert;
     window.registerGarageInBase = registerGarageInBase;
+    window.openEditGarageModal = openEditGarageModal;
+    window.closeEditGarageModal = closeEditGarageModal;
+    window.hideEditGarageError = hideEditGarageError;
+    window.saveEditedGarage = saveEditedGarage;
     window.moveGarageInOrder = moveGarageInOrder;
     window.deleteGarageFromBase = deleteGarageFromBase;
+    window.hideGaragesBaseAlert = hideGaragesBaseAlert;
     window.onQueueDraftChange = onQueueDraftChange;
     window.clearQueueInputsOnly = clearQueueInputsOnly;
     window.saveQueueTrips = saveQueueTrips;
+    window.resolveDuplicateConfirm = resolveDuplicateConfirm;
     window.autoFillDriverName = autoFillDriverName;
     window.autoFillGarageInfo = autoFillGarageInfo;
     window.addTripRecord = addTripRecord;
