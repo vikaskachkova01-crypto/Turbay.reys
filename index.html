@@ -2719,26 +2719,43 @@
 
 </body>
 <script type="module">
-  // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs
+  } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
-    apiKey: "AIzaSyDeRip-U4mR9A8u1SS9TJWngKaJUp0nk28",
-    authDomain: "turbayreys.firebaseapp.com",
-    projectId: "turbayreys",
-    storageBucket: "turbayreys.firebasestorage.app",
-    messagingSenderId: "539970354149",
-    appId: "1:539970354149:web:bf08aff59b62c586048d0c",
-    measurementId: "G-RRFVVN3KVY"
+    apiKey: "AIzaSyDeB-uM09A8uIS597-NmgKaJp0nk28",
+    authDomain: "turbkreys.firebaseapp.com",
+    projectId: "turbkreys",
+    storageBucket: "turbkreys.firebasestorage.app",
+    messagingSenderId: "55970354149",
+    appId: "1:55970354149:web:8f0a8ff5962c506048d06c",
+    measurementId: "G-88FVOULKVP"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+
+  // Пример сохранения записи в коллекцию Firestore
+  async function saveRecordToFirestore(collectionName, recordData) {
+    const docRef = await addDoc(collection(db, collectionName), recordData);
+    return docRef.id;
+  }
+
+  // Пример загрузки всех записей из коллекции Firestore
+  async function loadRecordsFromFirestore(collectionName) {
+    const querySnapshot = await getDocs(collection(db, collectionName));
+    const items = [];
+    querySnapshot.forEach((doc) => {
+      items.push({ id: doc.id, ...doc.data() });
+    });
+    return items;
+  }
 </script>
 </html>
