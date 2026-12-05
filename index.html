@@ -781,7 +781,11 @@
     </div>
 </div>
 
-<script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
+
     const FIREBASE_CONFIG = {
         apiKey: "AIzaSyDeRip-U4mR9A8u1SS9TJWngKaJUp0nk28",
         authDomain: "turbayreys.firebaseapp.com",
@@ -793,6 +797,14 @@
         measurementId: "G-RRFVVN3KVY"
     };
 
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getDatabase(app);
+    try {
+        getAnalytics(app);
+    } catch (e) {
+        // Аналитика может не запуститься на локальном адресе — это нормально
+    }
+
     const SESSION_KEY = 'dump_admin_session';
 
     function safeJsonParse(key, fallback) {
@@ -802,10 +814,30 @@
         } catch (e) { return fallback; }
     }
 
-    let driversMap = safeJsonParse('dump_drivers_map', {});
-    let garagesMap = safeJsonParse('dump_garages_map', {});
-    let garagesOrder = safeJsonParse('dump_garages_order', []);
-    let tripsLog = safeJsonParse('dump_trips_log', []);
+    function normalizeCode(val) {
+        const digits = String(val || '').replace(/\D+/g, '');
+        if (!digits) return '';
+        return digits.replace(/^0+/, '') || '0';
+    }
+
+    function normalizeMapKeys(obj) {
+        const out = {};
+        if (!obj || typeof obj !== 'object') return out;
+        Object.entries(obj).forEach(([k, v]) => {
+            const nk = normalizeCode(k);
+            if (nk) out[nk] = v;
+        });
+        return out;
+    }
+
+    let driversMap = normalizeMapKeys(safeJsonParse('dump_drivers_map', {}));
+    let garagesMap = normalizeMapKeys(safeJsonParse('dump_garages_map', {}));
+    let garagesOrder = (safeJsonParse('dump_garages_order', []) || []).map(normalizeCode).filter(Boolean);
+    let tripsLog = (safeJsonParse('dump_trips_log', []) || []).map(item => ({
+        ...item,
+        tabel: normalizeCode(item.tabel),
+        garage: normalizeCode(item.garage)
+    }));
     let adminAccount = safeJsonParse('dump_admin_acc_v2', null);
     let queueDrafts = {};
 
@@ -833,25 +865,17 @@
     async function pushToCloud() {
         if (!hasCloudDb()) return;
         try {
-            const url = `${FIREBASE_CONFIG.databaseURL.replace(/\/$/, '')}/dump_state.json`;
-            const res = await fetch(url, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    driversMap,
-                    garagesMap,
-                    garagesOrder,
-                    tripsLog,
-                    updatedAt: Date.now()
-                })
+            await set(ref(db, 'dump_state'), {
+                driversMap,
+                garagesMap,
+                garagesOrder,
+                tripsLog,
+                updatedAt: Date.now()
             });
-            if (!res.ok) {
-                updateSyncBadge('Облако: нет доступа');
-                return;
-            }
             updateSyncBadge('Облако: синхронизировано');
         } catch (e) {
-            updateSyncBadge('Облако: ошибка связи');
+            const msg = String(e?.message || '').toLowerCase();
+            updateSyncBadge(msg.includes('permission') ? 'Облако: нет доступа' : 'Облако: ошибка связи');
         }
     }
 
@@ -861,28 +885,40 @@
             return;
         }
         try {
-            const url = `${FIREBASE_CONFIG.databaseURL.replace(/\/$/, '')}/dump_state.json`;
-            const res = await fetch(url);
-            if (!res.ok) {
-                updateSyncBadge('Облако: проверьте правила');
-                return;
-            }
-            const data = await res.json();
-            if (data && typeof data === 'object') {
-                if (data.driversMap) driversMap = data.driversMap;
-                if (data.garagesMap) garagesMap = data.garagesMap;
-                if (Array.isArray(data.garagesOrder)) garagesOrder = data.garagesOrder;
-                if (Array.isArray(data.tripsLog)) tripsLog = data.tripsLog;
-                saveLocalOnly();
-                updateSyncBadge('Облако: актуально');
-                if (document.getElementById('driverResultsSection') && !document.getElementById('driverResultsSection').classList.contains('hidden')) {
-                    renderDriverTable();
+            const snap = await get(ref(db, 'dump_state'));
+            if (snap.exists()) {
+                const data = snap.val();
+                if (data && typeof data === 'object') {
+                    if (data.driversMap) driversMap = normalizeMapKeys(data.driversMap);
+                    if (data.garagesMap) garagesMap = normalizeMapKeys(data.garagesMap);
+                    if (Array.isArray(data.garagesOrder)) {
+                        garagesOrder = data.garagesOrder.map(normalizeCode).filter(Boolean);
+                    }
+                    if (Array.isArray(data.tripsLog)) {
+                        tripsLog = data.tripsLog.map(item => ({
+                            ...item,
+                            tabel: normalizeCode(item.tabel),
+                            garage: normalizeCode(item.garage)
+                        }));
+                    }
+                    saveLocalOnly();
+                    updateSyncBadge('Облако: актуально');
+                    if (document.getElementById('driverResultsSection') && !document.getElementById('driverResultsSection').classList.contains('hidden')) {
+                        renderDriverTable();
+                    }
+                    if (!document.getElementById('adminView').classList.contains('hidden')) {
+                        renderQueueEntryTable();
+                        renderDriversBaseTable();
+                        renderGaragesBaseTable();
+                        renderAdminTable();
+                    }
                 }
             } else {
                 updateSyncBadge('Облако: подключено');
             }
         } catch (e) {
-            updateSyncBadge('Облако: офлайн');
+            const msg = String(e?.message || '').toLowerCase();
+            updateSyncBadge(msg.includes('permission') ? 'Облако: проверьте правила' : 'Облако: офлайн');
         }
     }
 
@@ -897,12 +933,6 @@
     function saveData() {
         saveLocalOnly();
         pushToCloud();
-    }
-
-    function normalizeCode(val) {
-        const digits = String(val || '').replace(/\D+/g, '');
-        if (!digits) return '';
-        return digits.replace(/^0+/, '') || '0';
     }
 
     function enforceDigitsOnly(inputEl) {
@@ -936,8 +966,8 @@
         const cleaned = [];
         const seen = new Set();
         garagesOrder.forEach(g => {
-            const key = String(g);
-            if (Object.prototype.hasOwnProperty.call(garagesMap, key) && !seen.has(key)) {
+            const key = normalizeCode(g);
+            if (key && Object.prototype.hasOwnProperty.call(garagesMap, key) && !seen.has(key)) {
                 cleaned.push(key);
                 seen.add(key);
             }
@@ -1108,7 +1138,7 @@
         if (!requireAdminAuth()) return;
         const el = document.getElementById('baseDriverTabel');
         enforceDigitsOnly(el);
-        const tabel = el.value.trim();
+        const tabel = normalizeCode(el.value.trim());
         const name = document.getElementById('baseDriverName').value.trim();
         if (!tabel || !name) return;
         driversMap[tabel] = name;
@@ -1121,8 +1151,9 @@
 
     function deleteDriverFromBase(tabel) {
         if (!requireAdminAuth()) return;
-        if (!confirm(`Удалить водителя №${tabel}?`)) return;
-        delete driversMap[tabel];
+        const normT = normalizeCode(tabel);
+        if (!confirm(`Удалить водителя №${normT}?`)) return;
+        delete driversMap[normT];
         saveData();
         renderDriversBaseTable();
         renderQueueEntryTable();
@@ -1148,7 +1179,7 @@
         if (!requireAdminAuth()) return;
         const el = document.getElementById('baseGarageNumber');
         enforceDigitsOnly(el);
-        const garage = el.value.trim();
+        const garage = normalizeCode(el.value.trim());
         const note = document.getElementById('baseGarageNote').value.trim();
         if (!garage) return;
         garagesMap[garage] = note;
@@ -1163,7 +1194,8 @@
     function moveGarageInOrder(garage, dir) {
         if (!requireAdminAuth()) return;
         normalizeGaragesOrder();
-        const idx = garagesOrder.indexOf(garage);
+        const key = normalizeCode(garage);
+        const idx = garagesOrder.indexOf(key);
         const target = idx + dir;
         if (idx < 0 || target < 0 || target >= garagesOrder.length) return;
         [garagesOrder[idx], garagesOrder[target]] = [garagesOrder[target], garagesOrder[idx]];
@@ -1174,9 +1206,10 @@
 
     function deleteGarageFromBase(garage) {
         if (!requireAdminAuth()) return;
-        if (!confirm(`Удалить самосвал №${garage}?`)) return;
-        delete garagesMap[garage];
-        garagesOrder = garagesOrder.filter(g => g !== garage);
+        const key = normalizeCode(garage);
+        if (!confirm(`Удалить самосвал №${key}?`)) return;
+        delete garagesMap[key];
+        garagesOrder = garagesOrder.filter(g => g !== key);
         saveData();
         renderGaragesBaseTable();
         renderQueueEntryTable();
@@ -1219,7 +1252,8 @@
         garagesOrder.forEach((g, idx) => {
             if (!queueDrafts[g]) queueDrafts[g] = { tabel: '', trips: '' };
             const d = queueDrafts[g];
-            const driverName = d.tabel && driversMap[d.tabel] ? driversMap[d.tabel] : '';
+            const normT = normalizeCode(d.tabel);
+            const driverName = normT && driversMap[normT] ? driversMap[normT] : '';
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td><span class="queue-pos-badge">${idx + 1}</span></td>
@@ -1238,8 +1272,8 @@
         queueDrafts[garage][field] = val.trim();
         const driverInput = document.getElementById(`qDriver_${idx}`);
         if (driverInput) {
-            const t = queueDrafts[garage].tabel;
-            driverInput.value = t && driversMap[t] ? driversMap[t] : '';
+            const normT = normalizeCode(queueDrafts[garage].tabel);
+            driverInput.value = normT && driversMap[normT] ? driversMap[normT] : '';
         }
         updateQueueStats();
     }
@@ -1273,7 +1307,7 @@
 
         garagesOrder.forEach(g => {
             const d = queueDrafts[g] || { tabel: '', trips: '' };
-            const t = (d.tabel || '').replace(/\D+/g, '');
+            const t = normalizeCode(d.tabel);
             const trips = parseInt(d.trips, 10);
             if (!t && !d.trips) return;
             if (!driversMap[t]) return errs.push(`Гар. №${g}: табель №${t || '—'} не найден в базе водителей`);
@@ -1312,7 +1346,7 @@
     }
 
     function autoFillDriverName() {
-        const t = document.getElementById('adminTabel').value.trim();
+        const t = normalizeCode(document.getElementById('adminTabel').value.trim());
         const nameEl = document.getElementById('adminFullName');
         const st = document.getElementById('autoFillStatus');
         if (!t) { nameEl.value = ''; st.textContent = ''; return; }
@@ -1328,7 +1362,7 @@
     }
 
     function autoFillGarageInfo() {
-        const g = document.getElementById('adminGarage').value.trim();
+        const g = normalizeCode(document.getElementById('adminGarage').value.trim());
         const st = document.getElementById('garageFillStatus');
         if (!g) { st.textContent = ''; return; }
         if (Object.prototype.hasOwnProperty.call(garagesMap, g)) {
@@ -1348,8 +1382,8 @@
         enforceDigitsOnly(tabelEl);
         enforceDigitsOnly(garageEl);
 
-        const tabel = tabelEl.value.trim();
-        const garage = garageEl.value.trim();
+        const tabel = normalizeCode(tabelEl.value.trim());
+        const garage = normalizeCode(garageEl.value.trim());
         const date = document.getElementById('adminDate').value;
         const shift = document.getElementById('adminShift').value;
         const trips = parseInt(document.getElementById('adminTrips').value, 10);
@@ -1408,8 +1442,8 @@
         const item = tripsLog.find(r => r.id === id);
         if (!item) return;
 
-        const newTabel = document.getElementById('editTripTabel').value.trim();
-        const newGarage = document.getElementById('editTripGarage').value.trim();
+        const newTabel = normalizeCode(document.getElementById('editTripTabel').value.trim());
+        const newGarage = normalizeCode(document.getElementById('editTripGarage').value.trim());
         const newDate = document.getElementById('editTripDate').value;
         const newShift = document.getElementById('editTripShift').value;
         const newTrips = parseInt(document.getElementById('editTripTrips').value, 10);
@@ -1464,14 +1498,16 @@
     function renderAdminTable() {
         const tbody = document.getElementById('adminTripsTableBody');
         const fTabel = document.getElementById('adminFilterTabel').value.toLowerCase().trim();
-        const fGarage = document.getElementById('adminFilterGarage').value.trim();
+        const fGarage = normalizeCode(document.getElementById('adminFilterGarage').value.trim());
         const fDate = document.getElementById('adminFilterDate').value;
         const fShift = document.getElementById('adminFilterShift').value;
 
         const list = tripsLog.filter(item => {
-            const name = (driversMap[item.tabel] || '').toLowerCase();
-            const okT = !fTabel || item.tabel.toLowerCase().includes(fTabel) || name.includes(fTabel);
-            const okG = !fGarage || String(item.garage || '') === fGarage || normalizeCode(item.garage) === normalizeCode(fGarage);
+            const normItemT = normalizeCode(item.tabel);
+            const normItemG = normalizeCode(item.garage);
+            const name = (driversMap[normItemT] || '').toLowerCase();
+            const okT = !fTabel || normItemT.includes(fTabel.replace(/\D+/g, '')) || name.includes(fTabel);
+            const okG = !fGarage || normItemG === fGarage;
             const okD = !fDate || item.date === fDate;
             const okS = fShift === 'all' || item.shift === fShift;
             return okT && okG && okD && okS;
@@ -1484,10 +1520,11 @@
         } else {
             list.forEach(item => {
                 sum += Number(item.trips) || 0;
+                const normItemT = normalizeCode(item.tabel);
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${formatDateRu(item.date)}<br><span class="${item.shift === 'День' ? 'shift-day' : 'shift-night'}">${escapeHtml(item.shift)}</span></td>
-                    <td><span class="garage-tag">№${escapeHtml(item.garage || '—')}</span><div>№${escapeHtml(item.tabel)} — ${escapeHtml(driversMap[item.tabel] || '—')}</div></td>
+                    <td><span class="garage-tag">№${escapeHtml(item.garage || '—')}</span><div>№${escapeHtml(normItemT)} — ${escapeHtml(driversMap[normItemT] || '—')}</div></td>
                     <td><strong>${item.trips}</strong>${item.isEdited ? '<div><span class="edited-badge">Изменено</span></div>' : ''}</td>
                     <td style="text-align:right;">
                         <button class="edit-btn" onclick="promptEditTripModal(${item.id})">Изменить</button>
@@ -1523,13 +1560,14 @@
         }
 
         currentSearch = { tabel, garage };
-        const driverName = driversMap[tabel] || '';
+        const normT = normalizeCode(tabel);
+        const driverName = driversMap[normT] || '';
         const parts = [];
-        if (tabel) parts.push(driverName ? `${driverName} (Таб. №${tabel})` : `Таб. №${tabel}`);
-        if (garage) parts.push(`Гар. №${garage}`);
+        if (tabel) parts.push(driverName ? `${driverName} (Таб. №${normT})` : `Таб. №${normT}`);
+        if (garage) parts.push(`Гар. №${normalizeCode(garage)}`);
 
         document.getElementById('foundDriverSummary').textContent = parts.join(' • ');
-        document.getElementById('foundSearchParams').textContent = [tabel ? `Табель: ${tabel}` : '', garage ? `Гараж: ${garage}` : ''].filter(Boolean).join(' • ');
+        document.getElementById('foundSearchParams').textContent = [tabel ? `Табель: ${normT}` : '', garage ? `Гараж: ${normalizeCode(garage)}` : ''].filter(Boolean).join(' • ');
         document.getElementById('driverResultsSection').classList.remove('hidden');
         renderDriverTable();
     }
@@ -1549,8 +1587,10 @@
         const fShift = document.getElementById('filterShift').value;
 
         const rows = tripsLog.filter(item => {
-            const okT = !tabel || item.tabel === tabel || (normT && normalizeCode(item.tabel) === normT);
-            const okG = !garage || (item.garage || '') === garage || (normG && normalizeCode(item.garage) === normG);
+            const itemT = normalizeCode(item.tabel);
+            const itemG = normalizeCode(item.garage);
+            const okT = !normT || itemT === normT;
+            const okG = !normG || itemG === normG;
             const okD = !fDate || item.date === fDate;
             const okS = fShift === 'all' || item.shift === fShift;
             return okT && okG && okD && okS;
@@ -1565,12 +1605,13 @@
         } else {
             rows.forEach(r => {
                 totalTrips += Number(r.trips) || 0;
+                const itemT = normalizeCode(r.tabel);
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${formatDateRu(r.date)}${r.isEdited ? '<div><span class="edited-badge">Изменено</span></div>' : ''}</td>
                     <td class="${r.shift === 'День' ? 'shift-day' : 'shift-night'}">${r.shift === 'День' ? '☀️ День' : '🌙 Ночь'}</td>
-                    <td><span class="garage-tag">№${escapeHtml(r.garage || '—')}</span></td>
-                    <td>${escapeHtml(driversMap[r.tabel] || 'Водитель')} <span style="color:var(--text-muted);">(№${escapeHtml(r.tabel)})</span></td>
+                    <td><span class="garage-tag">№${escapeHtml(normalizeCode(r.garage) || '—')}</span></td>
+                    <td>${escapeHtml(driversMap[itemT] || 'Водитель')} <span style="color:var(--text-muted);">(№${escapeHtml(itemT)})</span></td>
                     <td><strong>${r.trips}</strong></td>
                 `;
                 tbody.appendChild(tr);
@@ -1580,6 +1621,39 @@
         document.getElementById('totalTripsSum').textContent = totalTrips;
     }
 
+    window.handleLogoSecretClick = handleLogoSecretClick;
+    window.goToHomePage = goToHomePage;
+    window.logoutAdmin = logoutAdmin;
+    window.openAuthModal = openAuthModal;
+    window.closeAuthModal = closeAuthModal;
+    window.handleAuth = handleAuth;
+    window.switchEntryMode = switchEntryMode;
+    window.switchAdminTab = switchAdminTab;
+    window.registerDriverInBase = registerDriverInBase;
+    window.deleteDriverFromBase = deleteDriverFromBase;
+    window.registerGarageInBase = registerGarageInBase;
+    window.moveGarageInOrder = moveGarageInOrder;
+    window.deleteGarageFromBase = deleteGarageFromBase;
+    window.onQueueDraftChange = onQueueDraftChange;
+    window.clearQueueInputsOnly = clearQueueInputsOnly;
+    window.saveQueueTrips = saveQueueTrips;
+    window.autoFillDriverName = autoFillDriverName;
+    window.autoFillGarageInfo = autoFillGarageInfo;
+    window.addTripRecord = addTripRecord;
+    window.promptEditTripModal = promptEditTripModal;
+    window.closeEditModal = closeEditModal;
+    window.saveEditedTrip = saveEditedTrip;
+    window.openHistoryModal = openHistoryModal;
+    window.closeHistoryModal = closeHistoryModal;
+    window.deleteTrip = deleteTrip;
+    window.renderAdminTable = renderAdminTable;
+    window.hideDriverSearchAlert = hideDriverSearchAlert;
+    window.searchDriverTrips = searchDriverTrips;
+    window.resetFilters = resetFilters;
+    window.syncSharedDate = syncSharedDate;
+    window.syncSharedShift = syncSharedShift;
+    window.enforceDigitsOnly = enforceDigitsOnly;
+
     normalizeGaragesOrder();
     setInitialDates();
     goToHomePage();
@@ -1588,29 +1662,6 @@
     const params = new URLSearchParams(window.location.search);
     if (params.has('admin') || window.location.hash === '#admin') {
         openAuthModal();
-    }
-</script>
-
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyDeRip-U4mR9A8u1SS9TJWngKaJUp0nk28",
-        authDomain: "turbayreys.firebaseapp.com",
-        databaseURL: "https://turbayreys-default-rtdb.asia-southeast1.firebasedatabase.app",
-        projectId: "turbayreys",
-        storageBucket: "turbayreys.firebasestorage.app",
-        messagingSenderId: "539970354149",
-        appId: "1:539970354149:web:bf08aff59b62c586048d0c",
-        measurementId: "G-RRFVVN3KVY"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    try {
-        getAnalytics(app);
-    } catch (e) {
-        // Аналитика может не запуститься на локальном адресе — это нормально
     }
 </script>
 </body>
