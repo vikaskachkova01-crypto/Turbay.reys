@@ -255,6 +255,76 @@
             margin-bottom: 4px;
         }
 
+        .inline-confirm-box {
+            margin-top: 6px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        .inline-confirm-box.confirm-delete {
+            border-color: rgba(239, 68, 68, 0.65);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .inline-confirm-box.confirm-edit {
+            border-color: rgba(59, 130, 246, 0.65);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .inline-confirm-text {
+            color: var(--text);
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .inline-confirm-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        button.confirm-yes-delete {
+            background-color: var(--danger);
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            width: auto;
+            border-radius: 6px;
+        }
+
+        button.confirm-yes-edit {
+            background-color: var(--info);
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            width: auto;
+            border-radius: 6px;
+        }
+
+        button.confirm-cancel-btn {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            width: auto;
+            border-radius: 6px;
+        }
+
+        button.confirm-cancel-btn:hover {
+            color: var(--text);
+            border-color: var(--text-muted);
+        }
+
         .form-actions {
             display: grid;
             grid-template-columns: 2fr 1fr;
@@ -313,15 +383,84 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 28px;
-            height: 28px;
-            padding: 0 6px;
+            min-width: 30px;
+            height: 30px;
+            padding: 0 7px;
             border-radius: 7px;
             background: rgba(234, 179, 8, 0.16);
             border: 1px solid rgba(234, 179, 8, 0.45);
             color: var(--primary);
             font-weight: 800;
-            font-size: 0.84rem;
+            font-size: 0.9rem;
+        }
+
+        /* Подсветка активной строки при работе и записи */
+        #queueEntryTableBody tr {
+            transition: background-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        #queueEntryTableBody tr.queue-row-active {
+            background-color: rgba(234, 179, 8, 0.18) !important;
+            box-shadow: inset 4px 0 0 var(--primary), inset 0 1px 0 rgba(234, 179, 8, 0.55), inset 0 -1px 0 rgba(234, 179, 8, 0.55);
+        }
+
+        #queueEntryTableBody tr.queue-row-active td {
+            border-bottom-color: rgba(234, 179, 8, 0.65);
+        }
+
+        #queueEntryTableBody tr.queue-row-active .queue-pos-badge {
+            background-color: var(--primary);
+            color: #000;
+        }
+
+        #queueEntryTableBody tr.queue-row-active .garage-tag {
+            background-color: rgba(234, 179, 8, 0.28);
+            border-color: var(--primary);
+            color: #fef08a;
+        }
+
+        #queueEntryTableBody tr.queue-row-active input:not([readonly]) {
+            border-color: var(--primary);
+            background-color: #0b1220;
+        }
+
+        /* Живая строчка-превью текущей записи в ручном режиме */
+        .single-active-banner {
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .single-active-banner.is-working {
+            background: rgba(234, 179, 8, 0.16);
+            border-color: var(--primary);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+        .single-active-banner-label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .single-active-banner-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
         }
 
         .save-toast {
@@ -409,15 +548,23 @@
             font-weight: 600;
         }
 
+        /* Увеличенный и более заметный гаражный номер */
         .garage-tag {
             display: inline-block;
-            background: rgba(148, 163, 184, 0.15);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 2px 8px;
-            border-radius: 6px;
-            font-size: 0.82rem;
-            font-weight: 600;
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            color: #fde047;
+            padding: 4px 11px;
+            border-radius: 8px;
+            font-size: 1.08rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            line-height: 1.25;
+        }
+
+        .garage-tag-lg {
+            font-size: 1.22rem;
+            padding: 5px 13px;
         }
 
         .edited-badge {
@@ -732,7 +879,7 @@
             <!-- РЕЖИМ 1: СПИСОК САМОСВАЛОВ ПО ОЧЕРЁДНОСТИ -->
             <div id="entryQueueMode">
                 <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">
-                    Выберите дату и смену, затем вводите <strong>табель</strong> и <strong>рейсы</strong> прямо по списку самосвалов. Если табельный номер неправильный (не зарегистрирован в «Базе водителей»), сразу выдаётся ошибка и запись блокируется.
+                    Выберите дату и смену, затем вводите <strong>табель</strong> и <strong>рейсы</strong> прямо по списку самосвалов. Строка, с которой вы сейчас работаете, полностью подсвечивается.
                 </p>
 
                 <div class="queue-toolbar">
@@ -782,16 +929,26 @@
 
             <!-- РЕЖИМ 2: ПО ОДНОМУ (РУЧНОЙ) -->
             <div id="entrySingleMode" class="hidden">
-                <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 15px;">
+                <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
                     Порядок перехода: <strong>Табель</strong> (из «Базы водителей») → <strong>Гаражный №</strong> (из «Базы самосвалов») → <strong>Рейсы</strong> → <strong>Дата и Смена</strong>. Фамилия подставляется из базы водителей и не меняется при регистрации рейсов. Выбранная дата сохраняется.
                 </p>
 
-                <form onsubmit="addTripRecord(event)">
+                <!-- Подсвеченная строчка текущей записи -->
+                <div id="singleActiveBanner" class="single-active-banner">
+                    <div style="width: 100%;">
+                        <div class="single-active-banner-label">Строчка текущей записи</div>
+                        <div id="singleActiveBannerRow" class="single-active-banner-row"></div>
+                    </div>
+                </div>
+
+                <form onsubmit="addTripRecord(event)"
+                      onfocusin="setSingleFormWorking(true)"
+                      onfocusout="handleSingleFormFocusOut(event)">
                     <div class="row">
                         <div class="form-group">
                             <label>1. Табельный номер (только цифры, из базы водителей) *</label>
                             <input type="text" inputmode="numeric" pattern="[0-9]*" id="adminTabel" required placeholder="Введите табель"
-                                   oninput="enforceDigitsOnly(this); autoFillDriverName(); hideFormMessages();"
+                                   oninput="enforceDigitsOnly(this); autoFillDriverName(); hideFormMessages(); updateSingleActiveBanner();"
                                    onkeydown="handleTabelEnterNext(event)"
                                    onblur="validateTabelBeforeNext(false)">
                             <div id="autoFillStatus" class="hint"></div>
@@ -805,7 +962,7 @@
                     <div class="form-group">
                         <label>2. Гаражный номер самосвала (только цифры, из базы самосвалов) *</label>
                         <input type="text" inputmode="numeric" pattern="[0-9]*" id="adminGarage" required placeholder="Например: 052"
-                               oninput="enforceDigitsOnly(this); autoFillGarageInfo(); hideFormMessages();"
+                               oninput="enforceDigitsOnly(this); autoFillGarageInfo(); hideFormMessages(); updateSingleActiveBanner();"
                                onkeydown="handleGarageEnterNext(event)"
                                onblur="validateGarageBeforeNext(false)">
                         <div id="garageFillStatus" class="hint"></div>
@@ -814,7 +971,7 @@
                     <div class="form-group">
                         <label>3. Количество выполненных рейсов *</label>
                         <input type="number" id="adminTrips" min="1" max="100" required placeholder="Например: 12"
-                               oninput="hideFormMessages();"
+                               oninput="hideFormMessages(); updateSingleActiveBanner();"
                                onkeydown="handleTripsEnterNext(event)">
                     </div>
 
@@ -822,12 +979,12 @@
                         <div class="form-group">
                             <label>4. Дата *</label>
                             <input type="date" id="adminDate" required
-                                   onchange="syncSharedDate('adminDate'); hideFormMessages();"
+                                   onchange="syncSharedDate('adminDate'); hideFormMessages(); updateSingleActiveBanner();"
                                    onkeydown="handleFieldEnterNext(event, 'adminShift')">
                         </div>
                         <div class="form-group">
                             <label>5. Смена *</label>
-                            <select id="adminShift" required onchange="syncSharedShift('adminShift'); hideFormMessages();">
+                            <select id="adminShift" required onchange="syncSharedShift('adminShift'); hideFormMessages(); updateSingleActiveBanner();">
                                 <option value="День">☀️ День</option>
                                 <option value="Ночь">🌙 Ночь</option>
                             </select>
@@ -1153,6 +1310,73 @@
     let adminAccount = safeJsonParse('dump_admin_acc', null);
     let queueDrafts = safeJsonParse('dump_queue_drafts', {});
 
+    // Индекс активной строчки в списке самосвалов при заполнении
+    let activeQueueRowIndex = null;
+
+    // Состояние inline-подтверждения для удаления или изменения
+    let pendingActionConfirm = null;
+
+    function clearPendingActionConfirm() {
+        pendingActionConfirm = null;
+    }
+
+    function toggleActionConfirm(type, targetKey, messageText, onConfirmCallback, containerId) {
+        if (
+            pendingActionConfirm &&
+            pendingActionConfirm.type === type &&
+            String(pendingActionConfirm.targetKey) === String(targetKey)
+        ) {
+            pendingActionConfirm = null;
+            renderCurrentConfirmContainer(containerId);
+            return;
+        }
+
+        pendingActionConfirm = {
+            type,
+            targetKey: String(targetKey),
+            messageText,
+            onConfirm: onConfirmCallback,
+            containerId
+        };
+        renderCurrentConfirmContainer(containerId);
+    }
+
+    function executePendingActionConfirm() {
+        if (!pendingActionConfirm) return;
+        const cb = pendingActionConfirm.onConfirm;
+        pendingActionConfirm = null;
+        if (typeof cb === 'function') {
+            cb();
+        }
+    }
+
+    function renderCurrentConfirmContainer(containerId) {
+        if (!containerId) return;
+        const box = document.getElementById(containerId);
+        if (!box) return;
+
+        if (!pendingActionConfirm || pendingActionConfirm.containerId !== containerId) {
+            box.classList.add('hidden');
+            box.innerHTML = '';
+            return;
+        }
+
+        const isDelete = pendingActionConfirm.type === 'delete';
+        const yesBtnClass = isDelete ? 'confirm-yes-delete' : 'confirm-yes-edit';
+        const yesBtnLabel = isDelete ? 'Да, удалить' : 'Да, изменить';
+        const boxModeClass = isDelete ? 'confirm-delete' : 'confirm-edit';
+
+        box.className = `inline-confirm-box ${boxModeClass}`;
+        box.innerHTML = `
+            <span class="inline-confirm-text">${escapeHtml(pendingActionConfirm.messageText)}</span>
+            <span class="inline-confirm-actions">
+                <button type="button" class="${yesBtnClass}" onclick="executePendingActionConfirm()">${yesBtnLabel}</button>
+                <button type="button" class="confirm-cancel-btn" onclick="clearPendingActionConfirm(); renderCurrentConfirmContainer('${escapeHtml(containerId)}')">Отмена</button>
+            </span>
+        `;
+        box.classList.remove('hidden');
+    }
+
     function saveSessionState(loggedIn, operator) {
         if (loggedIn && operator) {
             const payload = JSON.stringify({
@@ -1269,6 +1493,7 @@
         try { localStorage.setItem('dump_shared_date', val); } catch (e) {}
         document.getElementById('adminDate').value = val;
         document.getElementById('queueDate').value = val;
+        updateSingleActiveBanner();
     }
 
     function syncSharedShift(sourceId) {
@@ -1277,6 +1502,7 @@
         try { localStorage.setItem('dump_shared_shift', val); } catch (e) {}
         document.getElementById('adminShift').value = val;
         document.getElementById('queueShift').value = val;
+        updateSingleActiveBanner();
     }
 
     function enforceDigitsOnly(inputEl) {
@@ -1306,6 +1532,7 @@
     // ПЕРЕХОД НА ГЛАВНУЮ СТРАНИЦУ И АВТОРИЗАЦИЯ ДИСПЕТЧЕРА
     // =========================================================================
     function goToHomePage() {
+        clearPendingActionConfirm();
         closeAuthModal();
         closeEditModal();
         closeHistoryModal();
@@ -1333,7 +1560,6 @@
                 enterAdminMode(currentOperator);
                 return;
             }
-            // Явный выход из учётной записи по кнопке «Выйти»
             isAdminLoggedIn = false;
             currentOperator = null;
             saveSessionState(false, null);
@@ -1403,6 +1629,7 @@
     // УПРАВЛЕНИЕ ВКЛАДКАМИ И РЕЖИМАМИ ВНЕСЕНИЯ
     // =========================================================================
     function applyEntryModeUI(mode) {
+        clearPendingActionConfirm();
         currentEntryMode = (mode === 'single') ? 'single' : 'queue';
         try { localStorage.setItem('dump_entry_mode', currentEntryMode); } catch (e) {}
 
@@ -1422,6 +1649,7 @@
             singleModeEl.classList.remove('hidden');
             queueBtn.classList.remove('active');
             singleBtn.classList.add('active');
+            updateSingleActiveBanner();
         }
     }
 
@@ -1431,6 +1659,7 @@
     }
 
     function applyAdminTabUI(tab) {
+        clearPendingActionConfirm();
         const validTabs = ['add', 'drivers', 'garages', 'history', 'questions'];
         currentAdminTab = validTabs.includes(tab) ? tab : 'add';
         try { localStorage.setItem('dump_admin_tab', currentAdminTab); } catch (e) {}
@@ -1451,6 +1680,7 @@
             document.getElementById('adminAddTab').classList.remove('hidden');
             document.getElementById('tabAddBtn').classList.add('active');
             renderQueueEntryTable();
+            updateSingleActiveBanner();
         } else if (currentAdminTab === 'drivers') {
             document.getElementById('adminDriversTab').classList.remove('hidden');
             document.getElementById('tabDriversBtn').classList.add('active');
@@ -1475,7 +1705,7 @@
     }
 
     // =========================================================================
-    // БАЗА ВОДИТЕЛЕЙ (Регистрация, редактирование, удаление)
+    // БАЗА ВОДИТЕЛЕЙ (Регистрация, редактирование, удаление с inline-подтверждением)
     // =========================================================================
     function registerDriverInBase(e) {
         e.preventDefault();
@@ -1489,43 +1719,53 @@
             return;
         }
 
-        if (driversMap[tabel]) {
-            if (!confirm(`Табель №${tabel} уже закреплён за водителем "${driversMap[tabel]}". Заменить на "${name}"?`)) {
-                return;
-            }
-        }
-
         driversMap[tabel] = name;
         saveData();
 
         tabelInput.value = '';
         document.getElementById('baseDriverName').value = '';
+        clearPendingActionConfirm();
         renderDriversBaseTable();
         autoFillDriverName();
         renderQueueEntryTable();
     }
 
-    function editDriverInBase(tabel) {
-        const currentName = driversMap[tabel];
-        const newName = prompt(`Изменить ФИО для табеля №${tabel}:`, currentName);
-        if (newName && newName.trim() !== '') {
-            driversMap[tabel] = newName.trim();
-            saveData();
-            renderDriversBaseTable();
-            renderAdminTable();
-            renderAdminQuestions();
-            autoFillDriverName();
-            renderQueueEntryTable();
-        }
+    function promptEditDriverInBase(tabel, containerId) {
+        toggleActionConfirm(
+            'edit',
+            `driver_${tabel}`,
+            `Изменить ФИО водителя №${tabel} (${driversMap[tabel]})?`,
+            () => {
+                const currentName = driversMap[tabel];
+                const newName = prompt(`Введите новое ФИО для табеля №${tabel}:`, currentName);
+                if (newName && newName.trim() !== '') {
+                    driversMap[tabel] = newName.trim();
+                    saveData();
+                    renderDriversBaseTable();
+                    renderAdminTable();
+                    renderAdminQuestions();
+                    autoFillDriverName();
+                    renderQueueEntryTable();
+                }
+            },
+            containerId
+        );
     }
 
-    function deleteDriverFromBase(tabel) {
-        if (!confirm(`Удалить водителя ${driversMap[tabel]} (Табель №${tabel}) из справочника?`)) return;
-        delete driversMap[tabel];
-        saveData();
-        renderDriversBaseTable();
-        autoFillDriverName();
-        renderQueueEntryTable();
+    function promptDeleteDriverFromBase(tabel, containerId) {
+        toggleActionConfirm(
+            'delete',
+            `driver_${tabel}`,
+            `Удалить водителя ${driversMap[tabel]} (№${tabel})?`,
+            () => {
+                delete driversMap[tabel];
+                saveData();
+                renderDriversBaseTable();
+                autoFillDriverName();
+                renderQueueEntryTable();
+            },
+            containerId
+        );
     }
 
     function renderDriversBaseTable() {
@@ -1548,16 +1788,23 @@
         filtered.sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
 
         filtered.forEach(([tabel, name]) => {
+            const boxId = `driverConfirm_${tabel}`;
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td><strong>№${escapeHtml(tabel)}</strong></td>
                 <td>${escapeHtml(name)}</td>
-                <td style="text-align:right; white-space:nowrap;">
-                    <button class="edit-btn" onclick="editDriverInBase('${escapeHtml(tabel)}')">Изменить</button>
-                    <button class="danger" onclick="deleteDriverFromBase('${escapeHtml(tabel)}')">Удалить</button>
+                <td style="text-align:right;">
+                    <div style="white-space:nowrap;">
+                        <button class="edit-btn" onclick="promptEditDriverInBase('${escapeHtml(tabel)}', '${boxId}')">Изменить</button>
+                        <button class="danger" onclick="promptDeleteDriverFromBase('${escapeHtml(tabel)}', '${boxId}')">Удалить</button>
+                    </div>
+                    <div id="${boxId}" class="hidden"></div>
                 </td>
             `;
             tbody.appendChild(tr);
+            if (pendingActionConfirm && pendingActionConfirm.containerId === boxId) {
+                renderCurrentConfirmContainer(boxId);
+            }
         });
     }
 
@@ -1576,12 +1823,6 @@
             return;
         }
 
-        if (garagesMap[garage] !== undefined) {
-            if (!confirm(`Гаражный №${garage} уже есть в базе. Обновить примечание?`)) {
-                return;
-            }
-        }
-
         garagesMap[garage] = note;
         if (!garagesOrder.includes(garage)) {
             garagesOrder.push(garage);
@@ -1590,12 +1831,14 @@
 
         garageInput.value = '';
         document.getElementById('baseGarageNote').value = '';
+        clearPendingActionConfirm();
         renderGaragesBaseTable();
         renderQueueEntryTable();
         autoFillGarageInfo();
     }
 
     function moveGarageInOrder(garage, direction) {
+        clearPendingActionConfirm();
         normalizeGaragesOrder();
         const idx = garagesOrder.indexOf(garage);
         if (idx === -1) return;
@@ -1611,15 +1854,23 @@
         renderQueueEntryTable();
     }
 
-    function openReRegisterGarageModal(garage) {
-        normalizeGaragesOrder();
-        const pos = garagesOrder.indexOf(garage);
-        document.getElementById('reRegOldGarage').value = garage;
-        document.getElementById('reRegNewGarage').value = garage;
-        document.getElementById('reRegNote').value = garagesMap[garage] || '';
-        document.getElementById('reRegPosition').value = pos >= 0 ? pos + 1 : 1;
-        document.getElementById('reRegUpdateJournal').checked = true;
-        document.getElementById('reRegisterGarageModal').classList.remove('hidden');
+    function promptReRegisterGarageModal(garage, containerId) {
+        toggleActionConfirm(
+            'edit',
+            `garage_${garage}`,
+            `Изменить / перерегистрировать Гар. №${garage}?`,
+            () => {
+                normalizeGaragesOrder();
+                const pos = garagesOrder.indexOf(garage);
+                document.getElementById('reRegOldGarage').value = garage;
+                document.getElementById('reRegNewGarage').value = garage;
+                document.getElementById('reRegNote').value = garagesMap[garage] || '';
+                document.getElementById('reRegPosition').value = pos >= 0 ? pos + 1 : 1;
+                document.getElementById('reRegUpdateJournal').checked = true;
+                document.getElementById('reRegisterGarageModal').classList.remove('hidden');
+            },
+            containerId
+        );
     }
 
     function closeReRegisterGarageModal() {
@@ -1639,12 +1890,6 @@
         if (!newGarage) {
             alert('Гаражный номер должен содержать только цифры.');
             return;
-        }
-
-        if (newGarage !== oldGarage && Object.prototype.hasOwnProperty.call(garagesMap, newGarage)) {
-            if (!confirm(`Гаражный №${newGarage} уже существует в базе. Объединить/перезаписать его?`)) {
-                return;
-            }
         }
 
         normalizeGaragesOrder();
@@ -1690,15 +1935,22 @@
         autoFillGarageInfo();
     }
 
-    function deleteGarageFromBase(garage) {
-        if (!confirm(`Удалить самосвал с гаражным №${garage} из справочника?`)) return;
-        delete garagesMap[garage];
-        garagesOrder = garagesOrder.filter(g => g !== garage);
-        delete queueDrafts[garage];
-        saveData();
-        renderGaragesBaseTable();
-        renderQueueEntryTable();
-        autoFillGarageInfo();
+    function promptDeleteGarageFromBase(garage, containerId) {
+        toggleActionConfirm(
+            'delete',
+            `garage_${garage}`,
+            `Удалить самосвал Гар. №${garage}?`,
+            () => {
+                delete garagesMap[garage];
+                garagesOrder = garagesOrder.filter(g => g !== garage);
+                delete queueDrafts[garage];
+                saveData();
+                renderGaragesBaseTable();
+                renderQueueEntryTable();
+                autoFillGarageInfo();
+            },
+            containerId
+        );
     }
 
     function renderGaragesBaseTable() {
@@ -1726,25 +1978,60 @@
         }
 
         filtered.forEach(({ garage, orderNum, note }) => {
+            const boxId = `garageConfirm_${garage}`;
             const tr = document.createElement('tr');
             tr.innerHTML = `
                 <td><span class="queue-pos-badge">${orderNum}</span></td>
-                <td><span class="garage-tag">Гар. №${escapeHtml(garage)}</span></td>
+                <td><span class="garage-tag garage-tag-lg">Гар. №${escapeHtml(garage)}</span></td>
                 <td>${escapeHtml(note || '—')}</td>
-                <td style="text-align:right; white-space:nowrap;">
-                    <button class="order-btn" title="Выше в очереди" onclick="moveGarageInOrder('${escapeHtml(garage)}', -1)">↑</button>
-                    <button class="order-btn" title="Ниже в очереди" onclick="moveGarageInOrder('${escapeHtml(garage)}', 1)">↓</button>
-                    <button class="edit-btn" onclick="openReRegisterGarageModal('${escapeHtml(garage)}')">Перерегистрировать</button>
-                    <button class="danger" onclick="deleteGarageFromBase('${escapeHtml(garage)}')">Удалить</button>
+                <td style="text-align:right;">
+                    <div style="white-space:nowrap;">
+                        <button class="order-btn" title="Выше в очереди" onclick="moveGarageInOrder('${escapeHtml(garage)}', -1)">↑</button>
+                        <button class="order-btn" title="Ниже в очереди" onclick="moveGarageInOrder('${escapeHtml(garage)}', 1)">↓</button>
+                        <button class="edit-btn" onclick="promptReRegisterGarageModal('${escapeHtml(garage)}', '${boxId}')">Перерегистрировать</button>
+                        <button class="danger" onclick="promptDeleteGarageFromBase('${escapeHtml(garage)}', '${boxId}')">Удалить</button>
+                    </div>
+                    <div id="${boxId}" class="hidden"></div>
                 </td>
             `;
             tbody.appendChild(tr);
+            if (pendingActionConfirm && pendingActionConfirm.containerId === boxId) {
+                renderCurrentConfirmContainer(boxId);
+            }
         });
     }
 
     // =========================================================================
-    // РЕЖИМ СПИСКА САМОСВАЛОВ ПО ОЧЕРЁДНОСТИ
+    // РЕЖИМ СПИСКА САМОСВАЛОВ ПО ОЧЕРЁДНОСТИ + ПОДСВЕТКА АКТИВНОЙ СТРОЧКИ
     // =========================================================================
+    function setActiveQueueRow(rowIndex) {
+        activeQueueRowIndex = rowIndex;
+        const rows = document.querySelectorAll('#queueEntryTableBody tr[data-row-index]');
+        rows.forEach(tr => {
+            const idx = Number(tr.dataset.rowIndex);
+            if (rowIndex !== null && idx === rowIndex) {
+                tr.classList.add('queue-row-active');
+            } else {
+                tr.classList.remove('queue-row-active');
+            }
+        });
+    }
+
+    function handleQueueRowFocusOut(e, rowIndex) {
+        const nextTarget = e.relatedTarget;
+        const currentRow = document.querySelector(`#queueEntryTableBody tr[data-row-index="${rowIndex}"]`);
+        if (currentRow && nextTarget && currentRow.contains(nextTarget)) {
+            return;
+        }
+        setTimeout(() => {
+            const activeEl = document.activeElement;
+            const activeTr = activeEl ? activeEl.closest('#queueEntryTableBody tr[data-row-index]') : null;
+            if (!activeTr) {
+                setActiveQueueRow(null);
+            }
+        }, 0);
+    }
+
     function renderQueueEntryTable() {
         const tbody = document.getElementById('queueEntryTableBody');
         if (!tbody) return;
@@ -1773,13 +2060,19 @@
             const isValidTabel = draft.tabel && Object.prototype.hasOwnProperty.call(driversMap, draft.tabel);
             const isInvalidTabel = draft.tabel && !isValidTabel;
             const driverName = isValidTabel ? driversMap[draft.tabel] : '';
+            const isRowActive = activeQueueRowIndex === idx;
 
             const tr = document.createElement('tr');
+            tr.dataset.rowIndex = String(idx);
+            if (isRowActive) {
+                tr.classList.add('queue-row-active');
+            }
+
             tr.innerHTML = `
                 <td><span class="queue-pos-badge">${idx + 1}</span></td>
                 <td>
-                    <span class="garage-tag">Гар. №${escapeHtml(garage)}</span>
-                    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:3px;">${escapeHtml(garagesMap[garage] || 'Без примечания')}</div>
+                    <span class="garage-tag garage-tag-lg">Гар. №${escapeHtml(garage)}</span>
+                    <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">${escapeHtml(garagesMap[garage] || 'Без примечания')}</div>
                 </td>
                 <td>
                     <input type="text" inputmode="numeric" pattern="[0-9]*"
@@ -1788,6 +2081,8 @@
                            data-row-index="${idx}"
                            value="${escapeHtml(draft.tabel)}"
                            placeholder="Табель"
+                           onfocus="setActiveQueueRow(${idx})"
+                           onfocusout="handleQueueRowFocusOut(event, ${idx})"
                            oninput="onQueueTabelInput(this, ${idx})"
                            onkeydown="onQueueTabelKeydown(event, ${idx})"
                            onblur="onQueueTabelBlur(this, ${idx})">
@@ -1809,7 +2104,9 @@
                            data-row-index="${idx}"
                            value="${escapeHtml(draft.trips)}"
                            placeholder="Рейсов"
-                           oninput="onQueueTripsInput(this, '${escapeHtml(garage)}')"
+                           onfocus="setActiveQueueRow(${idx})"
+                           onfocusout="handleQueueRowFocusOut(event, ${idx})"
+                           oninput="onQueueTripsInput(this, '${escapeHtml(garage)}', ${idx})"
                            onkeydown="onQueueTripsKeydown(event, ${idx})">
                 </td>
             `;
@@ -1820,6 +2117,7 @@
     }
 
     function onQueueTabelInput(inputEl, rowIndex) {
+        setActiveQueueRow(rowIndex);
         enforceDigitsOnly(inputEl);
         hideFormMessages();
         const garage = inputEl.dataset.garage;
@@ -1896,7 +2194,10 @@
         }
     }
 
-    function onQueueTripsInput(inputEl, garage) {
+    function onQueueTripsInput(inputEl, garage, rowIndex) {
+        if (typeof rowIndex === 'number') {
+            setActiveQueueRow(rowIndex);
+        }
         hideFormMessages();
         if (!queueDrafts[garage]) queueDrafts[garage] = { tabel: '', trips: '' };
         queueDrafts[garage].trips = inputEl.value;
@@ -1944,6 +2245,7 @@
         });
         saveQueueDrafts();
         hideFormMessages();
+        activeQueueRowIndex = null;
         renderQueueEntryTable();
         const firstTabel = document.querySelector('.queue-tabel-input');
         if (firstTabel) firstTabel.focus();
@@ -2019,6 +2321,7 @@
             errorBox.innerHTML = `❌ Ошибка! Записи не зарегистрированы:\n• ${errors.map(escapeHtml).join('\n• ')}`;
             errorBox.classList.remove('hidden');
             if (firstInvalidTabelIndex !== null) {
+                setActiveQueueRow(firstInvalidTabelIndex);
                 const tabelInputs = document.querySelectorAll('.queue-tabel-input');
                 if (tabelInputs[firstInvalidTabelIndex]) {
                     tabelInputs[firstInvalidTabelIndex].focus();
@@ -2056,6 +2359,7 @@
         });
 
         saveData();
+        activeQueueRowIndex = null;
         renderQueueEntryTable();
 
         const toast = document.getElementById('saveToast');
@@ -2066,6 +2370,62 @@
     // =========================================================================
     // РУЧНОЙ РЕЖИМ: ДОБАВЛЕНИЕ, ИЗМЕНЕНИЕ И ИСТОРИЯ РЕЙСОВ
     // =========================================================================
+    function setSingleFormWorking(isWorking) {
+        const banner = document.getElementById('singleActiveBanner');
+        if (!banner) return;
+        const hasValues = Boolean(
+            document.getElementById('adminTabel').value.trim() ||
+            document.getElementById('adminGarage').value.trim() ||
+            document.getElementById('adminTrips').value.trim()
+        );
+        if (isWorking || hasValues) {
+            banner.classList.add('is-working');
+        } else {
+            banner.classList.remove('is-working');
+        }
+        updateSingleActiveBanner();
+    }
+
+    function handleSingleFormFocusOut(e) {
+        const form = e.currentTarget;
+        const next = e.relatedTarget;
+        if (form && next && form.contains(next)) {
+            return;
+        }
+        setTimeout(() => {
+            setSingleFormWorking(false);
+        }, 0);
+    }
+
+    function updateSingleActiveBanner() {
+        const banner = document.getElementById('singleActiveBanner');
+        const rowEl = document.getElementById('singleActiveBannerRow');
+        if (!banner || !rowEl) return;
+
+        const tabel = document.getElementById('adminTabel').value.trim();
+        const garage = document.getElementById('adminGarage').value.trim();
+        const trips = document.getElementById('adminTrips').value.trim();
+        const date = document.getElementById('adminDate').value;
+        const shift = document.getElementById('adminShift').value;
+
+        const driverName = tabel && driversMap[tabel] ? driversMap[tabel] : (tabel ? 'не найден в базе' : 'водитель не выбран');
+        const garageDisplay = garage ? `Гар. №${escapeHtml(garage)}` : 'Гар. №—';
+        const tabelDisplay = tabel ? `Таб. №${escapeHtml(tabel)} (${escapeHtml(driverName)})` : 'Таб. №—';
+        const tripsDisplay = trips ? `${escapeHtml(trips)} рейс.` : '0 рейс.';
+        const dateDisplay = date ? formatDateRu(date) : 'дата не выбрана';
+
+        if (tabel || garage || trips) {
+            banner.classList.add('is-working');
+        }
+
+        rowEl.innerHTML = `
+            <span class="garage-tag garage-tag-lg">${garageDisplay}</span>
+            <span>${tabelDisplay}</span>
+            <span style="color:var(--primary); font-weight:800;">• ${tripsDisplay}</span>
+            <span style="color:var(--text-muted); font-size:0.86rem;">• ${escapeHtml(dateDisplay)} (${escapeHtml(shift)})</span>
+        `;
+    }
+
     function handleFieldEnterNext(e, nextFieldId) {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -2173,6 +2533,7 @@
             nameInput.value = '';
             status.className = 'hint';
             status.textContent = '';
+            updateSingleActiveBanner();
             return;
         }
 
@@ -2185,6 +2546,7 @@
             status.className = 'hint-error';
             status.textContent = `✕ Табельный №${tabel} не зарегистрирован в «Базе водителей» — ввод заблокирован`;
         }
+        updateSingleActiveBanner();
     }
 
     function autoFillGarageInfo() {
@@ -2194,6 +2556,7 @@
         if (!garage) {
             status.className = 'hint';
             status.textContent = '';
+            updateSingleActiveBanner();
             return;
         }
 
@@ -2205,6 +2568,7 @@
             status.className = 'hint-error';
             status.textContent = `✕ Гаражный №${garage} не зарегистрирован в «Базе самосвалов» — ввод заблокирован`;
         }
+        updateSingleActiveBanner();
     }
 
     function clearAddTripForm() {
@@ -2221,6 +2585,7 @@
         document.getElementById('autoFillStatus').textContent = '';
         document.getElementById('garageFillStatus').className = 'hint';
         document.getElementById('garageFillStatus').textContent = '';
+        updateSingleActiveBanner();
         document.getElementById('adminTabel').focus();
     }
 
@@ -2319,18 +2684,26 @@
         clearAddTripForm();
     }
 
-    function openEditTripModal(id) {
+    function promptEditTripModal(id, containerId) {
         const item = tripsLog.find(rec => rec.id === id);
         if (!item) return;
 
-        document.getElementById('editTripId').value = item.id;
-        document.getElementById('editTripTabel').value = item.tabel;
-        document.getElementById('editTripGarage').value = item.garage || '';
-        document.getElementById('editTripDate').value = item.date;
-        document.getElementById('editTripShift').value = item.shift;
-        document.getElementById('editTripTrips').value = item.trips;
+        toggleActionConfirm(
+            'edit',
+            `trip_${id}`,
+            `Изменить запись за ${formatDateRu(item.date)} (${item.trips} рейс.)?`,
+            () => {
+                document.getElementById('editTripId').value = item.id;
+                document.getElementById('editTripTabel').value = item.tabel;
+                document.getElementById('editTripGarage').value = item.garage || '';
+                document.getElementById('editTripDate').value = item.date;
+                document.getElementById('editTripShift').value = item.shift;
+                document.getElementById('editTripTrips').value = item.trips;
 
-        document.getElementById('editTripModal').classList.remove('hidden');
+                document.getElementById('editTripModal').classList.remove('hidden');
+            },
+            containerId
+        );
     }
 
     function closeEditModal() {
@@ -2459,14 +2832,25 @@
         document.getElementById('historyModal').classList.add('hidden');
     }
 
-    function deleteTrip(id) {
-        if (!confirm('Удалить эту запись о рейсах?')) return;
-        tripsLog = tripsLog.filter(item => item.id !== id);
-        saveData();
-        renderAdminTable();
+    function promptDeleteTrip(id, containerId) {
+        const item = tripsLog.find(rec => rec.id === id);
+        const info = item ? `запись за ${formatDateRu(item.date)} (${item.trips} рейс.)` : 'эту запись';
+
+        toggleActionConfirm(
+            'delete',
+            `trip_${id}`,
+            `Удалить ${info}?`,
+            () => {
+                tripsLog = tripsLog.filter(rec => rec.id !== id);
+                saveData();
+                renderAdminTable();
+            },
+            containerId
+        );
     }
 
     function resetAdminFilters() {
+        clearPendingActionConfirm();
         document.getElementById('adminFilterTabel').value = '';
         document.getElementById('adminFilterGarage').value = '';
         document.getElementById('adminFilterDate').value = '';
@@ -2503,6 +2887,7 @@
         } else {
             filtered.forEach(item => {
                 tripsSum += item.trips;
+                const boxId = `tripConfirm_${item.id}`;
                 const tr = document.createElement('tr');
                 const shiftClass = item.shift === 'День' ? 'shift-day' : 'shift-night';
                 const creator = escapeHtml(item.createdBy || 'Диспетчер');
@@ -2517,20 +2902,26 @@
                 tr.innerHTML = `
                     <td>${formatDateRu(item.date)}<br><span class="${shiftClass}">${escapeHtml(item.shift)}</span></td>
                     <td>
-                        <span class="garage-tag">Гар. №${escapeHtml(item.garage || '—')}</span><br>
-                        <strong>№${escapeHtml(item.tabel)}</strong> — ${escapeHtml(driversMap[item.tabel] || 'Удалён из базы')}
+                        <span class="garage-tag garage-tag-lg">Гар. №${escapeHtml(item.garage || '—')}</span>
+                        <div style="margin-top:5px;"><strong>№${escapeHtml(item.tabel)}</strong> — ${escapeHtml(driversMap[item.tabel] || 'Удалён из базы')}</div>
                     </td>
                     <td>
                         <strong style="font-size:1.15rem; color:var(--primary);">${item.trips}</strong>
                         ${editedBlock}
                     </td>
-                    <td style="text-align:right; white-space:nowrap;">
-                        <button class="edit-btn" onclick="openEditTripModal(${item.id})">Изменить</button>
-                        <button class="history-btn" onclick="openHistoryModal(${item.id})">История</button>
-                        <button class="danger" onclick="deleteTrip(${item.id})">Удалить</button>
+                    <td style="text-align:right;">
+                        <div style="white-space:nowrap;">
+                            <button class="edit-btn" onclick="promptEditTripModal(${item.id}, '${boxId}')">Изменить</button>
+                            <button class="history-btn" onclick="openHistoryModal(${item.id})">История</button>
+                            <button class="danger" onclick="promptDeleteTrip(${item.id}, '${boxId}')">Удалить</button>
+                        </div>
+                        <div id="${boxId}" class="hidden"></div>
                     </td>
                 `;
                 tbody.appendChild(tr);
+                if (pendingActionConfirm && pendingActionConfirm.containerId === boxId) {
+                    renderCurrentConfirmContainer(boxId);
+                }
             });
         }
 
@@ -2645,11 +3036,18 @@
         renderAdminQuestions();
     }
 
-    function deleteQuestion(id) {
-        if (!confirm('Удалить этот вопрос?')) return;
-        questionsLog = questionsLog.filter(item => item.id !== id);
-        saveData();
-        renderAdminQuestions();
+    function promptDeleteQuestion(id, containerId) {
+        toggleActionConfirm(
+            'delete',
+            `question_${id}`,
+            'Удалить этот вопрос?',
+            () => {
+                questionsLog = questionsLog.filter(item => item.id !== id);
+                saveData();
+                renderAdminQuestions();
+            },
+            containerId
+        );
     }
 
     function renderAdminQuestions() {
@@ -2684,6 +3082,7 @@
         }
 
         filtered.forEach(q => {
+            const boxId = `questionConfirm_${q.id}`;
             const driverName = driversMap[q.tabel] ? ` — ${driversMap[q.tabel]}` : ' (не в базе водителей)';
             const statusBadge = q.answer
                 ? '<span class="status-answered">Отвечено</span>'
@@ -2710,10 +3109,14 @@
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
                     <button class="edit-btn" style="padding:8px 14px;" onclick="saveAnswerToQuestion(${q.id})">Сохранить ответ</button>
-                    <button class="danger" style="padding:8px 14px;" onclick="deleteQuestion(${q.id})">Удалить</button>
+                    <button class="danger" style="padding:8px 14px;" onclick="promptDeleteQuestion(${q.id}, '${boxId}')">Удалить</button>
                 </div>
+                <div id="${boxId}" class="hidden"></div>
             `;
             container.appendChild(card);
+            if (pendingActionConfirm && pendingActionConfirm.containerId === boxId) {
+                renderCurrentConfirmContainer(boxId);
+            }
         });
     }
 
@@ -2810,7 +3213,7 @@
                 tr.innerHTML = `
                     <td>${formatDateRu(rec.date)}${editedMark}</td>
                     <td class="${shiftClass}">${rec.shift === 'День' ? '☀️ День' : '🌙 Ночь'}</td>
-                    <td><span class="garage-tag">№${escapeHtml(rec.garage || '—')}</span></td>
+                    <td><span class="garage-tag garage-tag-lg">№${escapeHtml(rec.garage || '—')}</span></td>
                     <td>${escapeHtml(driverName)} <span style="color:var(--text-muted);">(№${escapeHtml(rec.tabel)})</span></td>
                     <td><strong>${rec.trips}</strong></td>
                 `;
@@ -2834,6 +3237,7 @@
     normalizeGaragesOrder();
     setInitialDates();
     updateUnansweredBadge();
+    updateSingleActiveBanner();
 
     if (isAdminLoggedIn && currentOperator) {
         saveSessionState(true, currentOperator);
