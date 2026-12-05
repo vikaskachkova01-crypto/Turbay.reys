@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Учёт рейсов самосвалов</title>
     <style>
         :root {
@@ -24,76 +24,118 @@
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.5;
-            padding-bottom: 48px;
+            padding-bottom: max(48px, env(safe-area-inset-bottom));
         }
 
         header {
-            background-color: var(--card);
+            background-color: rgba(30, 41, 59, 0.96);
+            backdrop-filter: blur(8px);
             border-bottom: 1px solid var(--border);
-            padding: 14px 18px;
+            padding: 12px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 100;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .logo {
             font-weight: 800;
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             color: var(--primary);
             display: flex;
             align-items: center;
             gap: 8px;
-            cursor: default;
+            cursor: pointer;
             user-select: none;
             -webkit-user-select: none;
+            min-height: 36px;
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
 
         .user-pill {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             background: rgba(34, 197, 94, 0.14);
             color: var(--success);
             border: 1px solid rgba(34, 197, 94, 0.4);
             padding: 5px 10px;
             border-radius: 999px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .container {
             max-width: 1060px;
-            margin: 18px auto;
-            padding: 0 14px;
+            margin: 16px auto;
+            padding: 0 12px;
         }
 
         .card {
             background-color: var(--card);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 14px;
             padding: 18px;
-            margin-bottom: 18px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.22);
+            margin-bottom: 16px;
+            box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.25);
+        }
+
+        .dispatcher-notice-card {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.12), rgba(30, 41, 59, 0.95));
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin-bottom: 16px;
+        }
+
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .notice-title {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #fde047;
+            user-select: none;
+            -webkit-user-select: none;
+            cursor: pointer;
+        }
+
+        .notice-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .notice-body {
+            font-size: 0.95rem;
+            color: var(--text);
+            white-space: pre-line;
+            line-height: 1.5;
         }
 
         h2 {
-            font-size: 1.18rem;
-            margin-bottom: 12px;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
             color: var(--text);
         }
 
@@ -104,7 +146,7 @@
         }
 
         .form-group {
-            margin-bottom: 14px;
+            margin-bottom: 13px;
         }
 
         label {
@@ -117,20 +159,21 @@
         input, select, textarea {
             width: 100%;
             padding: 11px 12px;
-            border-radius: 8px;
+            border-radius: 9px;
             border: 1px solid var(--border);
             background-color: var(--bg);
             color: var(--text);
-            font-size: 0.98rem;
+            font-size: 1rem;
             outline: none;
             font-family: inherit;
             transition: border-color 0.15s, background-color 0.15s;
+            min-height: 44px;
         }
 
         input.compact-input {
             padding: 9px 10px;
-            font-size: 0.92rem;
-            min-height: 40px;
+            font-size: 1rem;
+            min-height: 42px;
         }
 
         input.input-invalid {
@@ -151,7 +194,7 @@
 
         textarea {
             resize: vertical;
-            min-height: 85px;
+            min-height: 92px;
         }
 
         input:not([readonly]):focus, select:focus, textarea:focus {
@@ -166,9 +209,15 @@
 
         .row-3 {
             display: grid;
-            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-columns: 1fr 2fr auto;
             gap: 12px;
             align-items: end;
+        }
+
+        .search-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
         }
 
         .filter-grid {
@@ -178,13 +227,14 @@
             margin-bottom: 12px;
         }
 
-        @media (max-width: 720px) {
+        @media (max-width: 760px) {
             .filter-grid { grid-template-columns: 1fr 1fr; }
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 640px) {
             .row, .row-3, .filter-grid { grid-template-columns: 1fr; }
-            .card { padding: 15px; }
+            .card { padding: 14px; border-radius: 12px; }
+            header { padding: 10px 12px; }
         }
 
         button {
@@ -193,26 +243,46 @@
             font-weight: 700;
             border: none;
             padding: 12px 16px;
-            border-radius: 8px;
+            border-radius: 9px;
             cursor: pointer;
-            font-size: 0.94rem;
+            font-size: 0.95rem;
             transition: 0.18s;
             width: 100%;
+            min-height: 44px;
             touch-action: manipulation;
         }
 
-        button:hover { background-color: var(--primary-hover); }
+        button:hover:not(:disabled) { background-color: var(--primary-hover); }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        button.clear-search-btn {
+            background-color: rgba(148, 163, 184, 0.14);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-weight: 600;
+        }
+
+        button.clear-search-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: rgba(234, 179, 8, 0.08);
+        }
 
         button.secondary {
-            background-color: transparent;
+            background-color: rgba(15, 23, 42, 0.5);
             border: 1px solid var(--border);
             color: var(--text);
             width: auto;
-            padding: 8px 13px;
+            padding: 8px 12px;
             font-size: 0.84rem;
+            min-height: 38px;
         }
 
-        button.secondary:hover {
+        button.secondary:hover:not(:disabled) {
             border-color: var(--primary);
             color: var(--primary);
         }
@@ -221,10 +291,11 @@
             background-color: rgba(148, 163, 184, 0.16);
             color: var(--text);
             border: 1px solid var(--border);
-            width: 34px;
-            height: 34px;
+            width: 36px;
+            height: 36px;
+            min-height: 36px;
             padding: 0;
-            font-size: 1rem;
+            font-size: 1.05rem;
             line-height: 1;
             flex-shrink: 0;
         }
@@ -241,6 +312,7 @@
             padding: 6px 10px;
             font-size: 0.82rem;
             width: auto;
+            min-height: 34px;
             margin-right: 4px;
             margin-bottom: 4px;
         }
@@ -252,6 +324,7 @@
             padding: 6px 10px;
             font-size: 0.82rem;
             width: auto;
+            min-height: 34px;
             margin-right: 5px;
             margin-bottom: 4px;
         }
@@ -263,6 +336,7 @@
             padding: 6px 10px;
             font-size: 0.82rem;
             width: auto;
+            min-height: 34px;
             margin-right: 5px;
             margin-bottom: 4px;
         }
@@ -274,6 +348,7 @@
             padding: 6px 10px;
             font-size: 0.82rem;
             width: auto;
+            min-height: 34px;
             margin-bottom: 4px;
         }
 
@@ -281,7 +356,7 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             background: var(--bg);
             padding: 6px;
             border-radius: 10px;
@@ -293,7 +368,8 @@
             color: var(--text-muted);
             padding: 10px 12px;
             font-size: 0.9rem;
-            border-radius: 7px;
+            border-radius: 8px;
+            min-height: 42px;
         }
 
         .mode-btn.active {
@@ -322,15 +398,15 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 30px;
-            height: 30px;
-            padding: 0 7px;
+            min-width: 28px;
+            height: 28px;
+            padding: 0 6px;
             border-radius: 7px;
             background: rgba(234, 179, 8, 0.16);
             border: 1px solid rgba(234, 179, 8, 0.45);
             color: var(--primary);
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
         }
 
         .save-toast {
@@ -385,7 +461,7 @@
             color: var(--primary);
             padding: 12px;
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -403,23 +479,69 @@
             border-radius: 8px;
             margin-bottom: 14px;
             border: 1px solid var(--border);
+            font-size: 0.9rem;
         }
 
         .stats-bar span strong {
             color: var(--primary);
-            font-size: 1.08rem;
+            font-size: 1.05rem;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 8px;
-            min-width: 560px;
+            margin-top: 6px;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table-scroll table {
+            min-width: 580px;
+        }
+
+        .compact-mobile-table {
+            min-width: 0;
+        }
+
+        @media (max-width: 640px) {
+            .compact-mobile-table th,
+            .compact-mobile-table td {
+                padding: 8px 5px;
+                font-size: 0.82rem;
+            }
+            .compact-mobile-table .garage-tag {
+                padding: 3px 6px;
+                font-size: 0.84rem;
+            }
+            .compact-mobile-table input.compact-input {
+                padding: 8px 6px;
+                font-size: 0.92rem;
+                min-height: 38px;
+            }
+            .compact-mobile-table .trips-cell-wrap input {
+                width: 48px;
+                padding: 7px 4px;
+            }
+            .compact-mobile-table button.step-btn {
+                width: 28px;
+                height: 28px;
+                min-height: 28px;
+                font-size: 0.95rem;
+            }
+            .compact-mobile-table .queue-pos-badge {
+                min-width: 22px;
+                height: 22px;
+                font-size: 0.76rem;
+                padding: 0 4px;
+            }
         }
 
         th, td {
             text-align: left;
-            padding: 10px 9px;
+            padding: 10px 8px;
             border-bottom: 1px solid var(--border);
             font-size: 0.89rem;
             vertical-align: middle;
@@ -428,7 +550,7 @@
         th {
             color: var(--text-muted);
             font-weight: 600;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
         }
 
         .shift-day { color: #fbbf24; font-weight: 600; }
@@ -439,28 +561,28 @@
             background: rgba(234, 179, 8, 0.14);
             border: 1px solid rgba(234, 179, 8, 0.45);
             color: #fde047;
-            padding: 4px 10px;
+            padding: 4px 9px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 800;
             white-space: nowrap;
         }
 
         .sub-note {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
             margin-top: 2px;
         }
 
         .sub-note-warn {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: #fbbf24;
             font-weight: 600;
             margin-top: 2px;
         }
 
         .sub-note-err {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             color: #fca5a5;
             font-weight: 600;
             margin-top: 2px;
@@ -473,19 +595,30 @@
             color: #fbbf24;
             padding: 2px 7px;
             border-radius: 6px;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
             margin-top: 4px;
+        }
+
+        .change-reason-box {
+            margin-top: 5px;
+            padding: 6px 8px;
+            border-radius: 7px;
+            background: rgba(245, 158, 11, 0.08);
+            border-left: 3px solid rgba(245, 158, 11, 0.65);
+            font-size: 0.78rem;
+            color: #fde68a;
+            line-height: 1.38;
         }
 
         .trips-cell-wrap {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
         }
 
         .trips-cell-wrap input {
-            width: 68px;
+            width: 64px;
             text-align: center;
             padding: 8px 6px;
         }
@@ -499,21 +632,23 @@
             display: grid;
             grid-template-columns: repeat(6, 1fr);
             gap: 7px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         @media (max-width: 900px) {
             .tabs {
                 display: flex;
                 overflow-x: auto;
-                padding-bottom: 4px;
-                scrollbar-width: thin;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 6px;
+                scrollbar-width: none;
             }
+            .tabs::-webkit-scrollbar { display: none; }
             .tab-btn {
                 white-space: nowrap;
                 width: auto;
                 flex-shrink: 0;
-                padding: 10px 13px;
+                padding: 10px 14px;
             }
         }
 
@@ -538,17 +673,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 15px;
+            padding: 14px;
             z-index: 200;
         }
 
         .modal {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 22px;
+            border-radius: 14px;
+            padding: 20px;
             width: 100%;
-            max-width: 460px;
+            max-width: 480px;
             max-height: 90vh;
             overflow-y: auto;
         }
@@ -577,6 +712,7 @@
     <div class="header-right">
         <span id="syncStatusPill" class="user-pill">Локальный режим</span>
         <span id="activeOperatorBadge" class="user-pill hidden"></span>
+        <button id="noticeHeaderBtn" class="secondary hidden" onclick="openNoticeModal()">📝 Заметка</button>
         <button id="homeHeaderBtn" class="secondary hidden" onclick="goToHomePage()">На главную</button>
         <button id="logoutHeaderBtn" class="secondary hidden" onclick="logoutAdmin()">Выйти</button>
     </div>
@@ -584,11 +720,20 @@
 
 <div class="container">
 
-    <!-- ==================== ТОЛЬКО ПОИСК ДЛЯ ВОДИТЕЛЕЙ ==================== -->
+    <!-- ==================== ГЛАВНЫЙ ЭКРАН (ДЛЯ ВОДИТЕЛЕЙ) ==================== -->
     <div id="driverView">
+        <!-- Заметка от диспетчера -->
+        <div id="dispatcherNoticeBanner" class="dispatcher-notice-card hidden">
+            <div class="notice-header">
+                <span class="notice-title" id="noticeTitleClick" onclick="handleNoticeSecretClick()">📌 Заметка от диспетчера</span>
+                <span class="notice-meta" id="dispatcherNoticeMeta"></span>
+            </div>
+            <div class="notice-body" id="dispatcherNoticeText"></div>
+        </div>
+
         <div class="card">
             <h2>Проверка рейсов</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
                 Введите ваш <strong>табельный номер</strong> или <strong>гаражный номер самосвала</strong> и нажмите «Найти рейсы».
             </p>
             <div id="driverSearchAlert" class="error-alert hidden"></div>
@@ -606,14 +751,17 @@
                            onkeydown="if(event.key==='Enter'){event.preventDefault(); searchDriverTrips();}">
                 </div>
             </div>
-            <button onclick="searchDriverTrips()">Найти рейсы</button>
+            <div class="search-actions">
+                <button type="button" onclick="searchDriverTrips()">Найти рейсы</button>
+                <button type="button" class="clear-search-btn" onclick="clearDriverSearch()">Очистить</button>
+            </div>
         </div>
 
         <div id="driverResultsSection" class="card hidden">
             <div class="driver-badge">
                 <div>
                     <div style="font-size: 0.8rem; color: var(--text-muted);">Результат поиска:</div>
-                    <strong id="foundDriverSummary" style="font-size: 1.05rem;">—</strong>
+                    <strong id="foundDriverSummary" style="font-size: 1.02rem;">—</strong>
                 </div>
                 <div style="text-align: right;">
                     <div style="font-size: 0.8rem; color: var(--text-muted);">Параметры:</div>
@@ -621,7 +769,7 @@
                 </div>
             </div>
 
-            <div class="row" style="margin-bottom: 15px;">
+            <div class="row" style="margin-bottom: 12px;">
                 <div class="form-group" style="margin-bottom:0;">
                     <label>Фильтр по дате</label>
                     <input type="date" id="filterDate" onchange="renderDriverTable()">
@@ -636,8 +784,8 @@
                 </div>
             </div>
 
-            <div style="margin-bottom: 15px; text-align: right;">
-                <button class="secondary" onclick="resetFilters()" style="font-size: 0.8rem; padding: 5px 10px;">Сбросить фильтры</button>
+            <div style="margin-bottom: 14px; text-align: right;">
+                <button class="secondary" onclick="resetFilters()" style="font-size: 0.8rem; padding: 6px 12px;">Сбросить фильтры</button>
             </div>
 
             <div class="stats-bar">
@@ -645,7 +793,7 @@
                 <span>Всего рейсов: <strong id="totalTripsSum">0</strong></span>
             </div>
 
-            <div style="overflow-x: auto;">
+            <div class="table-scroll">
                 <table>
                     <thead>
                         <tr>
@@ -653,7 +801,7 @@
                             <th>Смена</th>
                             <th>Гаражный №</th>
                             <th>Водитель / Табель</th>
-                            <th>Рейсов</th>
+                            <th>Рейсов и детали</th>
                         </tr>
                     </thead>
                     <tbody id="driverTripsTableBody"></tbody>
@@ -663,27 +811,32 @@
 
         <div class="card">
             <h2>Написать диспетчеру</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">
-                Если заметили неточность в рейсах или нужно передать информацию диспетчеру, оставьте сообщение.
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                Укажите <strong>табельный номер</strong> и <strong>гаражный номер самосвала</strong>, затем напишите сообщение.
             </p>
             <div id="driverMsgSuccess" class="save-toast hidden"></div>
             <div id="driverMsgError" class="error-alert hidden"></div>
             <form onsubmit="sendDriverMessage(event)">
                 <div class="row">
                     <div class="form-group">
-                        <label>Табельный номер</label>
-                        <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgTabelInput" placeholder="Например: 1045" oninput="enforceDigitsOnly(this)">
+                        <label>Табельный номер *</label>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgTabelInput" required placeholder="Например: 1045"
+                               oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
                     </div>
                     <div class="form-group">
-                        <label>Гаражный номер самосвала</label>
-                        <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgGarageInput" placeholder="Например: 052" oninput="enforceDigitsOnly(this)">
+                        <label>Гаражный номер самосвала *</label>
+                        <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgGarageInput" required placeholder="Например: 052"
+                               oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
                     </div>
                 </div>
                 <div class="form-group">
                     <label>Сообщение *</label>
-                    <textarea id="msgTextInput" required placeholder="Напишите ваше сообщение..."></textarea>
+                    <textarea id="msgTextInput" required placeholder="Напишите ваше сообщение..." oninput="updateDriverMessageFormState();"></textarea>
                 </div>
-                <button type="submit">Отправить сообщение</button>
+                <div id="msgRequirementHint" class="sub-note-warn" style="margin-bottom: 10px;">
+                    Заполните табельный номер, гаражный номер и текст сообщения для отправки.
+                </div>
+                <button type="submit" id="sendDriverMsgBtn" disabled>Отправить сообщение</button>
             </form>
         </div>
     </div>
@@ -701,7 +854,10 @@
 
         <!-- Вкладка 1: Внесение рейсов -->
         <div id="adminAddTab" class="card">
-            <h2>Внесение рейсов за смену</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                <h2 style="margin:0;">Внесение рейсов за смену</h2>
+                <button type="button" class="secondary" onclick="openNoticeModal()">📝 Заметка на главный</button>
+            </div>
             <div class="shortcut-hint">Подсказка: <strong>Enter</strong> в поле табеля переносит к рейсам, а <strong>Ctrl/Cmd + Enter</strong> сохраняет заполненные строки.</div>
             <div class="mode-switch">
                 <button type="button" id="modeQueueBtn" class="mode-btn active" onclick="switchEntryMode('queue')">⚡ По списку самосвалов</button>
@@ -733,15 +889,15 @@
 
                 <div id="queueActiveRowBanner" class="active-row-banner hidden"></div>
 
-                <div style="overflow-x: auto;">
-                    <table>
+                <div>
+                    <table class="compact-mobile-table">
                         <thead>
                             <tr>
-                                <th style="width:52px;">№</th>
+                                <th style="width:42px;">№</th>
                                 <th>Самосвал</th>
-                                <th style="width:130px;">Табель</th>
+                                <th style="width:96px;">Табель</th>
                                 <th>Водитель</th>
-                                <th style="width:110px;">Рейсов</th>
+                                <th style="width:122px;">Рейсов</th>
                             </tr>
                         </thead>
                         <tbody id="queueEntryTableBody"></tbody>
@@ -797,7 +953,7 @@
         <div id="adminRepeatTab" class="card hidden">
             <h2>Повтор пары «Гаражный № + Табель» за смену</h2>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
-                Подставляет назначенных водителей с предыдущего дня в соответствующей смене (день → день, ночь → ночь) либо сохранённые назначения за выбранную смену. Ручные правки сохраняются только за выбранную дату и смену и не перезаписываются повторно.
+                Подставляет назначенных водителей с предыдущего дня в соответствующей смене (день → день, ночь → ночь) либо сохранённые назначения за выбранную смену.
             </p>
             <div id="repeatToast" class="save-toast hidden"></div>
             <div id="repeatErrorAlert" class="error-alert hidden"></div>
@@ -825,7 +981,7 @@
                 <span>Рейсов к добавлению: <strong id="repeatTripsSum">0</strong></span>
             </div>
 
-            <div style="overflow-x: auto;">
+            <div class="table-scroll">
                 <table>
                     <thead>
                         <tr>
@@ -874,7 +1030,7 @@
                     <input type="text" id="filterDriverName" placeholder="Поиск по имени..." oninput="renderDriversBaseTable();">
                 </div>
             </div>
-            <div style="overflow-x: auto;">
+            <div class="table-scroll">
                 <table>
                     <thead><tr><th>Табель №</th><th>Фамилия Имя</th><th style="text-align:right;">Действия</th></tr></thead>
                     <tbody id="driversBaseTableBody"></tbody>
@@ -909,7 +1065,7 @@
                     <input type="text" id="filterGarageNote" placeholder="Поиск по модели..." oninput="renderGaragesBaseTable();">
                 </div>
             </div>
-            <div style="overflow-x: auto;">
+            <div class="table-scroll">
                 <table>
                     <thead><tr><th style="width:70px;">№</th><th>Гаражный №</th><th>Примечание</th><th style="text-align:right;">Действия</th></tr></thead>
                     <tbody id="garagesBaseTableBody"></tbody>
@@ -934,7 +1090,7 @@
                 <span>Записей: <strong id="adminFilteredCount">0</strong></span>
                 <span>Сумма рейсов: <strong id="adminFilteredTripsSum">0</strong></span>
             </div>
-            <div style="overflow-x: auto;">
+            <div class="table-scroll">
                 <table>
                     <thead><tr><th>Дата / Смена</th><th>Гараж / Водитель</th><th>Рейсы</th><th style="text-align:right;">Действия</th></tr></thead>
                     <tbody id="adminTripsTableBody"></tbody>
@@ -952,6 +1108,29 @@
         </div>
     </div>
 
+</div>
+
+<!-- Модалка заметки диспетчера на главный экран -->
+<div id="noticeModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h2 style="margin:0;">Заметка на главный экран</h2>
+            <button class="secondary" onclick="closeNoticeModal()" style="padding:4px 10px;">✕</button>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+            Текст сразу появится на главном экране для водителей. Оставьте поле пустым и нажмите «Сохранить», чтобы скрыть заметку.
+        </p>
+        <form onsubmit="saveDispatcherNotice(event)">
+            <div class="form-group">
+                <label>Текст заметки</label>
+                <textarea id="noticeEditorTextarea" rows="5" placeholder="Например: Внимание! Сегодня въезд на карьер через восточные ворота..."></textarea>
+            </div>
+            <div class="confirm-actions">
+                <button type="submit">Сохранить</button>
+                <button type="button" class="secondary" style="width:100%;" onclick="clearDispatcherNotice()">Очистить</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <!-- Модалка подтверждения повтора за смену -->
@@ -1005,6 +1184,10 @@
             <div class="form-group"><label>Дата *</label><input type="date" id="editTripDate" required></div>
             <div class="form-group"><label>Смена *</label><select id="editTripShift"><option value="День">День</option><option value="Ночь">Ночь</option></select></div>
             <div class="form-group"><label>Рейсов *</label><input type="number" id="editTripTrips" min="1" max="100" required></div>
+            <div class="form-group">
+                <label>Причина / комментарий для водителя</label>
+                <input type="text" id="editTripReason" placeholder="Например: добавлены рейсы по путевому листу">
+            </div>
             <button type="submit">Сохранить</button>
         </form>
     </div>
@@ -1060,7 +1243,7 @@
 <div id="historyModal" class="modal-overlay hidden">
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0;">История изменений</h2>
+            <h2 id="historyModalTitle" style="margin:0;">История изменений</h2>
             <button class="secondary" onclick="closeHistoryModal()" style="padding:4px 10px;">✕</button>
         </div>
         <div id="historyModalContent"></div>
@@ -1126,10 +1309,9 @@
     }));
     let driverMessages = safeJsonParse('dump_driver_messages', []) || [];
     let adminAccount = safeJsonParse('dump_admin_acc_v2', null);
+    let dispatcherNotice = safeJsonParse('dump_dispatcher_notice', { text: '', updatedAt: '', updatedBy: '' }) || { text: '', updatedAt: '', updatedBy: '' };
 
-    // Хранилище ручных/актуальных назначений по ключу `${date}|${shift}` -> { [garage]: tabel }
     let shiftAssignments = safeJsonParse('dump_shift_assignments', {}) || {};
-    // Флаг ручного редактирования для защиты от случайной перезаписи
     let manualLocks = safeJsonParse('dump_manual_locks', {}) || {};
 
     let queueDrafts = {};
@@ -1143,6 +1325,76 @@
     let currentSearch = { tabel: '', garage: '' };
     let logoClickCount = 0;
     let logoClickTimer = null;
+    let noticeClickCount = 0;
+    let noticeClickTimer = null;
+
+    /* ==================== ЗАМЕТКА ОТ ДИСПЕТЧЕРА ==================== */
+    function renderDispatcherNotice() {
+        const banner = document.getElementById('dispatcherNoticeBanner');
+        const textEl = document.getElementById('dispatcherNoticeText');
+        const metaEl = document.getElementById('dispatcherNoticeMeta');
+        if (!banner || !textEl || !metaEl) return;
+
+        const txt = String(dispatcherNotice?.text || '').trim();
+        if (!txt) {
+            banner.classList.add('hidden');
+            textEl.textContent = '';
+            metaEl.textContent = '';
+            return;
+        }
+
+        textEl.textContent = txt;
+        const parts = [];
+        if (dispatcherNotice.updatedBy) parts.push(dispatcherNotice.updatedBy);
+        if (dispatcherNotice.updatedAt) parts.push(dispatcherNotice.updatedAt);
+        metaEl.textContent = parts.join(' • ');
+        banner.classList.remove('hidden');
+    }
+
+    function openNoticeModal() {
+        if (!requireAdminAuth()) return;
+        document.getElementById('noticeEditorTextarea').value = dispatcherNotice?.text || '';
+        document.getElementById('noticeModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('noticeEditorTextarea').focus(), 50);
+    }
+
+    function closeNoticeModal() {
+        document.getElementById('noticeModal').classList.add('hidden');
+    }
+
+    function clearDispatcherNotice() {
+        document.getElementById('noticeEditorTextarea').value = '';
+    }
+
+    function saveDispatcherNotice(e) {
+        e.preventDefault();
+        if (!requireAdminAuth()) return;
+        const txt = document.getElementById('noticeEditorTextarea').value.trim();
+        dispatcherNotice = {
+            text: txt,
+            updatedAt: txt ? getNowFormatted() : '',
+            updatedBy: txt ? (currentOperator || 'Диспетчер') : ''
+        };
+        saveData();
+        renderDispatcherNotice();
+        closeNoticeModal();
+    }
+
+    function handleNoticeSecretClick() {
+        noticeClickCount += 1;
+        clearTimeout(noticeClickTimer);
+        noticeClickTimer = setTimeout(() => { noticeClickCount = 0; }, 2000);
+        if (noticeClickCount >= 5) {
+            noticeClickCount = 0;
+            clearTimeout(noticeClickTimer);
+            if (restoreSavedSession() || (isAdminLoggedIn && currentOperator)) {
+                isAdminLoggedIn = true;
+                openNoticeModal();
+            } else {
+                openAuthModal();
+            }
+        }
+    }
 
     /* ==================== НАЗНАЧЕНИЯ ПО ДАТАМ И СМЕНАМ ==================== */
     function getShiftKey(dateStr, shift) {
@@ -1162,11 +1414,10 @@
         const [y, m, d] = dateStr.split('-').map(Number);
         const dt = new Date(y, m - 1, d);
         const day = dt.getDay();
-        return day === 0 ? 7 : day; // 1..7 (пн..вс)
+        return day === 0 ? 7 : day;
     }
 
     function seedAssignmentsFromLogIfMissing() {
-        // Восстанавливаем историю назначений из tripsLog, если ключ ещё пуст
         const chronological = tripsLog.slice().reverse();
         chronological.forEach(item => {
             const g = normalizeCode(item.garage);
@@ -1196,7 +1447,6 @@
         const currentKey = getShiftKey(dateStr, shift);
         const result = {};
 
-        // 1. Сначала берём предыдущий день в той же смене (день -> день, ночь -> ночь)
         const prevDate = getPreviousDayStr(dateStr);
         const prevKey = prevDate ? getShiftKey(prevDate, shift) : '';
         if (prevKey && shiftAssignments[prevKey]) {
@@ -1207,7 +1457,6 @@
             });
         }
 
-        // 2. Поверх накладываем уже сохранённые назначения самой текущей даты+смены
         if (shiftAssignments[currentKey]) {
             Object.entries(shiftAssignments[currentKey]).forEach(([g, t]) => {
                 const gn = normalizeCode(g);
@@ -1231,7 +1480,6 @@
         const wasOnThisShiftYesterday = Object.values(prevMap).map(normalizeCode).includes(tn);
         const dayInWeek = getDayIndexInWeek(dateStr);
 
-        // Если водитель работает в смене уже 7-й день подряд и на предыдущий день не был закреплён в этой смене
         if (dayInWeek === 7 && !wasOnThisShiftYesterday) {
             return `⚠ Заканчивается неделя смены (${shift}) — проверьте назначение или укажите замену вручную`;
         }
@@ -1329,6 +1577,7 @@
                 garagesOrder,
                 tripsLog,
                 driverMessages,
+                dispatcherNotice,
                 shiftAssignments,
                 manualLocks,
                 updatedAt: Date.now()
@@ -1366,6 +1615,9 @@
                     if (Array.isArray(data.driverMessages)) {
                         driverMessages = data.driverMessages;
                     }
+                    if (data.dispatcherNotice && typeof data.dispatcherNotice === 'object') {
+                        dispatcherNotice = data.dispatcherNotice;
+                    }
                     if (data.shiftAssignments && typeof data.shiftAssignments === 'object') {
                         shiftAssignments = data.shiftAssignments;
                     }
@@ -1374,6 +1626,7 @@
                     }
                     seedAssignmentsFromLogIfMissing();
                     saveLocalOnly();
+                    renderDispatcherNotice();
                     updateMessagesTabBadge();
                     updateSyncBadge('Облако: актуально');
                     if (document.getElementById('driverResultsSection') && !document.getElementById('driverResultsSection').classList.contains('hidden')) {
@@ -1405,6 +1658,7 @@
         try { localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder)); } catch (e) {}
         try { localStorage.setItem('dump_trips_log', JSON.stringify(tripsLog)); } catch (e) {}
         try { localStorage.setItem('dump_driver_messages', JSON.stringify(driverMessages)); } catch (e) {}
+        try { localStorage.setItem('dump_dispatcher_notice', JSON.stringify(dispatcherNotice)); } catch (e) {}
         try { localStorage.setItem('dump_shift_assignments', JSON.stringify(shiftAssignments)); } catch (e) {}
         try { localStorage.setItem('dump_manual_locks', JSON.stringify(manualLocks)); } catch (e) {}
     }
@@ -1491,18 +1745,26 @@
         closeEditGarageModal();
         closeEditDriverModal();
         closeHistoryModal();
+        closeNoticeModal();
         if (duplicateConfirmResolver) resolveDuplicateConfirm(false);
         document.getElementById('adminView').classList.add('hidden');
         document.getElementById('driverView').classList.remove('hidden');
         document.getElementById('homeHeaderBtn').classList.add('hidden');
+        renderDispatcherNotice();
+        updateDriverMessageFormState();
+        if (document.getElementById('driverResultsSection') && !document.getElementById('driverResultsSection').classList.contains('hidden')) {
+            renderDriverTable();
+        }
 
         if (isAdminLoggedIn && currentOperator) {
             const b = document.getElementById('activeOperatorBadge');
             b.textContent = `👤 ${currentOperator}`;
             b.classList.remove('hidden');
+            document.getElementById('noticeHeaderBtn').classList.remove('hidden');
             document.getElementById('logoutHeaderBtn').classList.remove('hidden');
         } else {
             document.getElementById('activeOperatorBadge').classList.add('hidden');
+            document.getElementById('noticeHeaderBtn').classList.add('hidden');
             document.getElementById('logoutHeaderBtn').classList.add('hidden');
         }
     }
@@ -1570,6 +1832,7 @@
         b.classList.remove('hidden');
         document.getElementById('driverView').classList.add('hidden');
         document.getElementById('adminView').classList.remove('hidden');
+        document.getElementById('noticeHeaderBtn').classList.remove('hidden');
         document.getElementById('homeHeaderBtn').classList.remove('hidden');
         document.getElementById('logoutHeaderBtn').classList.remove('hidden');
 
@@ -2122,6 +2385,33 @@
     }
 
     /* ==================== СООБЩЕНИЯ ВОДИТЕЛЕЙ ==================== */
+    function updateDriverMessageFormState() {
+        const tEl = document.getElementById('msgTabelInput');
+        const gEl = document.getElementById('msgGarageInput');
+        const txtEl = document.getElementById('msgTextInput');
+        const btn = document.getElementById('sendDriverMsgBtn');
+        const hint = document.getElementById('msgRequirementHint');
+        if (!tEl || !gEl || !txtEl || !btn || !hint) return;
+
+        const hasTabel = Boolean(normalizeCode(tEl.value.trim()));
+        const hasGarage = Boolean(normalizeCode(gEl.value.trim()));
+        const hasText = Boolean(txtEl.value.trim());
+
+        btn.disabled = !(hasTabel && hasGarage && hasText);
+
+        if (hasTabel && hasGarage && hasText) {
+            hint.className = 'sub-note';
+            hint.textContent = '✓ Все обязательные поля заполнены — можно отправить сообщение.';
+        } else {
+            const missing = [];
+            if (!hasTabel) missing.push('табельный номер');
+            if (!hasGarage) missing.push('гаражный номер');
+            if (!hasText) missing.push('текст сообщения');
+            hint.className = 'sub-note-warn';
+            hint.textContent = `Укажите: ${missing.join(', ')}.`;
+        }
+    }
+
     async function sendDriverMessage(e) {
         e.preventDefault();
         const tEl = document.getElementById('msgTabelInput');
@@ -2140,14 +2430,16 @@
         const garage = normalizeCode(gEl.value.trim());
         const text = txtEl.value.trim();
 
-        if (!tabel && !garage) {
-            errBox.textContent = 'Укажите табельный номер или гаражный номер самосвала.';
+        if (!tabel || !garage) {
+            errBox.textContent = 'Обязательно укажите и табельный номер, и гаражный номер самосвала.';
             errBox.classList.remove('hidden');
+            updateDriverMessageFormState();
             return;
         }
         if (!text) {
             errBox.textContent = 'Введите текст сообщения.';
             errBox.classList.remove('hidden');
+            updateDriverMessageFormState();
             return;
         }
 
@@ -2168,6 +2460,7 @@
         tEl.value = '';
         gEl.value = '';
         txtEl.value = '';
+        updateDriverMessageFormState();
         okBox.textContent = '✓ Сообщение отправлено диспетчеру.';
         okBox.classList.remove('hidden');
     }
@@ -2542,11 +2835,11 @@
 
             let driverSub = '';
             if (hasT && !driverFound) {
-                driverSub = '<div class="sub-note-err">✕ Табель не найден в базе</div>';
+                driverSub = '<div class="sub-note-err">✕ Нет в базе</div>';
             } else if (availWarn) {
                 driverSub = `<div class="sub-note-warn">${escapeHtml(availWarn)}</div>`;
             } else if (driverFound) {
-                driverSub = '<div class="sub-note">✓ Из базы водителей</div>';
+                driverSub = '<div class="sub-note">✓ Из базы</div>';
             }
 
             const tr = document.createElement('tr');
@@ -2566,11 +2859,15 @@
                     <div id="qDriverSub_${idx}">${driverSub}</div>
                 </td>
                 <td>
-                    <input type="number" min="1" max="100" id="qTrips_${idx}" class="compact-input"
-                           value="${escapeHtml(d.trips)}" placeholder="0"
-                           onfocus="setActiveQueueRow(${idx})"
-                           oninput="onQueueDraftChange('${escapeHtml(g)}', 'trips', this.value, ${idx})"
-                           onkeydown="if(event.key==='Enter'){event.preventDefault(); const nextInp=document.getElementById('qTabel_${idx + 1}'); if(nextInp) nextInp.focus(); else saveQueueTrips();}">
+                    <div class="trips-cell-wrap">
+                        <button type="button" class="step-btn" onclick="stepQueueTrips('${escapeHtml(g)}', -1, ${idx})">−</button>
+                        <input type="number" min="1" max="100" id="qTrips_${idx}" class="compact-input"
+                               value="${escapeHtml(d.trips)}" placeholder="0"
+                               onfocus="setActiveQueueRow(${idx})"
+                               oninput="onQueueDraftChange('${escapeHtml(g)}', 'trips', this.value, ${idx})"
+                               onkeydown="if(event.key==='Enter'){event.preventDefault(); const nextInp=document.getElementById('qTabel_${idx + 1}'); if(nextInp) nextInp.focus(); else saveQueueTrips();}">
+                        <button type="button" class="step-btn" onclick="stepQueueTrips('${escapeHtml(g)}', 1, ${idx})">+</button>
+                    </div>
                 </td>
             `;
             tbody.appendChild(tr);
@@ -2581,6 +2878,16 @@
             document.getElementById('queueActiveRowBanner').classList.add('hidden');
         }
         updateQueueStats();
+    }
+
+    function stepQueueTrips(garage, delta, idx) {
+        if (!queueDrafts[garage]) queueDrafts[garage] = { tabel: '', trips: '' };
+        const cur = parseInt(queueDrafts[garage].trips, 10) || 0;
+        const next = Math.max(0, Math.min(100, cur + delta));
+        queueDrafts[garage].trips = next > 0 ? String(next) : '';
+        const input = document.getElementById(`qTrips_${idx}`);
+        if (input) input.value = queueDrafts[garage].trips;
+        onQueueDraftChange(garage, 'trips', queueDrafts[garage].trips, idx);
     }
 
     function onQueueDraftChange(garage, field, val, idx) {
@@ -2616,11 +2923,11 @@
         if (subEl) {
             const availWarn = driverFound ? getDriverAvailabilityWarning(normT, dateStr, shift) : '';
             if (hasT && !driverFound) {
-                subEl.innerHTML = '<div class="sub-note-err">✕ Табель не найден в базе</div>';
+                subEl.innerHTML = '<div class="sub-note-err">✕ Нет в базе</div>';
             } else if (availWarn) {
                 subEl.innerHTML = `<div class="sub-note-warn">${escapeHtml(availWarn)}</div>`;
             } else if (driverFound) {
-                subEl.innerHTML = '<div class="sub-note">✓ Из базы водителей</div>';
+                subEl.innerHTML = '<div class="sub-note">✓ Из базы</div>';
             } else {
                 subEl.innerHTML = '';
             }
@@ -2822,6 +3129,32 @@
     }
 
     /* ==================== ЖУРНАЛ И РЕДАКТИРОВАНИЕ ==================== */
+    function buildChangeReasonSummary(prev, next, customReason) {
+        const diffParts = [];
+        if (Number(prev.trips) !== Number(next.trips)) {
+            diffParts.push(`рейсы: ${prev.trips} → ${next.trips}`);
+        }
+        if (prev.shift !== next.shift) {
+            diffParts.push(`смена: ${prev.shift} → ${next.shift}`);
+        }
+        if (prev.date !== next.date) {
+            diffParts.push(`дата: ${formatDateRu(prev.date)} → ${formatDateRu(next.date)}`);
+        }
+        if (normalizeCode(prev.garage) !== normalizeCode(next.garage)) {
+            diffParts.push(`гар. №${normalizeCode(prev.garage) || '—'} → №${normalizeCode(next.garage) || '—'}`);
+        }
+        if (normalizeCode(prev.tabel) !== normalizeCode(next.tabel)) {
+            diffParts.push(`таб. №${normalizeCode(prev.tabel)} → №${normalizeCode(next.tabel)}`);
+        }
+
+        const cleanReason = String(customReason || '').trim();
+        const changeText = diffParts.length ? diffParts.join(', ') : 'обновлены данные записи';
+        if (cleanReason) {
+            return `${cleanReason} (${changeText})`;
+        }
+        return `Уточнение диспетчера: ${changeText}`;
+    }
+
     function promptEditTripModal(id) {
         if (!requireAdminAuth()) return;
         const item = tripsLog.find(r => r.id === id);
@@ -2832,6 +3165,7 @@
         document.getElementById('editTripDate').value = item.date;
         document.getElementById('editTripShift').value = item.shift;
         document.getElementById('editTripTrips').value = item.trips;
+        document.getElementById('editTripReason').value = item.lastChangeReason || '';
         document.getElementById('editTripModal').classList.remove('hidden');
     }
 
@@ -2857,6 +3191,7 @@
         const newDate = document.getElementById('editTripDate').value;
         const newShift = document.getElementById('editTripShift').value;
         const newTrips = parseInt(document.getElementById('editTripTrips').value, 10);
+        const customReason = document.getElementById('editTripReason').value.trim();
 
         if (!driversMap[newTabel]) return alert('Табельный номер не найден в базе водителей');
         if (!Object.prototype.hasOwnProperty.call(garagesMap, newGarage)) return alert('Гаражный номер не найден в базе самосвалов');
@@ -2868,6 +3203,12 @@
             if (!ok) return;
         }
 
+        const reasonSummary = buildChangeReasonSummary(
+            { tabel: prevTabel, garage: prevGarage, date: prevDate, shift: prevShift, trips: prevTrips },
+            { tabel: newTabel, garage: newGarage, date: newDate, shift: newShift, trips: newTrips },
+            customReason
+        );
+
         const now = getNowFormatted();
         item.tabel = newTabel;
         item.garage = newGarage;
@@ -2875,6 +3216,7 @@
         item.shift = newShift;
         item.trips = newTrips;
         item.isEdited = true;
+        item.lastChangeReason = reasonSummary;
         item.updatedBy = currentOperator;
         item.updatedAt = now;
         item.history = Array.isArray(item.history) ? item.history : [];
@@ -2890,25 +3232,41 @@
             action: 'Изменено',
             user: currentOperator,
             at: now,
-            summary: `Было: рейсов ${prevTrips}, ${prevShift}, ${formatDateRu(prevDate)}, гар. №${prevGarage || '—'}, таб. №${prevTabel} → Стало: рейсов ${newTrips}, ${newShift}, ${formatDateRu(newDate)}, гар. №${newGarage}, таб. №${newTabel}`
+            reason: reasonSummary,
+            summary: `${reasonSummary} • Было: рейсов ${prevTrips}, ${prevShift}, ${formatDateRu(prevDate)}, гар. №${prevGarage || '—'}, таб. №${prevTabel} → Стало: рейсов ${newTrips}, ${newShift}, ${formatDateRu(newDate)}, гар. №${newGarage}, таб. №${newTabel}`
         });
 
         recordManualAssignment(newDate, newShift, newGarage, newTabel);
         saveData();
         closeEditModal();
         renderAdminTable();
+        if (document.getElementById('driverResultsSection') && !document.getElementById('driverResultsSection').classList.contains('hidden')) {
+            renderDriverTable();
+        }
     }
 
     function openHistoryModal(id) {
-        if (!requireAdminAuth()) return;
         const item = tripsLog.find(r => r.id === id);
         if (!item) return;
-        const hist = item.history && item.history.length ? item.history : [{ action: 'Запись', user: item.createdBy || 'Диспетчер', at: item.createdAt || '', summary: `Рейсов: ${item.trips}` }];
+        const hist = item.history && item.history.length
+            ? item.history
+            : [{
+                action: item.isEdited ? 'Изменено' : 'Запись',
+                user: item.updatedBy || item.createdBy || 'Диспетчер',
+                at: item.updatedAt || item.createdAt || '',
+                summary: item.lastChangeReason || `Рейсов: ${item.trips}`
+            }];
+
+        const titleEl = document.getElementById('historyModalTitle');
+        if (titleEl) {
+            titleEl.textContent = `История (${formatDateRu(item.date)}, гар. №${normalizeCode(item.garage) || '—'})`;
+        }
+
         document.getElementById('historyModalContent').innerHTML = hist.map(h => `
             <div class="audit-item">
                 <div><strong>${escapeHtml(h.action)}</strong> — ${escapeHtml(h.at)}</div>
                 <div>Кем: <strong>${escapeHtml(h.user)}</strong></div>
-                <div style="color:var(--text-muted);">${escapeHtml(h.summary)}</div>
+                <div style="color:var(--text);margin-top:4px;">${escapeHtml(h.summary)}</div>
             </div>
         `).join('');
         document.getElementById('historyModal').classList.remove('hidden');
@@ -2952,11 +3310,14 @@
             list.forEach(item => {
                 sum += Number(item.trips) || 0;
                 const normItemT = normalizeCode(item.tabel);
+                const reasonHtml = item.isEdited && item.lastChangeReason
+                    ? `<div class="change-reason-box">${escapeHtml(item.lastChangeReason)}</div>`
+                    : '';
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${formatDateRu(item.date)}<br><span class="${item.shift === 'День' ? 'shift-day' : 'shift-night'}">${escapeHtml(item.shift)}</span></td>
                     <td><span class="garage-tag">№${escapeHtml(item.garage || '—')}</span><div>№${escapeHtml(normItemT)} — ${escapeHtml(driversMap[normItemT] || '—')}</div></td>
-                    <td><strong>${item.trips}</strong>${item.isEdited ? '<div><span class="edited-badge">Изменено</span></div>' : ''}</td>
+                    <td><strong>${item.trips}</strong>${item.isEdited ? '<div><span class="edited-badge">Изменено</span></div>' : ''}${reasonHtml}</td>
                     <td style="text-align:right;">
                         <button class="edit-btn" onclick="promptEditTripModal(${item.id})">Изменить</button>
                         <button class="history-btn" onclick="openHistoryModal(${item.id})">История</button>
@@ -2973,6 +3334,19 @@
     /* ==================== ПОИСК ДЛЯ ВОДИТЕЛЕЙ ==================== */
     function hideDriverSearchAlert() {
         document.getElementById('driverSearchAlert').classList.add('hidden');
+    }
+
+    function clearDriverSearch() {
+        document.getElementById('searchTabelInput').value = '';
+        document.getElementById('searchGarageInput').value = '';
+        document.getElementById('filterDate').value = '';
+        document.getElementById('filterShift').value = 'all';
+        document.getElementById('driverTripsTableBody').innerHTML = '';
+        document.getElementById('totalShiftsCount').textContent = '0';
+        document.getElementById('totalTripsSum').textContent = '0';
+        document.getElementById('driverResultsSection').classList.add('hidden');
+        currentSearch = { tabel: '', garage: '' };
+        hideDriverSearchAlert();
     }
 
     function searchDriverTrips() {
@@ -3038,13 +3412,20 @@
             rows.forEach(r => {
                 totalTrips += Number(r.trips) || 0;
                 const itemT = normalizeCode(r.tabel);
+                const latestEdit = r.isEdited
+                    ? (r.lastChangeReason || (Array.isArray(r.history) && r.history.find(h => h.action === 'Изменено')?.summary) || 'Данные записи обновлены диспетчером')
+                    : '';
+                const editBlockHtml = r.isEdited
+                    ? `<div><span class="edited-badge">Изменено</span></div><div class="change-reason-box">${escapeHtml(latestEdit)}${r.updatedAt ? `<div class="sub-note" style="margin-top:2px;">${escapeHtml(r.updatedAt)}</div>` : ''}</div><div style="margin-top:5px;"><button type="button" class="history-btn" onclick="openHistoryModal(${r.id})">История</button></div>`
+                    : '';
+
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td>${formatDateRu(r.date)}${r.isEdited ? '<div><span class="edited-badge">Изменено</span></div>' : ''}</td>
+                    <td>${formatDateRu(r.date)}</td>
                     <td class="${r.shift === 'День' ? 'shift-day' : 'shift-night'}">${r.shift === 'День' ? '☀️ День' : '🌙 Ночь'}</td>
                     <td><span class="garage-tag">№${escapeHtml(normalizeCode(r.garage) || '—')}</span></td>
                     <td>${escapeHtml(driversMap[itemT] || 'Водитель')} <span style="color:var(--text-muted);">(№${escapeHtml(itemT)})</span></td>
-                    <td><strong>${r.trips}</strong></td>
+                    <td><strong>${r.trips}</strong>${editBlockHtml}</td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -3061,6 +3442,7 @@
             if (!document.getElementById('editGarageModal').classList.contains('hidden')) closeEditGarageModal();
             if (!document.getElementById('editDriverModal').classList.contains('hidden')) closeEditDriverModal();
             if (!document.getElementById('historyModal').classList.contains('hidden')) closeHistoryModal();
+            if (!document.getElementById('noticeModal').classList.contains('hidden')) closeNoticeModal();
             if (!document.getElementById('duplicateConfirmModal').classList.contains('hidden')) resolveDuplicateConfirm(false);
         }
 
@@ -3084,6 +3466,11 @@
     });
 
     window.handleLogoSecretClick = handleLogoSecretClick;
+    window.handleNoticeSecretClick = handleNoticeSecretClick;
+    window.openNoticeModal = openNoticeModal;
+    window.closeNoticeModal = closeNoticeModal;
+    window.clearDispatcherNotice = clearDispatcherNotice;
+    window.saveDispatcherNotice = saveDispatcherNotice;
     window.goToHomePage = goToHomePage;
     window.logoutAdmin = logoutAdmin;
     window.openAuthModal = openAuthModal;
@@ -3099,6 +3486,7 @@
     window.onRepeatFieldChange = onRepeatFieldChange;
     window.stepRepeatTrips = stepRepeatTrips;
     window.saveRepeatTrips = saveRepeatTrips;
+    window.updateDriverMessageFormState = updateDriverMessageFormState;
     window.sendDriverMessage = sendDriverMessage;
     window.deleteDriverMessage = deleteDriverMessage;
     window.registerDriverInBase = registerDriverInBase;
@@ -3117,6 +3505,7 @@
     window.deleteGarageFromBase = deleteGarageFromBase;
     window.hideGaragesBaseAlert = hideGaragesBaseAlert;
     window.onQueueDraftChange = onQueueDraftChange;
+    window.stepQueueTrips = stepQueueTrips;
     window.clearQueueInputsOnly = clearQueueInputsOnly;
     window.saveQueueTrips = saveQueueTrips;
     window.resolveDuplicateConfirm = resolveDuplicateConfirm;
@@ -3131,6 +3520,7 @@
     window.deleteTrip = deleteTrip;
     window.renderAdminTable = renderAdminTable;
     window.hideDriverSearchAlert = hideDriverSearchAlert;
+    window.clearDriverSearch = clearDriverSearch;
     window.searchDriverTrips = searchDriverTrips;
     window.resetFilters = resetFilters;
     window.enforceDigitsOnly = enforceDigitsOnly;
@@ -3139,6 +3529,8 @@
     setInitialDates();
     seedAssignmentsFromLogIfMissing();
     populateQueueFromDateShift(document.getElementById('queueDate').value, document.getElementById('queueShift').value, false);
+    renderDispatcherNotice();
+    updateDriverMessageFormState();
     updateMessagesTabBadge();
     restoreSavedSession();
     goToHomePage();
