@@ -31,7 +31,7 @@
             background-color: var(--bg);
             color: var(--text);
             line-height: 1.5;
-            padding-bottom: max(48px, env(safe-area-inset-bottom));
+            padding-bottom: max(56px, env(safe-area-inset-bottom));
         }
 
         header {
@@ -59,7 +59,7 @@
             cursor: pointer;
             user-select: none;
             -webkit-user-select: none;
-            min-height: 36px;
+            min-height: 38px;
         }
 
         .header-right {
@@ -74,10 +74,35 @@
             background: rgba(34, 197, 94, 0.14);
             color: var(--success);
             border: 1px solid rgba(34, 197, 94, 0.4);
-            padding: 5px 10px;
+            padding: 6px 10px;
             border-radius: 999px;
             font-weight: 600;
             white-space: nowrap;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            min-height: 34px;
+            width: auto;
+            border-radius: 7px;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #000;
         }
 
         .container {
@@ -151,7 +176,7 @@
 
         label {
             display: block;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
             margin-bottom: 5px;
         }
@@ -159,7 +184,7 @@
         input, select, textarea {
             width: 100%;
             padding: 11px 12px;
-            border-radius: 9px;
+            border-radius: 10px;
             border: 1px solid var(--border);
             background-color: var(--bg);
             color: var(--text);
@@ -167,7 +192,12 @@
             outline: none;
             font-family: inherit;
             transition: border-color 0.15s, background-color 0.15s;
-            min-height: 44px;
+            min-height: 46px;
+        }
+
+        input[type="file"] {
+            padding: 9px 10px;
+            font-size: 0.88rem;
         }
 
         input.compact-input {
@@ -232,9 +262,10 @@
         }
 
         @media (max-width: 640px) {
-            .row, .row-3, .filter-grid { grid-template-columns: 1fr; }
-            .card { padding: 14px; border-radius: 12px; }
+            .row, .row-3, .filter-grid { grid-template-columns: 1fr; gap: 10px; }
+            .card { padding: 14px; border-radius: 12px; margin-bottom: 12px; }
             header { padding: 10px 12px; }
+            .container { padding: 0 10px; margin: 12px auto; }
         }
 
         button {
@@ -243,12 +274,12 @@
             font-weight: 700;
             border: none;
             padding: 12px 16px;
-            border-radius: 9px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 0.95rem;
             transition: 0.18s;
             width: 100%;
-            min-height: 44px;
+            min-height: 46px;
             touch-action: manipulation;
         }
 
@@ -277,9 +308,9 @@
             border: 1px solid var(--border);
             color: var(--text);
             width: auto;
-            padding: 8px 12px;
-            font-size: 0.84rem;
-            min-height: 38px;
+            padding: 8px 13px;
+            font-size: 0.85rem;
+            min-height: 40px;
         }
 
         button.secondary:hover:not(:disabled) {
@@ -291,13 +322,14 @@
             background-color: rgba(148, 163, 184, 0.16);
             color: var(--text);
             border: 1px solid var(--border);
-            width: 36px;
-            height: 36px;
-            min-height: 36px;
+            width: 38px;
+            height: 38px;
+            min-height: 38px;
             padding: 0;
             font-size: 1.05rem;
             line-height: 1;
             flex-shrink: 0;
+            border-radius: 8px;
         }
 
         button.step-btn:hover {
@@ -309,47 +341,51 @@
             background-color: rgba(148, 163, 184, 0.14);
             color: var(--text);
             border: 1px solid var(--border);
-            padding: 6px 10px;
-            font-size: 0.82rem;
+            padding: 7px 11px;
+            font-size: 0.84rem;
             width: auto;
-            min-height: 34px;
+            min-height: 38px;
             margin-right: 4px;
             margin-bottom: 4px;
+            border-radius: 8px;
         }
 
         button.edit-btn {
             background-color: rgba(59, 130, 246, 0.15);
             color: var(--info);
             border: 1px solid var(--info);
-            padding: 6px 10px;
-            font-size: 0.82rem;
+            padding: 7px 12px;
+            font-size: 0.84rem;
             width: auto;
-            min-height: 34px;
+            min-height: 38px;
             margin-right: 5px;
             margin-bottom: 4px;
+            border-radius: 8px;
         }
 
         button.history-btn {
             background-color: rgba(245, 158, 11, 0.15);
             color: var(--warning);
             border: 1px solid var(--warning);
-            padding: 6px 10px;
-            font-size: 0.82rem;
+            padding: 7px 12px;
+            font-size: 0.84rem;
             width: auto;
-            min-height: 34px;
+            min-height: 38px;
             margin-right: 5px;
             margin-bottom: 4px;
+            border-radius: 8px;
         }
 
         button.danger {
             background-color: rgba(239, 68, 68, 0.15);
             color: var(--danger);
             border: 1px solid var(--danger);
-            padding: 6px 10px;
-            font-size: 0.82rem;
+            padding: 7px 12px;
+            font-size: 0.84rem;
             width: auto;
-            min-height: 34px;
+            min-height: 38px;
             margin-bottom: 4px;
+            border-radius: 8px;
         }
 
         .mode-switch {
@@ -359,7 +395,7 @@
             margin-bottom: 14px;
             background: var(--bg);
             padding: 6px;
-            border-radius: 10px;
+            border-radius: 11px;
             border: 1px solid var(--border);
         }
 
@@ -369,7 +405,7 @@
             padding: 10px 12px;
             font-size: 0.9rem;
             border-radius: 8px;
-            min-height: 42px;
+            min-height: 44px;
         }
 
         .mode-btn.active {
@@ -414,8 +450,8 @@
             border: 1px solid rgba(34, 197, 94, 0.5);
             color: var(--success);
             padding: 11px 14px;
-            border-radius: 8px;
-            font-size: 0.88rem;
+            border-radius: 9px;
+            font-size: 0.89rem;
             margin-bottom: 14px;
             font-weight: 600;
             white-space: pre-line;
@@ -426,7 +462,7 @@
             border: 1px solid rgba(239, 68, 68, 0.65);
             color: #fca5a5;
             padding: 12px 14px;
-            border-radius: 8px;
+            border-radius: 9px;
             font-size: 0.89rem;
             margin-bottom: 14px;
             font-weight: 600;
@@ -439,8 +475,8 @@
             border: 1px solid rgba(234, 179, 8, 0.55);
             color: #fde047;
             padding: 10px 13px;
-            border-radius: 8px;
-            font-size: 0.87rem;
+            border-radius: 9px;
+            font-size: 0.88rem;
             margin-bottom: 12px;
             font-weight: 600;
         }
@@ -460,7 +496,7 @@
             border: 1px solid var(--primary);
             color: var(--primary);
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
@@ -476,7 +512,7 @@
             gap: 10px;
             background: var(--bg);
             padding: 11px 14px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 14px;
             border: 1px solid var(--border);
             font-size: 0.9rem;
@@ -519,16 +555,16 @@
             .compact-mobile-table input.compact-input {
                 padding: 8px 6px;
                 font-size: 0.92rem;
-                min-height: 38px;
+                min-height: 40px;
             }
             .compact-mobile-table .trips-cell-wrap input {
                 width: 48px;
                 padding: 7px 4px;
             }
             .compact-mobile-table button.step-btn {
-                width: 28px;
-                height: 28px;
-                min-height: 28px;
+                width: 30px;
+                height: 30px;
+                min-height: 30px;
                 font-size: 0.95rem;
             }
             .compact-mobile-table .queue-pos-badge {
@@ -588,18 +624,6 @@
             margin-top: 2px;
         }
 
-        .edited-badge {
-            display: inline-block;
-            background: rgba(245, 158, 11, 0.18);
-            border: 1px solid rgba(245, 158, 11, 0.5);
-            color: #fbbf24;
-            padding: 2px 7px;
-            border-radius: 6px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            margin-top: 4px;
-        }
-
         .change-reason-box {
             margin-top: 5px;
             padding: 6px 8px;
@@ -609,6 +633,59 @@
             font-size: 0.78rem;
             color: #fde68a;
             line-height: 1.38;
+        }
+
+        .archive-pill {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.16);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #93c5fd;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        .dispatcher-note-box {
+            margin-top: 7px;
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: rgba(234, 179, 8, 0.09);
+            border-left: 3px solid var(--primary);
+            font-size: 0.82rem;
+            color: #fef08a;
+            white-space: pre-line;
+        }
+
+        .photo-preview-box {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 9px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .photo-preview-box img {
+            max-width: 120px;
+            max-height: 90px;
+            border-radius: 7px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        .msg-attached-photo {
+            margin-top: 8px;
+            max-width: 240px;
+            max-height: 170px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: block;
+            cursor: pointer;
         }
 
         .trips-cell-wrap {
@@ -658,6 +735,7 @@
             border: 1px solid var(--border);
             padding: 10px 8px;
             font-size: 0.84rem;
+            min-height: 44px;
         }
 
         .tab-btn.active {
@@ -688,13 +766,31 @@
             overflow-y: auto;
         }
 
+        @media (max-width: 640px) {
+            .modal { padding: 15px; border-radius: 12px; }
+        }
+
         .audit-item {
             background: var(--bg);
             border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 10px 12px;
+            border-radius: 10px;
+            padding: 12px;
             margin-bottom: 10px;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
+        }
+
+        @media (max-width: 640px) {
+            .audit-item {
+                flex-direction: column !important;
+                align-items: stretch !important;
+            }
+            .audit-item > div:last-child {
+                flex-direction: row !important;
+                flex-wrap: wrap;
+                align-items: center !important;
+                justify-content: flex-start !important;
+                margin-top: 6px;
+            }
         }
 
         .confirm-actions {
@@ -708,8 +804,12 @@
 <body>
 
 <header>
-    <div class="logo" id="appLogo" onclick="handleLogoSecretClick()">🚛 УЧЁТ РЕЙСОВ</div>
+    <div class="logo" id="appLogo" onclick="handleLogoSecretClick()">🚛 <span id="logoTitleText">УЧЁТ РЕЙСОВ</span></div>
     <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+            <button type="button" id="langBtnRu" class="lang-btn active" onclick="setLanguage('ru')">RU</button>
+            <button type="button" id="langBtnUz" class="lang-btn" onclick="setLanguage('uz')">OʻZ</button>
+        </div>
         <span id="syncStatusPill" class="user-pill">Локальный режим</span>
         <span id="activeOperatorBadge" class="user-pill hidden"></span>
         <button id="noticeHeaderBtn" class="secondary hidden" onclick="openNoticeModal()">📝 Заметка</button>
@@ -732,76 +832,76 @@
         </div>
 
         <div class="card">
-            <h2>Проверка рейсов</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+            <h2 id="driverSearchTitle">Проверка рейсов</h2>
+            <p id="driverSearchDesc" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
                 Введите ваш <strong>табельный номер</strong> или <strong>гаражный номер самосвала</strong> и нажмите «Найти рейсы».
             </p>
             <div id="driverSearchAlert" class="error-alert hidden"></div>
             <div class="row" style="margin-bottom: 12px;">
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Табельный номер (только цифры)</label>
+                    <label id="searchTabelLabel">Табельный номер (только цифры)</label>
                     <input type="text" inputmode="numeric" pattern="[0-9]*" id="searchTabelInput" placeholder="Например: 1045"
                            oninput="enforceDigitsOnly(this); hideDriverSearchAlert();"
                            onkeydown="if(event.key==='Enter'){event.preventDefault(); searchDriverTrips();}">
                 </div>
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Гаражный номер самосвала</label>
+                    <label id="searchGarageLabel">Гаражный номер самосвала</label>
                     <input type="text" inputmode="numeric" pattern="[0-9]*" id="searchGarageInput" placeholder="Например: 052"
                            oninput="enforceDigitsOnly(this); hideDriverSearchAlert();"
                            onkeydown="if(event.key==='Enter'){event.preventDefault(); searchDriverTrips();}">
                 </div>
             </div>
             <div class="search-actions">
-                <button type="button" onclick="searchDriverTrips()">Найти рейсы</button>
-                <button type="button" class="clear-search-btn" onclick="clearDriverSearch()">Очистить</button>
+                <button type="button" id="searchTripsBtn" onclick="searchDriverTrips()">Найти рейсы</button>
+                <button type="button" id="clearSearchBtn" class="clear-search-btn" onclick="clearDriverSearch()">Очистить</button>
             </div>
         </div>
 
         <div id="driverResultsSection" class="card hidden">
             <div class="driver-badge">
                 <div>
-                    <div style="font-size: 0.8rem; color: var(--text-muted);">Результат поиска:</div>
+                    <div id="foundResultLabel" style="font-size: 0.8rem; color: var(--text-muted);">Результат поиска:</div>
                     <strong id="foundDriverSummary" style="font-size: 1.02rem;">—</strong>
                 </div>
                 <div style="text-align: right;">
-                    <div style="font-size: 0.8rem; color: var(--text-muted);">Параметры:</div>
+                    <div id="foundParamsLabel" style="font-size: 0.8rem; color: var(--text-muted);">Параметры:</div>
                     <strong id="foundSearchParams">—</strong>
                 </div>
             </div>
 
             <div class="row" style="margin-bottom: 12px;">
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Фильтр по дате</label>
+                    <label id="filterDateLabel">Фильтр по дате</label>
                     <input type="date" id="filterDate" onchange="renderDriverTable()">
                 </div>
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Фильтр по смене</label>
+                    <label id="filterShiftLabel">Фильтр по смене</label>
                     <select id="filterShift" onchange="renderDriverTable()">
-                        <option value="all">Все смены (День + Ночь)</option>
-                        <option value="День">☀️ День</option>
-                        <option value="Ночь">🌙 Ночь</option>
+                        <option value="all" id="filterShiftAll">Все смены (День + Ночь)</option>
+                        <option value="День" id="filterShiftDay">☀️ День</option>
+                        <option value="Ночь" id="filterShiftNight">🌙 Ночь</option>
                     </select>
                 </div>
             </div>
 
             <div style="margin-bottom: 14px; text-align: right;">
-                <button class="secondary" onclick="resetFilters()" style="font-size: 0.8rem; padding: 6px 12px;">Сбросить фильтры</button>
+                <button class="secondary" id="resetFiltersBtn" onclick="resetFilters()" style="font-size: 0.8rem; padding: 6px 12px;">Сбросить фильтры</button>
             </div>
 
             <div class="stats-bar">
-                <span>Найдено смен: <strong id="totalShiftsCount">0</strong></span>
-                <span>Всего рейсов: <strong id="totalTripsSum">0</strong></span>
+                <span><span id="statShiftsLabel">Найдено смен:</span> <strong id="totalShiftsCount">0</strong></span>
+                <span><span id="statTripsLabel">Всего рейсов:</span> <strong id="totalTripsSum">0</strong></span>
             </div>
 
             <div class="table-scroll">
                 <table>
                     <thead>
                         <tr>
-                            <th>Дата</th>
-                            <th>Смена</th>
-                            <th>Гаражный №</th>
-                            <th>Водитель / Табель</th>
-                            <th>Рейсов и детали</th>
+                            <th id="thDriverDate">Дата</th>
+                            <th id="thDriverShift">Смена</th>
+                            <th id="thDriverGarage">Гаражный №</th>
+                            <th id="thDriverPerson">Водитель / Табель</th>
+                            <th id="thDriverTrips">Рейсы</th>
                         </tr>
                     </thead>
                     <tbody id="driverTripsTableBody"></tbody>
@@ -810,33 +910,67 @@
         </div>
 
         <div class="card">
-            <h2>Написать диспетчеру</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-                Укажите <strong>табельный номер</strong> и <strong>гаражный номер самосвала</strong>, затем напишите сообщение.
+            <h2 id="driverMsgTitle">Сообщить диспетчеру о нехватке рейсов</h2>
+            <p id="driverMsgDesc" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                Укажите <strong>табельный номер</strong>, <strong>гаражный номер самосвала</strong>, <strong>дату</strong>, <strong>смену</strong> и <strong>сколько рейсов не хватает</strong>. При необходимости добавьте <strong>сколько рейсов за этот день</strong> и фото.
             </p>
             <div id="driverMsgSuccess" class="save-toast hidden"></div>
             <div id="driverMsgError" class="error-alert hidden"></div>
             <form onsubmit="sendDriverMessage(event)">
                 <div class="row">
                     <div class="form-group">
-                        <label>Табельный номер *</label>
+                        <label id="msgTabelLabel">Табельный номер *</label>
                         <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgTabelInput" required placeholder="Например: 1045"
                                oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
                     </div>
                     <div class="form-group">
-                        <label>Гаражный номер самосвала *</label>
+                        <label id="msgGarageLabel">Гаражный номер самосвала *</label>
                         <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgGarageInput" required placeholder="Например: 052"
                                oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
                     </div>
                 </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label id="msgDateLabel">Дата *</label>
+                        <input type="date" id="msgDateInput" required onchange="updateDriverMessageFormState();">
+                    </div>
+                    <div class="form-group">
+                        <label id="msgShiftLabel">Смена *</label>
+                        <select id="msgShiftInput" required onchange="updateDriverMessageFormState();">
+                            <option value="День" id="msgShiftOptionDay">☀️ День</option>
+                            <option value="Ночь" id="msgShiftOptionNight">🌙 Ночь</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label id="msgMissingTripsLabel">Сколько рейсов не хватает *</label>
+                        <input type="number" min="1" max="100" id="msgMissingTripsInput" required placeholder="Например: 2"
+                               oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
+                    </div>
+                    <div class="form-group">
+                        <label id="msgTodayTripsLabel">Сколько рейсов за этот день</label>
+                        <input type="number" min="0" max="100" id="msgTodayTripsInput" placeholder="Например: 10"
+                               oninput="enforceDigitsOnly(this);">
+                    </div>
+                </div>
                 <div class="form-group">
-                    <label>Сообщение *</label>
-                    <textarea id="msgTextInput" required placeholder="Напишите ваше сообщение..." oninput="updateDriverMessageFormState();"></textarea>
+                    <label id="msgPhotoFileLabel">Фотография (необязательно)</label>
+                    <input type="file" id="msgPhotoInput" accept="image/*" onchange="handleDriverPhotoSelection(this)">
                 </div>
-                <div id="msgRequirementHint" class="sub-note-warn" style="margin-bottom: 10px;">
-                    Заполните табельный номер, гаражный номер и текст сообщения для отправки.
+
+                <div id="msgPhotoPreviewWrap" class="photo-preview-box hidden">
+                    <img id="msgPhotoPreviewImg" src="" alt="Preview">
+                    <div style="flex:1; min-width:180px;">
+                        <div id="msgPhotoMetaInfo" style="font-size:0.84rem; font-weight:600; color:var(--text);"></div>
+                    </div>
+                    <button type="button" class="danger" id="clearPhotoBtn" onclick="clearSelectedDriverPhoto()">Убрать фото</button>
                 </div>
-                <button type="submit" id="sendDriverMsgBtn" disabled>Отправить сообщение</button>
+
+                <div id="msgRequirementHint" class="sub-note-warn" style="margin-bottom: 10px; margin-top: 8px;">
+                    Укажите табельный номер, гаражный номер, дату, смену и сколько рейсов не хватает.
+                </div>
+                <button type="submit" id="sendDriverMsgBtn" disabled>Отправить диспетчеру</button>
             </form>
         </div>
     </div>
@@ -855,10 +989,10 @@
         <!-- Вкладка 1: Внесение рейсов -->
         <div id="adminAddTab" class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
-                <h2 style="margin:0;">Внесение рейсов за смену</h2>
-                <button type="button" class="secondary" onclick="openNoticeModal()">📝 Заметка на главный</button>
+                <h2 style="margin:0;" id="adminAddTitle">Внесение рейсов за смену</h2>
+                <button type="button" class="secondary" id="adminNoticeOpenBtn" onclick="openNoticeModal()">📝 Заметка на главный</button>
             </div>
-            <div class="shortcut-hint">Подсказка: <strong>Enter</strong> в поле табеля переносит к рейсам, а <strong>Ctrl/Cmd + Enter</strong> сохраняет заполненные строки.</div>
+            <div class="shortcut-hint" id="adminShortcutHint">Подсказка: <strong>Enter</strong> в поле табеля переносит к рейсам, а <strong>Ctrl/Cmd + Enter</strong> сохраняет заполненные строки.</div>
             <div class="mode-switch">
                 <button type="button" id="modeQueueBtn" class="mode-btn active" onclick="switchEntryMode('queue')">⚡ По списку самосвалов</button>
                 <button type="button" id="modeSingleBtn" class="mode-btn" onclick="switchEntryMode('single')">✍️ По одному</button>
@@ -869,22 +1003,22 @@
             <div id="entryQueueMode">
                 <div class="queue-toolbar">
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Дата смены *</label>
+                        <label id="queueDateLabel">Дата смены *</label>
                         <input type="date" id="queueDate" onchange="onShiftOrDateChanged('queueDate')">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Смена *</label>
+                        <label id="queueShiftLabel">Смена *</label>
                         <select id="queueShift" onchange="onShiftOrDateChanged('queueShift')">
                             <option value="День">☀️ День</option>
                             <option value="Ночь">🌙 Ночь</option>
                         </select>
                     </div>
-                    <button type="button" class="secondary" onclick="clearQueueInputsOnly()">Очистить поля</button>
+                    <button type="button" class="secondary" id="clearQueueBtn" onclick="clearQueueInputsOnly()">Очистить поля</button>
                 </div>
 
                 <div class="stats-bar">
-                    <span>Самосвалов в очереди: <strong id="queueGaragesCount">0</strong></span>
-                    <span>Рейсов к записи: <strong id="queueTripsSum">0</strong></span>
+                    <span><span id="queueCountLabel">Самосвалов в очереди:</span> <strong id="queueGaragesCount">0</strong></span>
+                    <span><span id="queueSumLabel">Рейсов к записи:</span> <strong id="queueTripsSum">0</strong></span>
                 </div>
 
                 <div id="queueActiveRowBanner" class="active-row-banner hidden"></div>
@@ -894,10 +1028,10 @@
                         <thead>
                             <tr>
                                 <th style="width:42px;">№</th>
-                                <th>Самосвал</th>
-                                <th style="width:96px;">Табель</th>
-                                <th>Водитель</th>
-                                <th style="width:122px;">Рейсов</th>
+                                <th id="thQueueGarage">Самосвал</th>
+                                <th style="width:96px;" id="thQueueTabel">Табель</th>
+                                <th id="thQueueDriver">Водитель</th>
+                                <th style="width:122px;" id="thQueueTrips">Рейсов</th>
                             </tr>
                         </thead>
                         <tbody id="queueEntryTableBody"></tbody>
@@ -905,7 +1039,7 @@
                 </div>
 
                 <div style="margin-top: 16px;">
-                    <button type="button" onclick="saveQueueTrips()">Сохранить заполненные рейсы</button>
+                    <button type="button" id="saveQueueBtn" onclick="saveQueueTrips()">Сохранить заполненные рейсы</button>
                 </div>
             </div>
 
@@ -913,46 +1047,48 @@
                 <form onsubmit="addTripRecord(event)">
                     <div class="row">
                         <div class="form-group">
-                            <label>Табельный номер *</label>
+                            <label id="singleTabelLabel">Табельный номер *</label>
                             <input type="text" inputmode="numeric" id="adminTabel" required placeholder="Введите табель" oninput="enforceDigitsOnly(this); autoFillDriverName();">
                             <div id="autoFillStatus" class="hint"></div>
                         </div>
                         <div class="form-group">
-                            <label>Водитель (из базы)</label>
+                            <label id="singleDriverLabel">Водитель (из базы)</label>
                             <input type="text" id="adminFullName" readonly tabindex="-1">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label>Гаражный номер самосвала *</label>
-                        <input type="text" inputmode="numeric" id="adminGarage" required placeholder="Например: 052" oninput="enforceDigitsOnly(this); autoFillGarageInfo();">
-                        <div id="garageFillStatus" class="hint"></div>
-                    </div>
-                    <div class="form-group">
-                        <label>Количество рейсов *</label>
-                        <input type="number" id="adminTrips" min="1" max="100" required placeholder="Например: 12">
+                    <div class="row">
+                        <div class="form-group">
+                            <label id="singleGarageLabel">Гаражный номер самосвала *</label>
+                            <input type="text" inputmode="numeric" id="adminGarage" required placeholder="Например: 052" oninput="enforceDigitsOnly(this); autoFillGarageInfo();">
+                            <div id="garageFillStatus" class="hint"></div>
+                        </div>
+                        <div class="form-group">
+                            <label id="singleTripsLabel">Количество рейсов *</label>
+                            <input type="number" id="adminTrips" min="1" max="100" required placeholder="Например: 12">
+                        </div>
                     </div>
                     <div class="row">
                         <div class="form-group">
-                            <label>Дата *</label>
+                            <label id="singleDateLabel">Дата *</label>
                             <input type="date" id="adminDate" required onchange="onShiftOrDateChanged('adminDate')">
                         </div>
                         <div class="form-group">
-                            <label>Смена *</label>
+                            <label id="singleShiftLabel">Смена *</label>
                             <select id="adminShift" required onchange="onShiftOrDateChanged('adminShift')">
                                 <option value="День">☀️ День</option>
                                 <option value="Ночь">🌙 Ночь</option>
                             </select>
                         </div>
                     </div>
-                    <button type="submit">Сохранить рейсы</button>
+                    <button type="submit" id="saveSingleBtn">Сохранить рейсы</button>
                 </form>
             </div>
         </div>
 
         <!-- Вкладка 2: Повтор за смену -->
         <div id="adminRepeatTab" class="card hidden">
-            <h2>Повтор пары «Гаражный № + Табель» за смену</h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+            <h2 id="repeatTitle">Повтор пары «Гаражный № + Табель» за смену</h2>
+            <p id="repeatDesc" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
                 Подставляет назначенных водителей с предыдущего дня в соответствующей смене (день → день, ночь → ночь) либо сохранённые назначения за выбранную смену.
             </p>
             <div id="repeatToast" class="save-toast hidden"></div>
@@ -960,25 +1096,25 @@
 
             <div class="queue-toolbar">
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Дата смены *</label>
+                    <label id="repeatDateLabel">Дата смены *</label>
                     <input type="date" id="repeatDate" onchange="onShiftOrDateChanged('repeatDate');">
                 </div>
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Смена *</label>
+                    <label id="repeatShiftLabel">Смена *</label>
                     <select id="repeatShift" onchange="onShiftOrDateChanged('repeatShift');">
                         <option value="День">☀️ День</option>
                         <option value="Ночь">🌙 Ночь</option>
                     </select>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" class="secondary" onclick="rebuildRepeatRows(true)">Обновить из смены</button>
-                    <button type="button" class="secondary" onclick="clearRepeatTripsOnly()">Сбросить рейсы</button>
+                    <button type="button" class="secondary" id="repeatRefreshBtn" onclick="rebuildRepeatRows(true)">Обновить из смены</button>
+                    <button type="button" class="secondary" id="repeatResetTripsBtn" onclick="clearRepeatTripsOnly()">Сбросить рейсы</button>
                 </div>
             </div>
 
             <div class="stats-bar">
-                <span>Строк в списке: <strong id="repeatRowsCount">0</strong></span>
-                <span>Рейсов к добавлению: <strong id="repeatTripsSum">0</strong></span>
+                <span><span id="repeatCountLabel">Строк в списке:</span> <strong id="repeatRowsCount">0</strong></span>
+                <span><span id="repeatSumLabel">Рейсов к добавлению:</span> <strong id="repeatTripsSum">0</strong></span>
             </div>
 
             <div class="table-scroll">
@@ -986,10 +1122,10 @@
                     <thead>
                         <tr>
                             <th style="width:52px;">№</th>
-                            <th style="width:140px;">Гаражный № *</th>
-                            <th style="width:140px;">Табель *</th>
-                            <th>Водитель / Статус базы</th>
-                            <th style="width:155px;">Рейсов</th>
+                            <th style="width:140px;" id="thRepeatGarage">Гаражный № *</th>
+                            <th style="width:140px;" id="thRepeatTabel">Табель *</th>
+                            <th id="thRepeatStatus">Водитель / Статус базы</th>
+                            <th style="width:155px;" id="thRepeatTrips">Рейсов</th>
                             <th style="width:70px; text-align:right;">—</th>
                         </tr>
                     </thead>
@@ -998,41 +1134,41 @@
             </div>
 
             <div class="row" style="margin-top: 14px;">
-                <button type="button" class="secondary" style="width:100%;" onclick="addEmptyRepeatRow()">+ Добавить строку вручную</button>
-                <button type="button" onclick="saveRepeatTrips()">Сохранить повторные рейсы</button>
+                <button type="button" class="secondary" id="addRepeatRowBtn" style="width:100%;" onclick="addEmptyRepeatRow()">+ Добавить строку вручную</button>
+                <button type="button" id="saveRepeatBtn" onclick="saveRepeatTrips()">Сохранить повторные рейсы</button>
             </div>
         </div>
 
         <!-- Вкладка 3: База водителей -->
         <div id="adminDriversTab" class="card hidden">
-            <h2>База водителей</h2>
+            <h2 id="driversBaseTitle">База водителей</h2>
             <div id="driversBaseAlert" class="error-alert hidden"></div>
             <form onsubmit="registerDriverInBase(event)" style="margin-bottom: 14px;">
                 <div class="row-3">
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Табельный № *</label>
+                        <label id="baseDriverTabelLabel">Табельный № *</label>
                         <input type="text" inputmode="numeric" id="baseDriverTabel" required placeholder="1045" oninput="enforceDigitsOnly(this); hideDriversBaseAlert();">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Фамилия Имя *</label>
+                        <label id="baseDriverNameLabel">Фамилия Имя *</label>
                         <input type="text" id="baseDriverName" required placeholder="Петров Алексей" oninput="hideDriversBaseAlert();">
                     </div>
-                    <button type="submit">Добавить</button>
+                    <button type="submit" id="addDriverBtn">Добавить</button>
                 </div>
             </form>
             <div class="row" style="margin-bottom: 14px;">
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Фильтр и поиск по табельному №</label>
+                    <label id="filterDriverTabelLabel">Фильтр и поиск по табельному №</label>
                     <input type="text" inputmode="numeric" id="filterDriverTabel" placeholder="Поиск по табелю..." oninput="enforceDigitsOnly(this); renderDriversBaseTable();">
                 </div>
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Поиск по ФИО водителя</label>
+                    <label id="filterDriverNameLabel">Поиск по ФИО водителя</label>
                     <input type="text" id="filterDriverName" placeholder="Поиск по имени..." oninput="renderDriversBaseTable();">
                 </div>
             </div>
             <div class="table-scroll">
                 <table>
-                    <thead><tr><th>Табель №</th><th>Фамилия Имя</th><th style="text-align:right;">Действия</th></tr></thead>
+                    <thead><tr><th id="thDriverBaseTabel">Табель №</th><th id="thDriverBaseName">Фамилия Имя</th><th style="text-align:right;" id="thDriverBaseActions">Действия</th></tr></thead>
                     <tbody id="driversBaseTableBody"></tbody>
                 </table>
             </div>
@@ -1040,34 +1176,34 @@
 
         <!-- Вкладка 4: База самосвалов -->
         <div id="adminGaragesTab" class="card hidden">
-            <h2>База самосвалов</h2>
+            <h2 id="garagesBaseTitle">База самосвалов</h2>
             <div id="garagesBaseAlert" class="error-alert hidden"></div>
             <form onsubmit="registerGarageInBase(event)" style="margin-bottom: 14px;">
                 <div class="row-3">
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Гаражный № *</label>
+                        <label id="baseGarageNumLabel">Гаражный № *</label>
                         <input type="text" inputmode="numeric" id="baseGarageNumber" required placeholder="052" oninput="enforceDigitsOnly(this); hideGaragesBaseAlert();">
                     </div>
                     <div class="form-group" style="margin-bottom:0;">
-                        <label>Модель / Примечание</label>
+                        <label id="baseGarageNoteLabel">Модель / Примечание</label>
                         <input type="text" id="baseGarageNote" placeholder="КАМАЗ-6520" oninput="hideGaragesBaseAlert();">
                     </div>
-                    <button type="submit">Добавить</button>
+                    <button type="submit" id="addGarageBtn">Добавить</button>
                 </div>
             </form>
             <div class="row" style="margin-bottom: 14px;">
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Фильтр и поиск по гаражному №</label>
+                    <label id="filterGarageNumLabel">Фильтр и поиск по гаражному №</label>
                     <input type="text" inputmode="numeric" id="filterGarageNumber" placeholder="Поиск по гаражному №..." oninput="enforceDigitsOnly(this); renderGaragesBaseTable();">
                 </div>
                 <div class="form-group" style="margin-bottom:0;">
-                    <label>Поиск по модели / примечанию</label>
+                    <label id="filterGarageNoteLabel">Поиск по модели / примечанию</label>
                     <input type="text" id="filterGarageNote" placeholder="Поиск по модели..." oninput="renderGaragesBaseTable();">
                 </div>
             </div>
             <div class="table-scroll">
                 <table>
-                    <thead><tr><th style="width:70px;">№</th><th>Гаражный №</th><th>Примечание</th><th style="text-align:right;">Действия</th></tr></thead>
+                    <thead><tr><th style="width:70px;">№</th><th id="thGarageBaseNum">Гаражный №</th><th id="thGarageBaseNote">Примечание</th><th style="text-align:right;" id="thGarageBaseActions">Действия</th></tr></thead>
                     <tbody id="garagesBaseTableBody"></tbody>
                 </table>
             </div>
@@ -1075,7 +1211,7 @@
 
         <!-- Вкладка 5: Журнал рейсов -->
         <div id="adminHistoryTab" class="card hidden">
-            <h2>Журнал всех рейсов</h2>
+            <h2 id="historyTabTitle">Журнал всех рейсов</h2>
             <div class="filter-grid">
                 <input type="text" id="adminFilterTabel" placeholder="Табель или ФИО" oninput="renderAdminTable()">
                 <input type="text" inputmode="numeric" id="adminFilterGarage" placeholder="Гаражный №" oninput="enforceDigitsOnly(this); renderAdminTable();">
@@ -1087,22 +1223,27 @@
                 </select>
             </div>
             <div class="stats-bar">
-                <span>Записей: <strong id="adminFilteredCount">0</strong></span>
-                <span>Сумма рейсов: <strong id="adminFilteredTripsSum">0</strong></span>
+                <span><span id="adminCountLabel">Записей:</span> <strong id="adminFilteredCount">0</strong></span>
+                <span><span id="adminSumLabel">Сумма рейсов:</span> <strong id="adminFilteredTripsSum">0</strong></span>
             </div>
             <div class="table-scroll">
                 <table>
-                    <thead><tr><th>Дата / Смена</th><th>Гараж / Водитель</th><th>Рейсы</th><th style="text-align:right;">Действия</th></tr></thead>
+                    <thead><tr><th id="thHistDateShift">Дата / Смена</th><th id="thHistGarageDriver">Гараж / Водитель</th><th id="thHistTrips">Рейсов</th><th style="text-align:right;" id="thHistActions">Действия</th></tr></thead>
                     <tbody id="adminTripsTableBody"></tbody>
                 </table>
             </div>
         </div>
 
-        <!-- Вкладка 6: Сообщения -->
+        <!-- Вкладка 6: Сообщения / Архив -->
         <div id="adminMessagesTab" class="card hidden">
-            <h2>Сообщения от водителей</h2>
+            <h2 id="adminMessagesTitle">Сообщения и архив от водителей</h2>
+            <div class="mode-switch">
+                <button type="button" id="msgFilterActiveBtn" class="mode-btn active" onclick="setMessagesFilter('active')">📥 Активные</button>
+                <button type="button" id="msgFilterArchiveBtn" class="mode-btn" onclick="setMessagesFilter('archive')">🗄️ Архив (удалённые)</button>
+            </div>
             <div class="stats-bar">
-                <span>Всего сообщений: <strong id="adminMessagesCount">0</strong></span>
+                <span><span id="adminMsgCountLabel">Показано заявок:</span> <strong id="adminMessagesCount">0</strong></span>
+                <span><span id="adminMsgArchiveCountLabel">В архиве:</span> <strong id="adminArchiveCount">0</strong></span>
             </div>
             <div id="adminMessagesList"></div>
         </div>
@@ -1110,24 +1251,73 @@
 
 </div>
 
+<!-- Модалка просмотра фото в полном размере -->
+<div id="photoViewerModal" class="modal-overlay hidden" onclick="closePhotoViewerModal()">
+    <div class="modal" style="max-width:720px; text-align:center;" onclick="event.stopPropagation()">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h2 style="margin:0;" id="photoViewerTitle">Фотография</h2>
+            <button class="secondary" onclick="closePhotoViewerModal()" style="padding:4px 10px;">✕</button>
+        </div>
+        <img id="photoViewerImg" src="" alt="Full photo" style="max-width:100%; max-height:72vh; border-radius:10px; border:1px solid var(--border);">
+        <div id="photoViewerCaption" class="sub-note" style="margin-top:8px;"></div>
+    </div>
+</div>
+
+<!-- Модалка подтверждения удаления (Да / Отмена) -->
+<div id="deleteConfirmModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0;" id="deleteConfirmTitle">Подтверждение удаления</h2>
+            <button class="secondary" onclick="resolveDeleteConfirm(false)" style="padding:4px 10px;">✕</button>
+        </div>
+        <div id="deleteConfirmText" style="font-size: 0.92rem; line-height: 1.5; color: var(--text);"></div>
+        <div class="confirm-actions">
+            <button type="button" id="deleteYesBtn" onclick="resolveDeleteConfirm(true)">Да</button>
+            <button type="button" class="secondary" id="deleteCancelBtn" style="width:100%;" onclick="resolveDeleteConfirm(false)">Отмена</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка примечания к сообщению -->
+<div id="messageNoteModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0;" id="msgNoteModalTitle">Примечание для себя</h2>
+            <button class="secondary" onclick="closeMessageNoteModal()" style="padding:4px 10px;">✕</button>
+        </div>
+        <div id="msgNoteContextInfo" class="sub-note" style="margin-bottom:10px;"></div>
+        <form onsubmit="saveMessageNote(event)">
+            <input type="hidden" id="msgNoteTargetId">
+            <div class="form-group">
+                <label id="msgNoteLabel">Личное примечание диспетчера</label>
+                <textarea id="msgNoteTextarea" rows="4" placeholder="Например: проверено по путевому листу, добавлено 2 рейса..."></textarea>
+            </div>
+            <div class="confirm-actions">
+                <button type="submit" id="msgNoteSaveBtn">Сохранить</button>
+                <button type="button" class="secondary" id="msgNoteCancelBtn" style="width:100%;" onclick="closeMessageNoteModal()">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- Модалка заметки диспетчера на главный экран -->
 <div id="noticeModal" class="modal-overlay hidden">
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h2 style="margin:0;">Заметка на главный экран</h2>
+            <h2 style="margin:0;" id="noticeModalTitle">Заметка на главный экран</h2>
             <button class="secondary" onclick="closeNoticeModal()" style="padding:4px 10px;">✕</button>
         </div>
-        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+        <p id="noticeModalDesc" style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
             Текст сразу появится на главном экране для водителей. Оставьте поле пустым и нажмите «Сохранить», чтобы скрыть заметку.
         </p>
         <form onsubmit="saveDispatcherNotice(event)">
             <div class="form-group">
-                <label>Текст заметки</label>
+                <label id="noticeTextareaLabel">Текст заметки</label>
                 <textarea id="noticeEditorTextarea" rows="5" placeholder="Например: Внимание! Сегодня въезд на карьер через восточные ворота..."></textarea>
             </div>
             <div class="confirm-actions">
-                <button type="submit">Сохранить</button>
-                <button type="button" class="secondary" style="width:100%;" onclick="clearDispatcherNotice()">Очистить</button>
+                <button type="submit" id="noticeSaveBtn">Сохранить</button>
+                <button type="button" class="secondary" id="noticeClearBtn" style="width:100%;" onclick="clearDispatcherNotice()">Очистить</button>
             </div>
         </form>
     </div>
@@ -1137,13 +1327,13 @@
 <div id="duplicateConfirmModal" class="modal-overlay hidden">
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0;">Повтор за смену</h2>
+            <h2 style="margin:0;" id="dupModalTitle">Повтор за смену</h2>
             <button class="secondary" onclick="resolveDuplicateConfirm(false)" style="padding:4px 10px;">✕</button>
         </div>
         <div id="duplicateConfirmText" style="font-size: 0.9rem; line-height: 1.5; white-space: pre-line; color: var(--text);"></div>
         <div class="confirm-actions">
-            <button type="button" onclick="resolveDuplicateConfirm(true)">Да</button>
-            <button type="button" class="secondary" style="width:100%;" onclick="resolveDuplicateConfirm(false)">Отмена</button>
+            <button type="button" id="dupYesBtn" onclick="resolveDuplicateConfirm(true)">Да</button>
+            <button type="button" class="secondary" id="dupCancelBtn" style="width:100%;" onclick="resolveDuplicateConfirm(false)">Отмена</button>
         </div>
     </div>
 </div>
@@ -1158,11 +1348,11 @@
         <p id="authModalDesc" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;"></p>
         <form onsubmit="handleAuth(event)">
             <div class="form-group">
-                <label>Логин</label>
+                <label id="authLoginLabel">Логин</label>
                 <input type="text" id="authLogin" required>
             </div>
             <div class="form-group">
-                <label>Пароль</label>
+                <label id="authPassLabel">Пароль</label>
                 <input type="password" id="authPassword" required>
             </div>
             <button type="submit" id="authSubmitBtn">Войти</button>
@@ -1174,21 +1364,21 @@
 <div id="editTripModal" class="modal-overlay hidden">
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0;">Изменение записи</h2>
+            <h2 style="margin:0;" id="editTripModalTitle">Изменение записи</h2>
             <button class="secondary" onclick="closeEditModal()" style="padding:4px 10px;">✕</button>
         </div>
         <form onsubmit="saveEditedTrip(event)">
             <input type="hidden" id="editTripId">
-            <div class="form-group"><label>Табель *</label><input type="text" inputmode="numeric" id="editTripTabel" required oninput="enforceDigitsOnly(this)"></div>
-            <div class="form-group"><label>Гаражный № *</label><input type="text" inputmode="numeric" id="editTripGarage" required oninput="enforceDigitsOnly(this)"></div>
-            <div class="form-group"><label>Дата *</label><input type="date" id="editTripDate" required></div>
-            <div class="form-group"><label>Смена *</label><select id="editTripShift"><option value="День">День</option><option value="Ночь">Ночь</option></select></div>
-            <div class="form-group"><label>Рейсов *</label><input type="number" id="editTripTrips" min="1" max="100" required></div>
+            <div class="form-group"><label id="editTripTabelLabel">Табель *</label><input type="text" inputmode="numeric" id="editTripTabel" required oninput="enforceDigitsOnly(this)"></div>
+            <div class="form-group"><label id="editTripGarageLabel">Гаражный № *</label><input type="text" inputmode="numeric" id="editTripGarage" required oninput="enforceDigitsOnly(this)"></div>
+            <div class="form-group"><label id="editTripDateLabel">Дата *</label><input type="date" id="editTripDate" required></div>
+            <div class="form-group"><label id="editTripShiftLabel">Смена *</label><select id="editTripShift"><option value="День">День</option><option value="Ночь">Ночь</option></select></div>
+            <div class="form-group"><label id="editTripTripsLabel">Рейсов *</label><input type="number" id="editTripTrips" min="1" max="100" required></div>
             <div class="form-group">
-                <label>Причина / комментарий для водителя</label>
+                <label id="editTripReasonLabel">Причина / комментарий для водителя</label>
                 <input type="text" id="editTripReason" placeholder="Например: добавлены рейсы по путевому листу">
             </div>
-            <button type="submit">Сохранить</button>
+            <button type="submit" id="editTripSaveBtn">Сохранить</button>
         </form>
     </div>
 </div>
@@ -1197,21 +1387,21 @@
 <div id="editGarageModal" class="modal-overlay hidden">
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0;">Изменение самосвала</h2>
+            <h2 style="margin:0;" id="editGarageModalTitle">Изменение самосвала</h2>
             <button class="secondary" onclick="closeEditGarageModal()" style="padding:4px 10px;">✕</button>
         </div>
         <div id="editGarageError" class="error-alert hidden"></div>
         <form onsubmit="saveEditedGarage(event)">
             <input type="hidden" id="editGarageOldNumber">
             <div class="form-group">
-                <label>Гаражный № *</label>
+                <label id="editGarageNumLabel">Гаражный № *</label>
                 <input type="text" inputmode="numeric" id="editGarageNewNumber" required oninput="enforceDigitsOnly(this); hideEditGarageError();">
             </div>
             <div class="form-group">
-                <label>Модель / Примечание</label>
+                <label id="editGarageNoteLabel">Модель / Примечание</label>
                 <input type="text" id="editGarageNewNote" oninput="hideEditGarageError();">
             </div>
-            <button type="submit">Сохранить</button>
+            <button type="submit" id="editGarageSaveBtn">Сохранить</button>
         </form>
     </div>
 </div>
@@ -1220,21 +1410,21 @@
 <div id="editDriverModal" class="modal-overlay hidden">
     <div class="modal">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0;">Изменение водителя</h2>
+            <h2 style="margin:0;" id="editDriverModalTitle">Изменение водителя</h2>
             <button class="secondary" onclick="closeEditDriverModal()" style="padding:4px 10px;">✕</button>
         </div>
         <div id="editDriverError" class="error-alert hidden"></div>
         <form onsubmit="saveEditedDriver(event)">
             <input type="hidden" id="editDriverOldTabel">
             <div class="form-group">
-                <label>Табельный № *</label>
+                <label id="editDriverTabelLabel">Табельный № *</label>
                 <input type="text" inputmode="numeric" id="editDriverNewTabel" required oninput="enforceDigitsOnly(this); hideEditDriverError();">
             </div>
             <div class="form-group">
-                <label>Фамилия Имя *</label>
+                <label id="editDriverNameLabel">Фамилия Имя *</label>
                 <input type="text" id="editDriverNewName" required oninput="hideEditDriverError();">
             </div>
-            <button type="submit">Сохранить</button>
+            <button type="submit" id="editDriverSaveBtn">Сохранить</button>
         </form>
     </div>
 </div>
@@ -1274,6 +1464,687 @@
     }
 
     const SESSION_KEY = 'dump_admin_session';
+    const LANG_KEY = 'dump_ui_lang';
+
+    const I18N = {
+        ru: {
+            lang: 'ru',
+            pageTitle: 'Учёт рейсов самосвалов',
+            logoTitle: 'УЧЁТ РЕЙСОВ',
+            syncLocal: 'Локальный режим',
+            syncSynced: 'Облако: синхронизировано',
+            syncNoAccess: 'Облако: нет доступа',
+            syncConnErr: 'Облако: ошибка связи',
+            syncActual: 'Облако: актуально',
+            syncConnected: 'Облако: подключено',
+            syncRulesErr: 'Облако: проверьте правила',
+            syncOffline: 'Облако: офлайн',
+            noticeBtn: '📝 Заметка',
+            homeBtn: 'На главную',
+            logoutBtn: 'Выйти',
+            noticeBannerTitle: '📌 Заметка от диспетчера',
+            driverSearchTitle: 'Проверка рейсов',
+            driverSearchDesc: 'Введите ваш <strong>табельный номер</strong> или <strong>гаражный номер самосвала</strong> и нажмите «Найти рейсы».',
+            searchTabelLabel: 'Табельный номер (только цифры)',
+            searchGarageLabel: 'Гаражный номер самосвала',
+            searchExampleTabel: 'Например: 1045',
+            searchExampleGarage: 'Например: 052',
+            searchTripsBtn: 'Найти рейсы',
+            clearSearchBtn: 'Очистить',
+            searchNeedInput: 'Введите табельный номер или гаражный номер самосвала.',
+            foundResultLabel: 'Результат поиска:',
+            foundParamsLabel: 'Параметры:',
+            driverLabel: 'Водитель',
+            tabelShort: 'Таб. №',
+            garageShort: 'Гар. №',
+            filterDateLabel: 'Фильтр по дате',
+            filterShiftLabel: 'Фильтр по смене',
+            filterShiftAll: 'Все смены (День + Ночь)',
+            filterShiftDay: '☀️ День',
+            filterShiftNight: '🌙 Ночь',
+            resetFiltersBtn: 'Сбросить фильтры',
+            statShiftsLabel: 'Найдено смен:',
+            statTripsLabel: 'Всего рейсов:',
+            thDriverDate: 'Дата',
+            thDriverShift: 'Смена',
+            thDriverGarage: 'Гаражный №',
+            thDriverPerson: 'Водитель / Табель',
+            thDriverTrips: 'Рейсы',
+            noTripsFound: 'Рейсов не найдено',
+            shiftDayText: '☀️ День',
+            shiftNightText: '🌙 Ночь',
+            tripsChangedLine: (fromVal, toVal, atStr) =>
+                `Рейсы изменены: ${fromVal} → ${toVal}${atStr ? ` (${atStr})` : ''}`,
+            historyBtn: 'История',
+
+            driverMsgTitle: 'Сообщить диспетчеру о нехватке рейсов',
+            driverMsgDesc: 'Укажите <strong>табельный номер</strong>, <strong>гаражный номер самосвала</strong>, <strong>дату</strong>, <strong>смену</strong> и <strong>сколько рейсов не хватает</strong>. При необходимости добавьте <strong>сколько рейсов за этот день</strong> и фото.',
+            msgTabelLabel: 'Табельный номер *',
+            msgGarageLabel: 'Гаражный номер самосвала *',
+            msgDateLabel: 'Дата *',
+            msgShiftLabel: 'Смена *',
+            msgShiftOptionDay: '☀️ День',
+            msgShiftOptionNight: '🌙 Ночь',
+            msgMissingTripsLabel: 'Сколько рейсов не хватает *',
+            msgMissingTripsPlaceholder: 'Например: 2',
+            msgTodayTripsLabel: 'Сколько рейсов за этот день',
+            msgTodayTripsPlaceholder: 'Например: 10',
+            msgPhotoFileLabel: 'Фотография (необязательно)',
+            clearPhotoBtn: 'Убрать фото',
+            msgHintNeedAll: 'Укажите табельный номер, гаражный номер, дату, смену и сколько рейсов не хватает.',
+            msgHintReady: '✓ Все поля заполнены — можно отправить.',
+            msgNeedTabelGarage: 'Обязательно укажите табельный номер и гаражный номер самосвала.',
+            msgNeedDate: 'Выберите дату.',
+            msgNeedShift: 'Выберите смену.',
+            msgNeedMissingTrips: 'Укажите количество недостающих рейсов (от 1 до 100).',
+            sendDriverMsgBtn: 'Отправить диспетчеру',
+            msgSentSuccess: (dateRu, shift, missing, todayTrips, hasPhoto) => {
+                const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
+                    ? `, рейсов за этот день: ${Number(todayTrips)}`
+                    : '';
+                return `✓ Отправлено диспетчеру: дата ${dateRu}, смена ${shift}, не хватает рейсов: ${missing}${todayPart}${hasPhoto ? ' (с фото)' : ''}.`;
+            },
+            msgCardSummary: (dateRu, shift, missing, todayTrips) => {
+                const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
+                    ? ` • Рейсов за этот день: ${Number(todayTrips)}`
+                    : '';
+                return `Дата: ${dateRu} • Смена: ${shift} • Не хватает рейсов: ${missing}${todayPart}`;
+            },
+
+            tabAdd: '➕ Внести рейсы',
+            tabRepeat: '🔁 Повтор',
+            tabDrivers: '👥 Водители',
+            tabGarages: '🚜 Самосвалы',
+            tabHistory: '📋 Журнал',
+            tabMessages: (n) => n ? `💬 Сообщения (${n})` : '💬 Сообщения',
+            adminAddTitle: 'Внесение рейсов за смену',
+            adminNoticeOpenBtn: '📝 Заметка на главный',
+            adminShortcutHint: 'Подсказка: <strong>Enter</strong> в поле табеля переносит к рейсам, а <strong>Ctrl/Cmd + Enter</strong> сохраняет заполненные строки.',
+            modeQueueBtn: '⚡ По списку самосвалов',
+            modeSingleBtn: '✍️ По одному',
+            queueDateLabel: 'Дата смены *',
+            queueShiftLabel: 'Смена *',
+            clearQueueBtn: 'Очистить поля',
+            queueCountLabel: 'Самосвалов в очереди:',
+            queueSumLabel: 'Рейсов к записи:',
+            thQueueGarage: 'Самосвал',
+            thQueueTabel: 'Табель',
+            thQueueDriver: 'Водитель',
+            thQueueTrips: 'Рейсов',
+            saveQueueBtn: 'Сохранить заполненные рейсы',
+            singleTabelLabel: 'Табельный номер *',
+            singleDriverLabel: 'Водитель (из базы)',
+            singleGarageLabel: 'Гаражный номер самосвала *',
+            singleTripsLabel: 'Количество рейсов *',
+            singleDateLabel: 'Дата *',
+            singleShiftLabel: 'Смена *',
+            saveSingleBtn: 'Сохранить рейсы',
+
+            repeatTitle: 'Повтор пары «Гаражный № + Табель» за смену',
+            repeatDesc: 'Подставляет назначенных водителей с предыдущего дня в соответствующей смене (день → день, ночь → ночь) либо сохранённые назначения за выбранную смену.',
+            repeatDateLabel: 'Дата смены *',
+            repeatShiftLabel: 'Смена *',
+            repeatRefreshBtn: 'Обновить из смены',
+            repeatResetTripsBtn: 'Сбросить рейсы',
+            repeatCountLabel: 'Строк в списке:',
+            repeatSumLabel: 'Рейсов к добавлению:',
+            thRepeatGarage: 'Гаражный № *',
+            thRepeatTabel: 'Табель *',
+            thRepeatStatus: 'Водитель / Статус базы',
+            thRepeatTrips: 'Рейсов',
+            addRepeatRowBtn: '+ Добавить строку вручную',
+            saveRepeatBtn: 'Сохранить повторные рейсы',
+
+            driversBaseTitle: 'База водителей',
+            baseDriverTabelLabel: 'Табельный № *',
+            baseDriverNameLabel: 'Фамилия Имя *',
+            addDriverBtn: 'Добавить',
+            filterDriverTabelLabel: 'Фильтр и поиск по табельному №',
+            filterDriverNameLabel: 'Поиск по ФИО водителя',
+            thDriverBaseTabel: 'Табель №',
+            thDriverBaseName: 'Фамилия Имя',
+            thDriverBaseActions: 'Действия',
+
+            garagesBaseTitle: 'База самосвалов',
+            baseGarageNumLabel: 'Гаражный № *',
+            baseGarageNoteLabel: 'Модель / Примечание',
+            addGarageBtn: 'Добавить',
+            filterGarageNumLabel: 'Фильтр и поиск по гаражному №',
+            filterGarageNoteLabel: 'Поиск по модели / примечанию',
+            thGarageBaseNum: 'Гаражный №',
+            thGarageBaseNote: 'Примечание',
+            thGarageBaseActions: 'Действия',
+
+            historyTabTitle: 'Журнал всех рейсов',
+            adminCountLabel: 'Записей:',
+            adminSumLabel: 'Сумма рейсов:',
+            thHistDateShift: 'Дата / Смена',
+            thHistGarageDriver: 'Гараж / Водитель',
+            thHistTrips: 'Рейсы',
+            thHistActions: 'Действия',
+
+            adminMessagesTitle: 'Сообщения и архив от водителей',
+            msgFilterActiveBtn: '📥 Активные',
+            msgFilterArchiveBtn: '🗄️ Архив (удалённые)',
+            adminMsgCountLabel: 'Показано заявок:',
+            adminMsgArchiveCountLabel: 'В архиве:',
+            archiveBadge: 'В архиве',
+            restoreFromArchiveBtn: '↩️ Вернуть',
+            noteBtn: '📝 Примечание',
+            myNotePrefix: 'Моё примечание: ',
+            msgNoteModalTitle: 'Примечание для себя',
+            msgNoteLabel: 'Личное примечание диспетчера',
+            msgNotePlaceholder: 'Например: проверено по путевому листу, добавлено 2 рейса...',
+            msgNoteSaveBtn: 'Сохранить',
+            msgNoteCancelBtn: 'Отмена',
+            noMessagesText: 'Заявок пока нет',
+            deleteBtn: 'Удалить',
+            deletePermanentBtn: 'Удалить навсегда',
+            editBtn: 'Изменить',
+
+            deleteConfirmTitle: 'Подтверждение удаления',
+            deleteMsgConfirmText: 'Перенести это сообщение в архив?',
+            deletePermanentConfirmText: 'Удалить это сообщение из архива навсегда?',
+            deleteTripConfirmText: 'Удалить эту запись из журнала рейсов?',
+            deleteDriverConfirmText: (tNum) => `Удалить водителя №${tNum} из базы?`,
+            deleteGarageConfirmText: (gNum) => `Удалить самосвал №${gNum} из базы?`,
+            deleteYesBtn: 'Да',
+            deleteCancelBtn: 'Отмена',
+
+            noticeModalTitle: 'Заметка на главный экран',
+            noticeModalDesc: 'Текст сразу появится на главном экране для водителей. Оставьте поле пустым и нажмите «Сохранить», чтобы скрыть заметку.',
+            noticeTextareaLabel: 'Текст заметки',
+            noticeSaveBtn: 'Сохранить',
+            noticeClearBtn: 'Очистить',
+
+            dupModalTitle: 'Повтор за смену',
+            dupYesBtn: 'Да',
+            dupCancelBtn: 'Отмена',
+
+            authCreateTitle: 'Создание учётной записи',
+            authCreateDesc: 'Создайте ваш аккаунт диспетчера. После создания регистрация других аккаунтов заблокирована.',
+            authCreateBtn: 'Создать и войти',
+            authLoginTitle: 'Вход диспетчера',
+            authLoginDesc: 'Введите логин и пароль.',
+            authLoginBtn: 'Войти',
+            authLoginLabel: 'Логин',
+            authPassLabel: 'Пароль',
+
+            editTripModalTitle: 'Изменение записи',
+            editTripTabelLabel: 'Табель *',
+            editTripGarageLabel: 'Гаражный № *',
+            editTripDateLabel: 'Дата *',
+            editTripShiftLabel: 'Смена *',
+            editTripTripsLabel: 'Рейсов *',
+            editTripReasonLabel: 'Причина / комментарий для водителя',
+            editTripSaveBtn: 'Сохранить',
+
+            editGarageModalTitle: 'Изменение самосвала',
+            editGarageNumLabel: 'Гаражный № *',
+            editGarageNoteLabel: 'Модель / Примечание',
+            editGarageSaveBtn: 'Сохранить',
+
+            editDriverModalTitle: 'Изменение водителя',
+            editDriverTabelLabel: 'Табельный № *',
+            editDriverNameLabel: 'Фамилия Имя *',
+            editDriverSaveBtn: 'Сохранить'
+        },
+        uz: {
+            lang: 'uz',
+            pageTitle: 'Samosvallar qatnovlari hisobi',
+            logoTitle: 'QATNOVLAR HISOBI',
+            syncLocal: 'Lokal rejim',
+            syncSynced: 'Bulut: sinxronlangan',
+            syncNoAccess: 'Bulut: ruxsat yo‘q',
+            syncConnErr: 'Bulut: aloqa xatosi',
+            syncActual: 'Bulut: dolzarb',
+            syncConnected: 'Bulut: ulangan',
+            syncRulesErr: 'Bulut: qoidalarni tekshiring',
+            syncOffline: 'Bulut: oflayn',
+            noticeBtn: '📝 Eslatma',
+            homeBtn: 'Bosh sahifa',
+            logoutBtn: 'Chiqish',
+            noticeBannerTitle: '📌 Dispetcher eslatmasi',
+            driverSearchTitle: 'Qatnovlarni tekshirish',
+            driverSearchDesc: '<strong>Tabel raqamingizni</strong> yoki <strong>samosval garaj raqamini</strong> kiriting va «Qatnovlarni topish» tugmasini bosing.',
+            searchTabelLabel: 'Tabel raqami (faqat raqamlar)',
+            searchGarageLabel: 'Samosval garaj raqami',
+            searchExampleTabel: 'Masalan: 1045',
+            searchExampleGarage: 'Masalan: 052',
+            searchTripsBtn: 'Qatnovlarni topish',
+            clearSearchBtn: 'Tozalash',
+            searchNeedInput: 'Tabel raqami yoki samosval garaj raqamini kiriting.',
+            foundResultLabel: 'Qidiruv natijasi:',
+            foundParamsLabel: 'Parametrlar:',
+            driverLabel: 'Haydovchi',
+            tabelShort: 'Tabel №',
+            garageShort: 'Garaj №',
+            filterDateLabel: 'Sana bo‘yicha filtr',
+            filterShiftLabel: 'Smena bo‘yicha filtr',
+            filterShiftAll: 'Barcha smenalar (Kunduz + Tun)',
+            filterShiftDay: '☀️ Kunduz',
+            filterShiftNight: '🌙 Tun',
+            resetFiltersBtn: 'Filtrlarni tozalash',
+            statShiftsLabel: 'Topilgan smenalar:',
+            statTripsLabel: 'Jami qatnovlar:',
+            thDriverDate: 'Sana',
+            thDriverShift: 'Smena',
+            thDriverGarage: 'Garaj №',
+            thDriverPerson: 'Haydovchi / Tabel',
+            thDriverTrips: 'Qatnov',
+            noTripsFound: 'Qatnovlar topilmadi',
+            shiftDayText: '☀️ Kunduz',
+            shiftNightText: '🌙 Tun',
+            tripsChangedLine: (fromVal, toVal, atStr) =>
+                `Qatnovlar o‘zgartirildi: ${fromVal} → ${toVal}${atStr ? ` (${atStr})` : ''}`,
+            historyBtn: 'Tarix',
+
+            driverMsgTitle: 'Yetishmayotgan qatnovlar haqida dispetcherga xabar berish',
+            driverMsgDesc: '<strong>Tabel raqami</strong>, <strong>samosval garaj raqami</strong>, <strong>sana</strong>, <strong>smena</strong> va <strong>nechta qatnov yetishmayotganini</strong> kiriting. Kerak bo‘lsa <strong>shu kun davomida nechta qatnov</strong> bo‘lganini va rasmni qo‘shing.',
+            msgTabelLabel: 'Tabel raqami *',
+            msgGarageLabel: 'Samosval garaj raqami *',
+            msgDateLabel: 'Sana *',
+            msgShiftLabel: 'Smena *',
+            msgShiftOptionDay: '☀️ Kunduz',
+            msgShiftOptionNight: '🌙 Tun',
+            msgMissingTripsLabel: 'Nechta qatnov yetishmayapti *',
+            msgMissingTripsPlaceholder: 'Masalan: 2',
+            msgTodayTripsLabel: 'Shu kun uchun nechta qatnov',
+            msgTodayTripsPlaceholder: 'Masalan: 10',
+            msgPhotoFileLabel: 'Fotosurat (ixtiyoriy)',
+            clearPhotoBtn: 'Rasmni olib tashlash',
+            msgHintNeedAll: 'Tabel raqami, garaj raqami, sana, smena va nechta qatnov yetishmayotganini kiriting.',
+            msgHintReady: '✓ Barcha maydonlar to‘ldirildi — yuborish mumkin.',
+            msgNeedTabelGarage: 'Tabel raqami va samosval garaj raqamini albatta kiriting.',
+            msgNeedDate: 'Sanani tanlang.',
+            msgNeedShift: 'Smenani tanlang.',
+            msgNeedMissingTrips: 'Yetishmayotgan qatnovlar sonini kiriting (1 dan 100 gacha).',
+            sendDriverMsgBtn: 'Dispetcherga yuborish',
+            msgSentSuccess: (dateRu, shift, missing, todayTrips, hasPhoto) => {
+                const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
+                    ? `, shu kundagi qatnovlar: ${Number(todayTrips)}`
+                    : '';
+                return `✓ Dispetcherga yuborildi: sana ${dateRu}, smena ${shift}, yetishmayotgan qatnovlar: ${missing}${todayPart}${hasPhoto ? ' (rasm bilan)' : ''}.`;
+            },
+            msgCardSummary: (dateRu, shift, missing, todayTrips) => {
+                const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
+                    ? ` • Shu kundagi qatnovlar: ${Number(todayTrips)}`
+                    : '';
+                return `Sana: ${dateRu} • Smena: ${shift} • Yetishmayotgan qatnovlar: ${missing}${todayPart}`;
+            },
+
+            tabAdd: '➕ Qatnov kiritish',
+            tabRepeat: '🔁 Takror',
+            tabDrivers: '👥 Haydovchilar',
+            tabGarages: '🚜 Samosvallar',
+            tabHistory: '📋 Jurnal',
+            tabMessages: (n) => n ? `💬 Xabarlar (${n})` : '💬 Xabarlar',
+            adminAddTitle: 'Smena bo‘yicha qatnov kiritish',
+            adminNoticeOpenBtn: '📝 Bosh ekranga eslatma',
+            adminShortcutHint: 'Eslatma: tabel maydonida <strong>Enter</strong> qatnovga o‘tkazadi, <strong>Ctrl/Cmd + Enter</strong> to‘ldirilgan satrlarni saqlaydi.',
+            modeQueueBtn: '⚡ Samosvallar ro‘yxati',
+            modeSingleBtn: '✍️ Bittalab',
+            queueDateLabel: 'Smena sanasi *',
+            queueShiftLabel: 'Smena *',
+            clearQueueBtn: 'Maydonlarni tozalash',
+            queueCountLabel: 'Navbatdagi samosvallar:',
+            queueSumLabel: 'Yoziladigan qatnovlar:',
+            thQueueGarage: 'Samosval',
+            thQueueTabel: 'Tabel',
+            thQueueDriver: 'Haydovchi',
+            thQueueTrips: 'Qatnov',
+            saveQueueBtn: 'To‘ldirilgan qatnovlarni saqlash',
+            singleTabelLabel: 'Tabel raqami *',
+            singleDriverLabel: 'Haydovchi (bazadan)',
+            singleGarageLabel: 'Samosval garaj raqami *',
+            singleTripsLabel: 'Qatnovlar soni *',
+            singleDateLabel: 'Sana *',
+            singleShiftLabel: 'Smena *',
+            saveSingleBtn: 'Qatnovlarni saqlash',
+
+            repeatTitle: 'Smena bo‘yicha «Garaj № + Tabel» juftligini takrorlash',
+            repeatDesc: 'Oldingi kundagi mos smenadan (kunduz → kunduz, tun → tun) tayinlangan haydovchilarni yoki tanlangan smena uchun saqlangan tayinlovlarni qo‘yadi.',
+            repeatDateLabel: 'Smena sanasi *',
+            repeatShiftLabel: 'Smena *',
+            repeatRefreshBtn: 'Smenadan yangilash',
+            repeatResetTripsBtn: 'Qatnovlarni tiklash',
+            repeatCountLabel: 'Ro‘yxatdagi satrlar:',
+            repeatSumLabel: 'Qo‘shiladigan qatnovlar:',
+            thRepeatGarage: 'Garaj № *',
+            thRepeatTabel: 'Tabel *',
+            thRepeatStatus: 'Haydovchi / Baza holati',
+            thRepeatTrips: 'Qatnov',
+            addRepeatRowBtn: '+ Qo‘lda satr qo‘shish',
+            saveRepeatBtn: 'Takroriy qatnovlarni saqlash',
+
+            driversBaseTitle: 'Haydovchilar bazasi',
+            baseDriverTabelLabel: 'Tabel № *',
+            baseDriverNameLabel: 'Familiya Ism *',
+            addDriverBtn: 'Qo‘shish',
+            filterDriverTabelLabel: 'Tabel № bo‘yicha filtr va qidiruv',
+            filterDriverNameLabel: 'Haydovchi F.I.Sh. bo‘yicha qidiruv',
+            thDriverBaseTabel: 'Tabel №',
+            thDriverBaseName: 'Familiya Ism',
+            thDriverBaseActions: 'Amallar',
+
+            garagesBaseTitle: 'Samosvallar bazasi',
+            baseGarageNumLabel: 'Garaj № *',
+            baseGarageNoteLabel: 'Model / Izoh',
+            addGarageBtn: 'Qo‘shish',
+            filterGarageNumLabel: 'Garaj № bo‘yicha filtr va qidiruv',
+            filterGarageNoteLabel: 'Model / izoh bo‘yicha qidiruv',
+            thGarageBaseNum: 'Garaj №',
+            thGarageBaseNote: 'Izoh',
+            thGarageBaseActions: 'Amallar',
+
+            historyTabTitle: 'Barcha qatnovlar jurnali',
+            adminCountLabel: 'Yozuvlar:',
+            adminSumLabel: 'Qatnovlar yig‘indisi:',
+            thHistDateShift: 'Sana / Smena',
+            thHistGarageDriver: 'Garaj / Haydovchi',
+            thHistTrips: 'Qatnov',
+            thHistActions: 'Amallar',
+
+            adminMessagesTitle: 'Haydovchilardan xabarlar va arxiv',
+            msgFilterActiveBtn: '📥 Faol xabarlar',
+            msgFilterArchiveBtn: '🗄️ Arxiv (o‘chirilganlar)',
+            adminMsgCountLabel: 'Ko‘rsatilgan murojaatlar:',
+            adminMsgArchiveCountLabel: 'Arxivda:',
+            archiveBadge: 'Arxivda',
+            restoreFromArchiveBtn: '↩️ Qaytarish',
+            noteBtn: '📝 Izoh',
+            myNotePrefix: 'Shaxsiy izohim: ',
+            msgNoteModalTitle: 'O‘zim uchun izoh',
+            msgNoteLabel: 'Dispetcher shaxsiy izohi',
+            msgNotePlaceholder: 'Masalan: yo‘l varaqasi bo‘yicha tekshirildi, 2 ta qatnov qo‘shildi...',
+            msgNoteSaveBtn: 'Saqlash',
+            msgNoteCancelBtn: 'Bekor qilish',
+            noMessagesText: 'Murojaatlar hozircha yo‘q',
+            deleteBtn: 'O‘chirish',
+            deletePermanentBtn: 'Butunlay o‘chirish',
+            editBtn: 'O‘zgartirish',
+
+            deleteConfirmTitle: 'O‘chirishni tasdiqlash',
+            deleteMsgConfirmText: 'Ushbu xabarni arxivga o‘tkazasizmi?',
+            deletePermanentConfirmText: 'Ushbu xabarni arxivdan butunlay o‘chirmoqchimisiz?',
+            deleteTripConfirmText: 'Ushbu yozuvni qatnovlar jurnalidan o‘chirasizmi?',
+            deleteDriverConfirmText: (tNum) => `№${tNum} haydovchini bazadan o‘chirasizmi?`,
+            deleteGarageConfirmText: (gNum) => `№${gNum} samosvalni bazadan o‘chirasizmi?`,
+            deleteYesBtn: 'Ha',
+            deleteCancelBtn: 'Bekor qilish',
+
+            noticeModalTitle: 'Bosh ekranga eslatma',
+            noticeModalDesc: 'Matn darhol haydovchilarning bosh ekranida ko‘rinadi. Eslatmani yashirish uchun maydonni bo‘sh qoldirib, «Saqlash» tugmasini bosing.',
+            noticeTextareaLabel: 'Eslatma matni',
+            noticeSaveBtn: 'Saqlash',
+            noticeClearBtn: 'Tozalash',
+
+            dupModalTitle: 'Smena bo‘yicha takror',
+            dupYesBtn: 'Ha',
+            dupCancelBtn: 'Bekor qilish',
+
+            authCreateTitle: 'Hisob yaratish',
+            authCreateDesc: 'Dispetcher hisobini yarating. Yaratilgandan so‘ng boshqa hisoblarni ro‘yxatdan o‘tkazish bloklanadi.',
+            authCreateBtn: 'Yaratish va kirish',
+            authLoginTitle: 'Dispetcher kirishi',
+            authLoginDesc: 'Login va parolni kiriting.',
+            authLoginBtn: 'Kirish',
+            authLoginLabel: 'Login',
+            authPassLabel: 'Parol',
+
+            editTripModalTitle: 'Yozuvni o‘zgartirish',
+            editTripTabelLabel: 'Tabel *',
+            editTripGarageLabel: 'Garaj № *',
+            editTripDateLabel: 'Sana *',
+            editTripShiftLabel: 'Smena *',
+            editTripTripsLabel: 'Qatnov *',
+            editTripReasonLabel: 'Haydovchi uchun sabab / izoh',
+            editTripSaveBtn: 'Saqlash',
+
+            editGarageModalTitle: 'Samosvalni o‘zgartirish',
+            editGarageNumLabel: 'Garaj № *',
+            editGarageNoteLabel: 'Model / Izoh',
+            editGarageSaveBtn: 'Saqlash',
+
+            editDriverModalTitle: 'Haydovchini o‘zgartirish',
+            editDriverTabelLabel: 'Tabel № *',
+            editDriverNameLabel: 'Familiya Ism *',
+            editDriverSaveBtn: 'Saqlash'
+        }
+    };
+
+    let currentLang = (() => {
+        try {
+            const saved = localStorage.getItem(LANG_KEY);
+            return saved === 'uz' ? 'uz' : 'ru';
+        } catch (e) { return 'ru'; }
+    })();
+
+    function t(key) {
+        return I18N[currentLang]?.[key] ?? I18N.ru[key] ?? key;
+    }
+
+    function setLanguage(lang) {
+        currentLang = lang === 'uz' ? 'uz' : 'ru';
+        try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+        document.documentElement.lang = currentLang;
+        document.title = t('pageTitle');
+        document.getElementById('langBtnRu').classList.toggle('active', currentLang === 'ru');
+        document.getElementById('langBtnUz').classList.toggle('active', currentLang === 'uz');
+        applyTranslations();
+    }
+
+    function applyTranslations() {
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        const setHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+        const setPh = (id, val) => { const el = document.getElementById(id); if (el) el.placeholder = val; };
+
+        setTxt('logoTitleText', t('logoTitle'));
+        setTxt('noticeHeaderBtn', t('noticeBtn'));
+        setTxt('homeHeaderBtn', t('homeBtn'));
+        setTxt('logoutHeaderBtn', t('logoutBtn'));
+        setTxt('noticeTitleClick', t('noticeBannerTitle'));
+
+        setTxt('driverSearchTitle', t('driverSearchTitle'));
+        setHtml('driverSearchDesc', t('driverSearchDesc'));
+        setTxt('searchTabelLabel', t('searchTabelLabel'));
+        setTxt('searchGarageLabel', t('searchGarageLabel'));
+        setPh('searchTabelInput', t('searchExampleTabel'));
+        setPh('searchGarageInput', t('searchExampleGarage'));
+        setTxt('searchTripsBtn', t('searchTripsBtn'));
+        setTxt('clearSearchBtn', t('clearSearchBtn'));
+
+        setTxt('foundResultLabel', t('foundResultLabel'));
+        setTxt('foundParamsLabel', t('foundParamsLabel'));
+        setTxt('filterDateLabel', t('filterDateLabel'));
+        setTxt('filterShiftLabel', t('filterShiftLabel'));
+        setTxt('filterShiftAll', t('filterShiftAll'));
+        setTxt('filterShiftDay', t('filterShiftDay'));
+        setTxt('filterShiftNight', t('filterShiftNight'));
+        setTxt('resetFiltersBtn', t('resetFiltersBtn'));
+        setTxt('statShiftsLabel', t('statShiftsLabel'));
+        setTxt('statTripsLabel', t('statTripsLabel'));
+        setTxt('thDriverDate', t('thDriverDate'));
+        setTxt('thDriverShift', t('thDriverShift'));
+        setTxt('thDriverGarage', t('thDriverGarage'));
+        setTxt('thDriverPerson', t('thDriverPerson'));
+        setTxt('thDriverTrips', t('thDriverTrips'));
+
+        setTxt('driverMsgTitle', t('driverMsgTitle'));
+        setHtml('driverMsgDesc', t('driverMsgDesc'));
+        setTxt('msgTabelLabel', t('msgTabelLabel'));
+        setTxt('msgGarageLabel', t('msgGarageLabel'));
+        setTxt('msgDateLabel', t('msgDateLabel'));
+        setTxt('msgShiftLabel', t('msgShiftLabel'));
+        setTxt('msgShiftOptionDay', t('msgShiftOptionDay'));
+        setTxt('msgShiftOptionNight', t('msgShiftOptionNight'));
+        setTxt('msgMissingTripsLabel', t('msgMissingTripsLabel'));
+        setTxt('msgTodayTripsLabel', t('msgTodayTripsLabel'));
+        setPh('msgTabelInput', t('searchExampleTabel'));
+        setPh('msgGarageInput', t('searchExampleGarage'));
+        setPh('msgMissingTripsInput', t('msgMissingTripsPlaceholder'));
+        setPh('msgTodayTripsInput', t('msgTodayTripsPlaceholder'));
+        setTxt('msgPhotoFileLabel', t('msgPhotoFileLabel'));
+        setTxt('clearPhotoBtn', t('clearPhotoBtn'));
+        setTxt('sendDriverMsgBtn', t('sendDriverMsgBtn'));
+
+        setTxt('tabAddBtn', t('tabAdd'));
+        setTxt('tabRepeatBtn', t('tabRepeat'));
+        setTxt('tabDriversBtn', t('tabDrivers'));
+        setTxt('tabGaragesBtn', t('tabGarages'));
+        setTxt('tabHistoryBtn', t('tabHistory'));
+        updateMessagesTabBadge();
+
+        setTxt('adminAddTitle', t('adminAddTitle'));
+        setTxt('adminNoticeOpenBtn', t('adminNoticeOpenBtn'));
+        setHtml('adminShortcutHint', t('adminShortcutHint'));
+        setTxt('modeQueueBtn', t('modeQueueBtn'));
+        setTxt('modeSingleBtn', t('modeSingleBtn'));
+        setTxt('queueDateLabel', t('queueDateLabel'));
+        setTxt('queueShiftLabel', t('queueShiftLabel'));
+        setTxt('clearQueueBtn', t('clearQueueBtn'));
+        setTxt('queueCountLabel', t('queueCountLabel'));
+        setTxt('queueSumLabel', t('queueSumLabel'));
+        setTxt('thQueueGarage', t('thQueueGarage'));
+        setTxt('thQueueTabel', t('thQueueTabel'));
+        setTxt('thQueueDriver', t('thQueueDriver'));
+        setTxt('thQueueTrips', t('thQueueTrips'));
+        setTxt('saveQueueBtn', t('saveQueueBtn'));
+
+        setTxt('singleTabelLabel', t('singleTabelLabel'));
+        setTxt('singleDriverLabel', t('singleDriverLabel'));
+        setTxt('singleGarageLabel', t('singleGarageLabel'));
+        setTxt('singleTripsLabel', t('singleTripsLabel'));
+        setTxt('singleDateLabel', t('singleDateLabel'));
+        setTxt('singleShiftLabel', t('singleShiftLabel'));
+        setTxt('saveSingleBtn', t('saveSingleBtn'));
+
+        setTxt('repeatTitle', t('repeatTitle'));
+        setTxt('repeatDesc', t('repeatDesc'));
+        setTxt('repeatDateLabel', t('repeatDateLabel'));
+        setTxt('repeatShiftLabel', t('repeatShiftLabel'));
+        setTxt('repeatRefreshBtn', t('repeatRefreshBtn'));
+        setTxt('repeatResetTripsBtn', t('repeatResetTripsBtn'));
+        setTxt('repeatCountLabel', t('repeatCountLabel'));
+        setTxt('repeatSumLabel', t('repeatSumLabel'));
+        setTxt('thRepeatGarage', t('thRepeatGarage'));
+        setTxt('thRepeatTabel', t('thRepeatTabel'));
+        setTxt('thRepeatStatus', t('thRepeatStatus'));
+        setTxt('thRepeatTrips', t('thRepeatTrips'));
+        setTxt('addRepeatRowBtn', t('addRepeatRowBtn'));
+        setTxt('saveRepeatBtn', t('saveRepeatBtn'));
+
+        setTxt('driversBaseTitle', t('driversBaseTitle'));
+        setTxt('baseDriverTabelLabel', t('baseDriverTabelLabel'));
+        setTxt('baseDriverNameLabel', t('baseDriverNameLabel'));
+        setTxt('addDriverBtn', t('addDriverBtn'));
+        setTxt('filterDriverTabelLabel', t('filterDriverTabelLabel'));
+        setTxt('filterDriverNameLabel', t('filterDriverNameLabel'));
+        setTxt('thDriverBaseTabel', t('thDriverBaseTabel'));
+        setTxt('thDriverBaseName', t('thDriverBaseName'));
+        setTxt('thDriverBaseActions', t('thDriverBaseActions'));
+
+        setTxt('garagesBaseTitle', t('garagesBaseTitle'));
+        setTxt('baseGarageNumLabel', t('baseGarageNumLabel'));
+        setTxt('baseGarageNoteLabel', t('baseGarageNoteLabel'));
+        setTxt('addGarageBtn', t('addGarageBtn'));
+        setTxt('filterGarageNumLabel', t('filterGarageNumLabel'));
+        setTxt('filterGarageNoteLabel', t('filterGarageNoteLabel'));
+        setTxt('thGarageBaseNum', t('thGarageBaseNum'));
+        setTxt('thGarageBaseNote', t('thGarageBaseNote'));
+        setTxt('thGarageBaseActions', t('thGarageBaseActions'));
+
+        setTxt('historyTabTitle', t('historyTabTitle'));
+        setTxt('adminCountLabel', t('adminCountLabel'));
+        setTxt('adminSumLabel', t('adminSumLabel'));
+        setTxt('thHistDateShift', t('thHistDateShift'));
+        setTxt('thHistGarageDriver', t('thHistGarageDriver'));
+        setTxt('thHistTrips', t('thHistTrips'));
+        setTxt('thHistActions', t('thHistActions'));
+
+        setTxt('adminMessagesTitle', t('adminMessagesTitle'));
+        setTxt('msgFilterActiveBtn', t('msgFilterActiveBtn'));
+        setTxt('msgFilterArchiveBtn', t('msgFilterArchiveBtn'));
+        setTxt('adminMsgCountLabel', t('adminMsgCountLabel'));
+        setTxt('adminMsgArchiveCountLabel', t('adminMsgArchiveCountLabel'));
+
+        setTxt('msgNoteModalTitle', t('msgNoteModalTitle'));
+        setTxt('msgNoteLabel', t('msgNoteLabel'));
+        setPh('msgNoteTextarea', t('msgNotePlaceholder'));
+        setTxt('msgNoteSaveBtn', t('msgNoteSaveBtn'));
+        setTxt('msgNoteCancelBtn', t('msgNoteCancelBtn'));
+
+        setTxt('deleteConfirmTitle', t('deleteConfirmTitle'));
+        setTxt('deleteYesBtn', t('deleteYesBtn'));
+        setTxt('deleteCancelBtn', t('deleteCancelBtn'));
+
+        setTxt('noticeModalTitle', t('noticeModalTitle'));
+        setTxt('noticeModalDesc', t('noticeModalDesc'));
+        setTxt('noticeTextareaLabel', t('noticeTextareaLabel'));
+        setTxt('noticeSaveBtn', t('noticeSaveBtn'));
+        setTxt('noticeClearBtn', t('noticeClearBtn'));
+
+        setTxt('dupModalTitle', t('dupModalTitle'));
+        setTxt('dupYesBtn', t('dupYesBtn'));
+        setTxt('dupCancelBtn', t('dupCancelBtn'));
+
+        setTxt('authLoginLabel', t('authLoginLabel'));
+        setTxt('authPassLabel', t('authPassLabel'));
+        if (!adminAccount) {
+            setTxt('authModalTitle', t('authCreateTitle'));
+            setTxt('authModalDesc', t('authCreateDesc'));
+            setTxt('authSubmitBtn', t('authCreateBtn'));
+        } else {
+            setTxt('authModalTitle', t('authLoginTitle'));
+            setTxt('authModalDesc', t('authLoginDesc'));
+            setTxt('authSubmitBtn', t('authLoginBtn'));
+        }
+
+        setTxt('editTripModalTitle', t('editTripModalTitle'));
+        setTxt('editTripTabelLabel', t('editTripTabelLabel'));
+        setTxt('editTripGarageLabel', t('editTripGarageLabel'));
+        setTxt('editTripDateLabel', t('editTripDateLabel'));
+        setTxt('editTripShiftLabel', t('editTripShiftLabel'));
+        setTxt('editTripTripsLabel', t('editTripTripsLabel'));
+        setTxt('editTripReasonLabel', t('editTripReasonLabel'));
+        setTxt('editTripSaveBtn', t('editTripSaveBtn'));
+
+        setTxt('editGarageModalTitle', t('editGarageModalTitle'));
+        setTxt('editGarageNumLabel', t('editGarageNumLabel'));
+        setTxt('editGarageNoteLabel', t('editGarageNoteLabel'));
+        setTxt('editGarageSaveBtn', t('editGarageSaveBtn'));
+
+        setTxt('editDriverModalTitle', t('editDriverModalTitle'));
+        setTxt('editDriverTabelLabel', t('editDriverTabelLabel'));
+        setTxt('editDriverNameLabel', t('editDriverNameLabel'));
+        setTxt('editDriverSaveBtn', t('editDriverSaveBtn'));
+
+        updateDriverMessageFormState();
+        renderDispatcherNotice();
+        if (currentSearch.tabel || currentSearch.garage) {
+            const normT = normalizeCode(currentSearch.tabel);
+            const driverName = driversMap[normT] || '';
+            const parts = [];
+            if (currentSearch.tabel) parts.push(driverName ? `${driverName} (${t('tabelShort')}${normT})` : `${t('tabelShort')}${normT}`);
+            if (currentSearch.garage) parts.push(`${t('garageShort')}${normalizeCode(currentSearch.garage)}`);
+            setTxt('foundDriverSummary', parts.join(' • '));
+            setTxt('foundSearchParams', [
+                currentSearch.tabel ? `${t('tabelShort')}: ${normT}` : '',
+                currentSearch.garage ? `${t('garageShort')}: ${normalizeCode(currentSearch.garage)}` : ''
+            ].filter(Boolean).join(' • '));
+            if (!document.getElementById('driverResultsSection').classList.contains('hidden')) {
+                renderDriverTable();
+            }
+        }
+        if (!document.getElementById('adminView').classList.contains('hidden')) {
+            renderQueueEntryTable();
+            renderRepeatTable();
+            renderDriversBaseTable();
+            renderGaragesBaseTable();
+            renderAdminTable();
+            renderAdminMessages();
+        }
+    }
 
     function safeJsonParse(key, fallback) {
         try {
@@ -1301,13 +2172,24 @@
     let driversMap = normalizeMapKeys(safeJsonParse('dump_drivers_map', {}));
     let garagesMap = normalizeMapKeys(safeJsonParse('dump_garages_map', {}));
     let garagesOrder = (safeJsonParse('dump_garages_order', []) || []).map(normalizeCode).filter(Boolean);
+
     let tripsLog = (safeJsonParse('dump_trips_log', []) || []).map(item => ({
         ...item,
         tabel: normalizeCode(item.tabel),
         garage: normalizeCode(item.garage),
         history: Array.isArray(item.history) ? item.history : []
     }));
-    let driverMessages = safeJsonParse('dump_driver_messages', []) || [];
+
+    let driverMessages = (safeJsonParse('dump_driver_messages', []) || []).map(m => ({
+        ...m,
+        shift: m.shift === 'Ночь' ? 'Ночь' : 'День',
+        todayTrips: (m.todayTrips !== undefined && m.todayTrips !== null && m.todayTrips !== '') ? Number(m.todayTrips) : null,
+        archived: Boolean(m.archived),
+        note: typeof m.note === 'string' ? m.note : '',
+        photoData: typeof m.photoData === 'string' ? m.photoData : '',
+        photoName: typeof m.photoName === 'string' ? m.photoName : ''
+    }));
+
     let adminAccount = safeJsonParse('dump_admin_acc_v2', null);
     let dispatcherNotice = safeJsonParse('dump_dispatcher_notice', { text: '', updatedAt: '', updatedBy: '' }) || { text: '', updatedAt: '', updatedBy: '' };
 
@@ -1319,6 +2201,11 @@
     let repeatInitializedForShift = '';
     let activeQueueRowIndex = null;
     let duplicateConfirmResolver = null;
+    let deleteConfirmResolver = null;
+    let messagesFilterMode = 'active';
+
+    let selectedPhotoDataUrl = '';
+    let selectedPhotoFileName = '';
 
     let isAdminLoggedIn = false;
     let currentOperator = null;
@@ -1327,6 +2214,70 @@
     let logoClickTimer = null;
     let noticeClickCount = 0;
     let noticeClickTimer = null;
+
+    /* ==================== ФОТО ==================== */
+    function handleDriverPhotoSelection(inputEl) {
+        const file = inputEl?.files?.[0];
+        if (!file) {
+            clearSelectedDriverPhoto();
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            selectedPhotoDataUrl = String(reader.result || '');
+            selectedPhotoFileName = file.name || 'photo';
+            const wrap = document.getElementById('msgPhotoPreviewWrap');
+            const imgEl = document.getElementById('msgPhotoPreviewImg');
+            const metaEl = document.getElementById('msgPhotoMetaInfo');
+            if (imgEl) imgEl.src = selectedPhotoDataUrl;
+            if (metaEl) {
+                const kb = Math.max(1, Math.round(file.size / 1024));
+                metaEl.textContent = `${selectedPhotoFileName} (~${kb} КБ)`;
+            }
+            if (wrap) wrap.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearSelectedDriverPhoto() {
+        selectedPhotoDataUrl = '';
+        selectedPhotoFileName = '';
+        const fInp = document.getElementById('msgPhotoInput');
+        if (fInp) fInp.value = '';
+        const wrap = document.getElementById('msgPhotoPreviewWrap');
+        if (wrap) wrap.classList.add('hidden');
+    }
+
+    function openPhotoViewerModal(src, caption) {
+        if (!src) return;
+        document.getElementById('photoViewerImg').src = src;
+        document.getElementById('photoViewerCaption').textContent = caption || '';
+        document.getElementById('photoViewerModal').classList.remove('hidden');
+    }
+
+    function closePhotoViewerModal() {
+        document.getElementById('photoViewerModal').classList.add('hidden');
+        document.getElementById('photoViewerImg').src = '';
+    }
+
+    /* ==================== МОДАЛКА ПОДТВЕРЖДЕНИЯ (ДА / ОТМЕНА) ==================== */
+    function resolveDeleteConfirm(choice) {
+        document.getElementById('deleteConfirmModal').classList.add('hidden');
+        const resolver = deleteConfirmResolver;
+        deleteConfirmResolver = null;
+        if (resolver) resolver(Boolean(choice));
+    }
+
+    function openDeleteConfirmModal(customText) {
+        return new Promise(resolve => {
+            deleteConfirmResolver = resolve;
+            document.getElementById('deleteConfirmTitle').textContent = t('deleteConfirmTitle');
+            document.getElementById('deleteConfirmText').textContent = customText || t('deleteMsgConfirmText');
+            document.getElementById('deleteYesBtn').textContent = t('deleteYesBtn');
+            document.getElementById('deleteCancelBtn').textContent = t('deleteCancelBtn');
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
+        });
+    }
 
     /* ==================== ЗАМЕТКА ОТ ДИСПЕТЧЕРА ==================== */
     function renderDispatcherNotice() {
@@ -1472,7 +2423,9 @@
         const tn = normalizeCode(tabel);
         if (!tn) return '';
         if (!Object.prototype.hasOwnProperty.call(driversMap, tn)) {
-            return `Табель №${tn} не найден в базе водителей`;
+            return currentLang === 'uz'
+                ? `Tabel №${tn} haydovchilar bazasida topilmadi`
+                : `Табель №${tn} не найден в базе водителей`;
         }
 
         const prevDate = getPreviousDayStr(dateStr);
@@ -1481,7 +2434,9 @@
         const dayInWeek = getDayIndexInWeek(dateStr);
 
         if (dayInWeek === 7 && !wasOnThisShiftYesterday) {
-            return `⚠ Заканчивается неделя смены (${shift}) — проверьте назначение или укажите замену вручную`;
+            return currentLang === 'uz'
+                ? `⚠ Smena haftasi (${shift}) tugamoqda — tayinlovni tekshiring yoki qo‘lda almashtiring`
+                : `⚠ Заканчивается неделя смены (${shift}) — проверьте назначение или укажите замену вручную`;
         }
         return '';
     }
@@ -1565,7 +2520,9 @@
     function updateMessagesTabBadge() {
         const btn = document.getElementById('tabMessagesBtn');
         if (!btn) return;
-        btn.textContent = driverMessages.length ? `💬 Сообщения (${driverMessages.length})` : '💬 Сообщения';
+        const activeCount = driverMessages.filter(m => !m.archived).length;
+        const fn = I18N[currentLang]?.tabMessages || I18N.ru.tabMessages;
+        btn.textContent = fn(activeCount);
     }
 
     async function pushToCloud() {
@@ -1582,16 +2539,16 @@
                 manualLocks,
                 updatedAt: Date.now()
             });
-            updateSyncBadge('Облако: синхронизировано');
+            updateSyncBadge(t('syncSynced'));
         } catch (e) {
             const msg = String(e?.message || '').toLowerCase();
-            updateSyncBadge(msg.includes('permission') ? 'Облако: нет доступа' : 'Облако: ошибка связи');
+            updateSyncBadge(msg.includes('permission') ? t('syncNoAccess') : t('syncConnErr'));
         }
     }
 
     async function pullFromCloud() {
         if (!hasCloudDb()) {
-            updateSyncBadge('Локальный режим');
+            updateSyncBadge(t('syncLocal'));
             return;
         }
         try {
@@ -1613,7 +2570,15 @@
                         }));
                     }
                     if (Array.isArray(data.driverMessages)) {
-                        driverMessages = data.driverMessages;
+                        driverMessages = data.driverMessages.map(m => ({
+                            ...m,
+                            shift: m.shift === 'Ночь' ? 'Ночь' : 'День',
+                            todayTrips: (m.todayTrips !== undefined && m.todayTrips !== null && m.todayTrips !== '') ? Number(m.todayTrips) : null,
+                            archived: Boolean(m.archived),
+                            note: typeof m.note === 'string' ? m.note : '',
+                            photoData: typeof m.photoData === 'string' ? m.photoData : '',
+                            photoName: typeof m.photoName === 'string' ? m.photoName : ''
+                        }));
                     }
                     if (data.dispatcherNotice && typeof data.dispatcherNotice === 'object') {
                         dispatcherNotice = data.dispatcherNotice;
@@ -1628,7 +2593,7 @@
                     saveLocalOnly();
                     renderDispatcherNotice();
                     updateMessagesTabBadge();
-                    updateSyncBadge('Облако: актуально');
+                    updateSyncBadge(t('syncActual'));
                     if (document.getElementById('driverResultsSection') && !document.getElementById('driverResultsSection').classList.contains('hidden')) {
                         renderDriverTable();
                     }
@@ -1643,11 +2608,11 @@
                     }
                 }
             } else {
-                updateSyncBadge('Облако: подключено');
+                updateSyncBadge(t('syncConnected'));
             }
         } catch (e) {
             const msg = String(e?.message || '').toLowerCase();
-            updateSyncBadge(msg.includes('permission') ? 'Облако: проверьте правила' : 'Облако: офлайн');
+            updateSyncBadge(msg.includes('permission') ? t('syncRulesErr') : t('syncOffline'));
         }
     }
 
@@ -1725,6 +2690,9 @@
         document.getElementById('adminDate').value = todayStr;
         document.getElementById('queueDate').value = todayStr;
         document.getElementById('repeatDate').value = todayStr;
+        if (document.getElementById('msgDateInput')) {
+            document.getElementById('msgDateInput').value = todayStr;
+        }
     }
 
     function handleLogoSecretClick() {
@@ -1746,7 +2714,10 @@
         closeEditDriverModal();
         closeHistoryModal();
         closeNoticeModal();
+        closeMessageNoteModal();
+        closePhotoViewerModal();
         if (duplicateConfirmResolver) resolveDuplicateConfirm(false);
+        if (deleteConfirmResolver) resolveDeleteConfirm(false);
         document.getElementById('adminView').classList.add('hidden');
         document.getElementById('driverView').classList.remove('hidden');
         document.getElementById('homeHeaderBtn').classList.add('hidden');
@@ -1785,13 +2756,13 @@
         document.getElementById('authLogin').value = '';
         document.getElementById('authPassword').value = '';
         if (!adminAccount) {
-            document.getElementById('authModalTitle').textContent = 'Создание учётной записи';
-            document.getElementById('authModalDesc').textContent = 'Создайте ваш аккаунт диспетчера. После создания регистрация других аккаунтов заблокирована.';
-            document.getElementById('authSubmitBtn').textContent = 'Создать и войти';
+            document.getElementById('authModalTitle').textContent = t('authCreateTitle');
+            document.getElementById('authModalDesc').textContent = t('authCreateDesc');
+            document.getElementById('authSubmitBtn').textContent = t('authCreateBtn');
         } else {
-            document.getElementById('authModalTitle').textContent = 'Вход диспетчера';
-            document.getElementById('authModalDesc').textContent = 'Введите логин и пароль.';
-            document.getElementById('authSubmitBtn').textContent = 'Войти';
+            document.getElementById('authModalTitle').textContent = t('authLoginTitle');
+            document.getElementById('authModalDesc').textContent = t('authLoginDesc');
+            document.getElementById('authSubmitBtn').textContent = t('authLoginBtn');
         }
         document.getElementById('authModal').classList.remove('hidden');
         setTimeout(() => document.getElementById('authLogin').focus(), 50);
@@ -1815,7 +2786,7 @@
         } else if (login === adminAccount.login && hash === adminAccount.passHash) {
             enterAdminMode(login);
         } else {
-            alert('Неверный логин или пароль.');
+            alert(currentLang === 'uz' ? 'Login yoki parol noto‘g‘ri.' : 'Неверный логин или пароль.');
         }
     }
 
@@ -1919,26 +2890,34 @@
     function confirmDuplicateShiftEntry(garage, tabel, date, shift, newTrips, dupGarageRec, dupTabelRec) {
         const normG = normalizeCode(garage);
         const normT = normalizeCode(tabel);
-        const newName = driversMap[normT] || 'Водитель';
+        const newName = driversMap[normT] || (currentLang === 'uz' ? 'Haydovchi' : 'Водитель');
         const reasons = [];
 
         if (dupGarageRec) {
             const oldT = normalizeCode(dupGarageRec.tabel);
-            const oldName = driversMap[oldT] || 'Водитель';
-            reasons.push(`• Гаражный №${normG} уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupGarageRec.trips} рейсов (таб. №${oldT} — ${oldName})`);
+            const oldName = driversMap[oldT] || (currentLang === 'uz' ? 'Haydovchi' : 'Водитель');
+            reasons.push(currentLang === 'uz'
+                ? `• Garaj №${normG} ${formatDateRu(date)}, «${shift}» smenasi uchun allaqachon kiritilgan: ${dupGarageRec.trips} qatnov (tab. №${oldT} — ${oldName})`
+                : `• Гаражный №${normG} уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupGarageRec.trips} рейсов (таб. №${oldT} — ${oldName})`);
         }
         if (dupTabelRec) {
             const oldG = normalizeCode(dupTabelRec.garage) || '—';
-            reasons.push(`• Табель №${normT} (${newName}) уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupTabelRec.trips} рейсов (гар. №${oldG})`);
+            reasons.push(currentLang === 'uz'
+                ? `• Tabel №${normT} (${newName}) ${formatDateRu(date)}, «${shift}» smenasi uchun allaqachon kiritilgan: ${dupTabelRec.trips} qatnov (gar. №${oldG})`
+                : `• Табель №${normT} (${newName}) уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupTabelRec.trips} рейсов (гар. №${oldG})`);
         }
 
         if (!reasons.length) return Promise.resolve(true);
 
-        const message =
-            `Повтор за смену (${formatDateRu(date)}, ${shift}):\n\n` +
-            reasons.join('\n') +
-            `\n\nНовая запись: гар. №${normG}, таб. №${normT} (${newName}), рейсов: ${newTrips}.\n\n` +
-            `Сохранить повторную запись?`;
+        const message = currentLang === 'uz'
+            ? `Smena bo‘yicha takror (${formatDateRu(date)}, ${shift}):\n\n` +
+              reasons.join('\n') +
+              `\n\nYangi yozuv: gar. №${normG}, tab. №${normT} (${newName}), qatnov: ${newTrips}.\n\n` +
+              `Takroriy yozuvni saqlaysizmi?`
+            : `Повтор за смену (${formatDateRu(date)}, ${shift}):\n\n` +
+              reasons.join('\n') +
+              `\n\nНовая запись: гар. №${normG}, таб. №${normT} (${newName}), рейсов: ${newTrips}.\n\n` +
+              `Сохранить повторную запись?`;
 
         return new Promise(resolve => {
             duplicateConfirmResolver = resolve;
@@ -1965,11 +2944,13 @@
         }
         const d = queueDrafts[garage] || { tabel: '', trips: '' };
         const normT = normalizeCode(d.tabel);
-        const driverName = normT && driversMap[normT] ? driversMap[normT] : 'не выбран';
+        const driverName = normT && driversMap[normT] ? driversMap[normT] : (currentLang === 'uz' ? 'tanlanmagan' : 'не выбран');
         const note = garagesMap[garage] ? ` (${garagesMap[garage]})` : '';
         const tripsVal = d.trips ? d.trips : '—';
 
-        banner.textContent = `Строка ${idx + 1}: Самосвал №${garage}${note} • Табель: ${normT || '—'} • Водитель: ${driverName} • Рейсов: ${tripsVal}`;
+        banner.textContent = currentLang === 'uz'
+            ? `Satr ${idx + 1}: Samosval №${garage}${note} • Tabel: ${normT || '—'} • Haydovchi: ${driverName} • Qatnov: ${tripsVal}`
+            : `Строка ${idx + 1}: Самосвал №${garage}${note} • Табель: ${normT || '—'} • Водитель: ${driverName} • Рейсов: ${tripsVal}`;
         banner.classList.remove('hidden');
     }
 
@@ -2089,8 +3070,12 @@
         }
 
         const issues = [];
-        if (gHasInput && !gValid) issues.push(`Гар. №${gNorm} нет в базе самосвалов`);
-        if (tHasInput && !tValid) issues.push(`Таб. №${tNorm} нет в базе водителей`);
+        if (gHasInput && !gValid) {
+            issues.push(currentLang === 'uz' ? `Gar. №${gNorm} samosvallar bazasida yo‘q` : `Гар. №${gNorm} нет в базе самосвалов`);
+        }
+        if (tHasInput && !tValid) {
+            issues.push(currentLang === 'uz' ? `Tab. №${tNorm} haydovchilar bazasida yo‘q` : `Таб. №${tNorm} нет в базе водителей`);
+        }
 
         if (trEl) {
             trEl.classList.toggle('row-error', issues.length > 0);
@@ -2158,7 +3143,7 @@
         tbody.innerHTML = '';
 
         if (!repeatRows.length) {
-            tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);text-align:center;">Нет сохранённых пар за смену. Нажмите «+ Добавить строку вручную» или внесите рейсы на главной вкладке.</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="6" style="color:var(--text-muted);text-align:center;">${currentLang === 'uz' ? 'Smena uchun saqlangan juftliklar yo‘q. «+ Qo‘lda satr qo‘shish» tugmasini bosing yoki qatnov kiriting.' : 'Нет сохранённых пар за смену. Нажмите «+ Добавить строку вручную» или внесите рейсы на главной вкладке.'}</td></tr>`;
             updateRepeatStats();
             return;
         }
@@ -2177,7 +3162,7 @@
             gInp.id = `repGarage_${idx}`;
             gInp.className = 'compact-input';
             gInp.value = r.garage || '';
-            gInp.placeholder = 'Гар. №';
+            gInp.placeholder = currentLang === 'uz' ? 'Gar. №' : 'Гар. №';
             gInp.addEventListener('input', () => {
                 enforceDigitsOnly(gInp);
                 onRepeatFieldChange(idx, 'garage', gInp.value);
@@ -2197,7 +3182,7 @@
             tInp.id = `repTabel_${idx}`;
             tInp.className = 'compact-input';
             tInp.value = r.tabel || '';
-            tInp.placeholder = 'Табель';
+            tInp.placeholder = currentLang === 'uz' ? 'Tabel' : 'Табель';
             tInp.addEventListener('input', () => {
                 enforceDigitsOnly(tInp);
                 onRepeatFieldChange(idx, 'tabel', tInp.value);
@@ -2224,7 +3209,6 @@
             minusBtn.type = 'button';
             minusBtn.className = 'step-btn';
             minusBtn.textContent = '−';
-            minusBtn.title = 'Уменьшить';
             minusBtn.addEventListener('click', () => stepRepeatTrips(idx, -1));
 
             const tripsInp = document.createElement('input');
@@ -2251,7 +3235,6 @@
             plusBtn.type = 'button';
             plusBtn.className = 'step-btn';
             plusBtn.textContent = '+';
-            plusBtn.title = 'Увеличить';
             plusBtn.addEventListener('click', () => stepRepeatTrips(idx, 1));
 
             wrap.appendChild(minusBtn);
@@ -2265,7 +3248,6 @@
             delBtn.type = 'button';
             delBtn.className = 'danger';
             delBtn.textContent = '✕';
-            delBtn.title = 'Удалить строку';
             delBtn.addEventListener('click', () => removeRepeatRow(idx));
             tdDel.appendChild(delBtn);
 
@@ -2292,7 +3274,7 @@
         toast.classList.add('hidden');
         errBox.classList.add('hidden');
 
-        if (!date) return alert('Выберите дату смены');
+        if (!date) return alert(currentLang === 'uz' ? 'Smena sanasini tanlang' : 'Выберите дату смены');
 
         const errs = [];
         const candidates = [];
@@ -2309,13 +3291,13 @@
             const tOk = tNorm && Object.prototype.hasOwnProperty.call(driversMap, tNorm);
 
             if (!gOk) {
-                errs.push(`Строка ${idx + 1}: гаражный №${gNorm || '—'} не найден в базе самосвалов`);
+                errs.push(currentLang === 'uz' ? `Satr ${idx + 1}: garaj №${gNorm || '—'} samosvallar bazasida topilmadi` : `Строка ${idx + 1}: гаражный №${gNorm || '—'} не найден в базе самосвалов`);
             }
             if (!tOk) {
-                errs.push(`Строка ${idx + 1}: табельный №${tNorm || '—'} не найден в базе водителей`);
+                errs.push(currentLang === 'uz' ? `Satr ${idx + 1}: tabel №${tNorm || '—'} haydovchilar bazasida topilmadi` : `Строка ${idx + 1}: табельный №${tNorm || '—'} не найден в базе водителей`);
             }
             if (hasTrips && (isNaN(tripsVal) || tripsVal < 1 || tripsVal > 100)) {
-                errs.push(`Строка ${idx + 1}: укажите количество рейсов от 1 до 100`);
+                errs.push(currentLang === 'uz' ? `Satr ${idx + 1}: qatnovlar sonini 1 dan 100 gacha kiriting` : `Строка ${idx + 1}: укажите количество рейсов от 1 до 100`);
             }
 
             if (hasTrips && gOk && tOk && !isNaN(tripsVal) && tripsVal >= 1 && tripsVal <= 100) {
@@ -2324,14 +3306,14 @@
         });
 
         if (errs.length) {
-            errBox.textContent = '❌ Ошибка проверки по базе:\n' + errs.join('\n');
+            errBox.textContent = (currentLang === 'uz' ? '❌ Baza bo‘yicha tekshiruv xatosi:\n' : '❌ Ошибка проверки по базе:\n') + errs.join('\n');
             errBox.classList.remove('hidden');
             errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             return;
         }
 
         if (!candidates.length) {
-            errBox.textContent = '❌ Укажите количество рейсов хотя бы в одной строке.';
+            errBox.textContent = currentLang === 'uz' ? '❌ Kamida bitta satrda qatnovlar sonini kiriting.' : '❌ Укажите количество рейсов хотя бы в одной строке.';
             errBox.classList.remove('hidden');
             return;
         }
@@ -2348,7 +3330,7 @@
         }
 
         if (!savedList.length) {
-            toast.textContent = 'Повторные записи не добавлены.';
+            toast.textContent = currentLang === 'uz' ? 'Takroriy yozuvlar qo‘shilmadi.' : 'Повторные записи не добавлены.';
             toast.classList.remove('hidden');
             return;
         }
@@ -2380,35 +3362,45 @@
 
         saveData();
         renderRepeatTable();
-        toast.textContent = `✓ Добавлено записей: ${savedList.length} (${formatDateRu(date)}, ${shift})`;
+        toast.textContent = currentLang === 'uz'
+            ? `✓ Qo‘shilgan yozuvlar: ${savedList.length} (${formatDateRu(date)}, ${shift})`
+            : `✓ Добавлено записей: ${savedList.length} (${formatDateRu(date)}, ${shift})`;
         toast.classList.remove('hidden');
     }
 
-    /* ==================== СООБЩЕНИЯ ВОДИТЕЛЕЙ ==================== */
+    /* ==================== ЗАЯВКИ ВОДИТЕЛЕЙ (АКТИВНЫЕ + АРХИВ ПРИ УДАЛЕНИИ) ==================== */
+    function setMessagesFilter(mode) {
+        messagesFilterMode = mode === 'archive' ? 'archive' : 'active';
+        document.getElementById('msgFilterActiveBtn').classList.toggle('active', messagesFilterMode === 'active');
+        document.getElementById('msgFilterArchiveBtn').classList.toggle('active', messagesFilterMode === 'archive');
+        renderAdminMessages();
+    }
+
     function updateDriverMessageFormState() {
         const tEl = document.getElementById('msgTabelInput');
         const gEl = document.getElementById('msgGarageInput');
-        const txtEl = document.getElementById('msgTextInput');
+        const dEl = document.getElementById('msgDateInput');
+        const sEl = document.getElementById('msgShiftInput');
+        const mEl = document.getElementById('msgMissingTripsInput');
         const btn = document.getElementById('sendDriverMsgBtn');
         const hint = document.getElementById('msgRequirementHint');
-        if (!tEl || !gEl || !txtEl || !btn || !hint) return;
+        if (!tEl || !gEl || !dEl || !sEl || !mEl || !btn || !hint) return;
 
         const hasTabel = Boolean(normalizeCode(tEl.value.trim()));
         const hasGarage = Boolean(normalizeCode(gEl.value.trim()));
-        const hasText = Boolean(txtEl.value.trim());
+        const hasDate = Boolean(String(dEl.value || '').trim());
+        const hasShift = Boolean(String(sEl.value || '').trim());
+        const missingVal = parseInt(mEl.value, 10);
+        const hasMissing = !isNaN(missingVal) && missingVal >= 1 && missingVal <= 100;
 
-        btn.disabled = !(hasTabel && hasGarage && hasText);
+        btn.disabled = !(hasTabel && hasGarage && hasDate && hasShift && hasMissing);
 
-        if (hasTabel && hasGarage && hasText) {
+        if (hasTabel && hasGarage && hasDate && hasShift && hasMissing) {
             hint.className = 'sub-note';
-            hint.textContent = '✓ Все обязательные поля заполнены — можно отправить сообщение.';
+            hint.textContent = t('msgHintReady');
         } else {
-            const missing = [];
-            if (!hasTabel) missing.push('табельный номер');
-            if (!hasGarage) missing.push('гаражный номер');
-            if (!hasText) missing.push('текст сообщения');
             hint.className = 'sub-note-warn';
-            hint.textContent = `Укажите: ${missing.join(', ')}.`;
+            hint.textContent = t('msgHintNeedAll');
         }
     }
 
@@ -2416,7 +3408,10 @@
         e.preventDefault();
         const tEl = document.getElementById('msgTabelInput');
         const gEl = document.getElementById('msgGarageInput');
-        const txtEl = document.getElementById('msgTextInput');
+        const dEl = document.getElementById('msgDateInput');
+        const sEl = document.getElementById('msgShiftInput');
+        const mEl = document.getElementById('msgMissingTripsInput');
+        const tdEl = document.getElementById('msgTodayTripsInput');
         const okBox = document.getElementById('driverMsgSuccess');
         const errBox = document.getElementById('driverMsgError');
 
@@ -2425,19 +3420,37 @@
 
         enforceDigitsOnly(tEl);
         enforceDigitsOnly(gEl);
+        enforceDigitsOnly(mEl);
+        if (tdEl) enforceDigitsOnly(tdEl);
 
         const tabel = normalizeCode(tEl.value.trim());
         const garage = normalizeCode(gEl.value.trim());
-        const text = txtEl.value.trim();
+        const tripDate = String(dEl.value || '').trim();
+        const shift = sEl.value === 'Ночь' ? 'Ночь' : 'День';
+        const missingTrips = parseInt(mEl.value, 10);
+        const rawToday = tdEl ? String(tdEl.value || '').trim() : '';
+        const todayTrips = rawToday.length ? parseInt(rawToday, 10) : null;
 
         if (!tabel || !garage) {
-            errBox.textContent = 'Обязательно укажите и табельный номер, и гаражный номер самосвала.';
+            errBox.textContent = t('msgNeedTabelGarage');
             errBox.classList.remove('hidden');
             updateDriverMessageFormState();
             return;
         }
-        if (!text) {
-            errBox.textContent = 'Введите текст сообщения.';
+        if (!tripDate) {
+            errBox.textContent = t('msgNeedDate');
+            errBox.classList.remove('hidden');
+            updateDriverMessageFormState();
+            return;
+        }
+        if (!shift) {
+            errBox.textContent = t('msgNeedShift');
+            errBox.classList.remove('hidden');
+            updateDriverMessageFormState();
+            return;
+        }
+        if (isNaN(missingTrips) || missingTrips < 1 || missingTrips > 100) {
+            errBox.textContent = t('msgNeedMissingTrips');
             errBox.classList.remove('hidden');
             updateDriverMessageFormState();
             return;
@@ -2445,12 +3458,24 @@
 
         await pullFromCloud();
 
+        const dateRu = formatDateRu(tripDate);
+        const hasPhoto = Boolean(selectedPhotoDataUrl);
+        const cleanToday = (todayTrips !== null && !isNaN(todayTrips)) ? todayTrips : null;
+
         driverMessages.unshift({
             id: Date.now() + Math.floor(Math.random() * 10000),
             tabel,
             garage,
             driverName: tabel && driversMap[tabel] ? driversMap[tabel] : '',
-            text,
+            tripDate,
+            shift,
+            missingTrips,
+            todayTrips: cleanToday,
+            text: `Дата: ${dateRu}, смена: ${shift} — не хватает рейсов: ${missingTrips}${cleanToday !== null ? `, рейсов за этот день: ${cleanToday}` : ''}`,
+            photoData: hasPhoto ? selectedPhotoDataUrl : '',
+            photoName: hasPhoto ? selectedPhotoFileName : '',
+            archived: false,
+            note: '',
             createdAt: getNowFormatted()
         });
 
@@ -2459,16 +3484,79 @@
 
         tEl.value = '';
         gEl.value = '';
-        txtEl.value = '';
+        mEl.value = '';
+        if (tdEl) tdEl.value = '';
+        clearSelectedDriverPhoto();
         updateDriverMessageFormState();
-        okBox.textContent = '✓ Сообщение отправлено диспетчеру.';
+
+        const fn = I18N[currentLang]?.msgSentSuccess || I18N.ru.msgSentSuccess;
+        okBox.textContent = fn(dateRu, shift, missingTrips, cleanToday, hasPhoto);
         okBox.classList.remove('hidden');
     }
 
-    function deleteDriverMessage(id) {
+    function openMessageNoteModal(id) {
         if (!requireAdminAuth()) return;
-        if (!confirm('Удалить сообщение?')) return;
-        driverMessages = driverMessages.filter(m => m.id !== id);
+        const msg = driverMessages.find(m => m.id === id);
+        if (!msg) return;
+        const normT = normalizeCode(msg.tabel);
+        const normG = normalizeCode(msg.garage);
+        const name = msg.driverName || (normT && driversMap[normT]) || '';
+        const dateStr = msg.tripDate ? formatDateRu(msg.tripDate) : '—';
+        const shiftStr = msg.shift || 'День';
+        const missingStr = msg.missingTrips != null ? msg.missingTrips : '—';
+        const summaryFn = I18N[currentLang]?.msgCardSummary || I18N.ru.msgCardSummary;
+
+        document.getElementById('msgNoteTargetId').value = msg.id;
+        document.getElementById('msgNoteContextInfo').textContent =
+            `${normT ? `${t('tabelShort')}${normT}${name ? ` (${name})` : ''} • ` : ''}${normG ? `${t('garageShort')}${normG} • ` : ''}${summaryFn(dateStr, shiftStr, missingStr, msg.todayTrips)}`;
+        document.getElementById('msgNoteTextarea').value = msg.note || '';
+        document.getElementById('messageNoteModal').classList.remove('hidden');
+        setTimeout(() => document.getElementById('msgNoteTextarea').focus(), 50);
+    }
+
+    function closeMessageNoteModal() {
+        document.getElementById('messageNoteModal').classList.add('hidden');
+    }
+
+    function saveMessageNote(e) {
+        e.preventDefault();
+        if (!requireAdminAuth()) return;
+        const id = Number(document.getElementById('msgNoteTargetId').value);
+        const msg = driverMessages.find(m => m.id === id);
+        if (!msg) return;
+        msg.note = document.getElementById('msgNoteTextarea').value.trim();
+        saveData();
+        closeMessageNoteModal();
+        renderAdminMessages();
+    }
+
+    async function deleteDriverMessage(id) {
+        if (!requireAdminAuth()) return;
+        const msg = driverMessages.find(m => m.id === id);
+        if (!msg) return;
+
+        if (!msg.archived) {
+            const confirmed = await openDeleteConfirmModal(t('deleteMsgConfirmText'));
+            if (!confirmed) return;
+            msg.archived = true;
+            saveData();
+            updateMessagesTabBadge();
+            renderAdminMessages();
+        } else {
+            const confirmed = await openDeleteConfirmModal(t('deletePermanentConfirmText'));
+            if (!confirmed) return;
+            driverMessages = driverMessages.filter(m => m.id !== id);
+            saveData();
+            updateMessagesTabBadge();
+            renderAdminMessages();
+        }
+    }
+
+    function restoreMessageFromArchive(id) {
+        if (!requireAdminAuth()) return;
+        const msg = driverMessages.find(m => m.id === id);
+        if (!msg) return;
+        msg.archived = false;
         saveData();
         updateMessagesTabBadge();
         renderAdminMessages();
@@ -2477,32 +3565,73 @@
     function renderAdminMessages() {
         const listEl = document.getElementById('adminMessagesList');
         const countEl = document.getElementById('adminMessagesCount');
+        const archCountEl = document.getElementById('adminArchiveCount');
         if (!listEl || !countEl) return;
 
-        countEl.textContent = driverMessages.length;
+        const activeList = driverMessages.filter(m => !m.archived);
+        const archivedList = driverMessages.filter(m => Boolean(m.archived));
+        const visibleList = messagesFilterMode === 'archive' ? archivedList : activeList;
+
+        countEl.textContent = visibleList.length;
+        if (archCountEl) archCountEl.textContent = archivedList.length;
         updateMessagesTabBadge();
 
-        if (!driverMessages.length) {
-            listEl.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:15px;">Сообщений пока нет</div>';
+        if (!visibleList.length) {
+            listEl.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:15px;">${t('noMessagesText')}</div>`;
             return;
         }
 
-        listEl.innerHTML = driverMessages.map(m => {
+        const restoreLabel = I18N[currentLang]?.restoreFromArchiveBtn || I18N.ru.restoreFromArchiveBtn;
+        const delLabel = mArchived => mArchived ? t('deletePermanentBtn') : t('deleteBtn');
+
+        listEl.innerHTML = visibleList.map(m => {
             const normT = normalizeCode(m.tabel);
             const normG = normalizeCode(m.garage);
             const name = m.driverName || (normT && driversMap[normT]) || '';
             const who = [
-                normT ? `Табель №${escapeHtml(normT)}${name ? ` (${escapeHtml(name)})` : ''}` : '',
-                normG ? `Гар. №${escapeHtml(normG)}` : ''
+                normT ? `${t('tabelShort')}${escapeHtml(normT)}${name ? ` (${escapeHtml(name)})` : ''}` : '',
+                normG ? `${t('garageShort')}${escapeHtml(normG)}` : ''
             ].filter(Boolean).join(' • ');
+
+            const dateStr = m.tripDate ? formatDateRu(m.tripDate) : '—';
+            const shiftStr = m.shift || 'День';
+            const missingStr = m.missingTrips != null ? m.missingTrips : '—';
+            const summaryFn = I18N[currentLang]?.msgCardSummary || I18N.ru.msgCardSummary;
+            const noteHtml = m.note
+                ? `<div class="dispatcher-note-box"><strong>${escapeHtml(t('myNotePrefix'))}</strong>${escapeHtml(m.note)}</div>`
+                : '';
+
+            const archiveBadgeHtml = m.archived
+                ? `<span class="archive-pill">${escapeHtml(t('archiveBadge'))}</span>`
+                : '';
+
+            const photoHtml = m.photoData
+                ? `<div style="margin-top:8px;">
+                        <img class="msg-attached-photo" src="${m.photoData}" alt="Photo" onclick="openPhotoViewerModal(this.src, '${escapeHtml(who + (m.photoName ? ' • ' + m.photoName : ''))}')">
+                   </div>`
+                : '';
+
+            const restoreBtnHtml = m.archived
+                ? `<button class="history-btn" onclick="restoreMessageFromArchive(${m.id})">${escapeHtml(restoreLabel)}</button>`
+                : '';
 
             return `
                 <div class="audit-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
                     <div style="flex:1;">
-                        <div style="margin-bottom:4px;"><strong>${who || 'Водитель'}</strong> <span style="color:var(--text-muted);font-size:0.8rem;">— ${escapeHtml(m.createdAt || '')}</span></div>
-                        <div style="white-space:pre-line;color:var(--text);">${escapeHtml(m.text)}</div>
+                        <div style="margin-bottom:4px;">
+                            <strong>${who || t('driverLabel')}</strong>
+                            ${archiveBadgeHtml}
+                            <span style="color:var(--text-muted);font-size:0.8rem;">— ${escapeHtml(m.createdAt || '')}</span>
+                        </div>
+                        <div style="color:var(--text);font-weight:600;">${escapeHtml(summaryFn(dateStr, shiftStr, missingStr, m.todayTrips))}</div>
+                        ${photoHtml}
+                        ${noteHtml}
                     </div>
-                    <button class="danger" onclick="deleteDriverMessage(${m.id})">Удалить</button>
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                        ${restoreBtnHtml}
+                        <button class="edit-btn" onclick="openMessageNoteModal(${m.id})">${t('noteBtn')}</button>
+                        <button class="danger" onclick="deleteDriverMessage(${m.id})">${escapeHtml(delLabel(Boolean(m.archived)))}</button>
+                    </div>
                 </div>
             `;
         }).join('');
@@ -2527,7 +3656,9 @@
 
         if (Object.prototype.hasOwnProperty.call(driversMap, tabel)) {
             const errBox = document.getElementById('driversBaseAlert');
-            errBox.textContent = `❌ Ошибка: табельный №${tabel} уже внесён в базу (${driversMap[tabel]}). Повторное добавление запрещено — номер можно только изменить или удалить.`;
+            errBox.textContent = currentLang === 'uz'
+                ? `❌ Xato: tabel №${tabel} bazada mavjud (${driversMap[tabel]}). Takroriy qo‘shish taqiqlangan.`
+                : `❌ Ошибка: табельный №${tabel} уже внесён в базу (${driversMap[tabel]}). Повторное добавление запрещено — номер можно только изменить или удалить.`;
             errBox.classList.remove('hidden');
             return;
         }
@@ -2570,7 +3701,9 @@
         if (!newTabel || !newName) return;
         if (newTabel !== oldTabel && Object.prototype.hasOwnProperty.call(driversMap, newTabel)) {
             const errBox = document.getElementById('editDriverError');
-            errBox.textContent = `❌ Ошибка: табельный №${newTabel} уже занят (${driversMap[newTabel]}).`;
+            errBox.textContent = currentLang === 'uz'
+                ? `❌ Xato: tabel №${newTabel} band (${driversMap[newTabel]}).`
+                : `❌ Ошибка: табельный №${newTabel} уже занят (${driversMap[newTabel]}).`;
             errBox.classList.remove('hidden');
             return;
         }
@@ -2603,10 +3736,12 @@
         renderAdminTable();
     }
 
-    function deleteDriverFromBase(tabel) {
+    async function deleteDriverFromBase(tabel) {
         if (!requireAdminAuth()) return;
         const normT = normalizeCode(tabel);
-        if (!confirm(`Удалить водителя №${normT}?`)) return;
+        const confirmFn = I18N[currentLang]?.deleteDriverConfirmText || I18N.ru.deleteDriverConfirmText;
+        const confirmed = await openDeleteConfirmModal(confirmFn(normT));
+        if (!confirmed) return;
         delete driversMap[normT];
         saveData();
         renderDriversBaseTable();
@@ -2629,7 +3764,7 @@
             .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
 
         if (!entries.length) {
-            tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text-muted);text-align:center;">Водители не найдены</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="3" style="color:var(--text-muted);text-align:center;">${currentLang === 'uz' ? 'Haydovchilar topilmadi' : 'Водители не найдены'}</td></tr>`;
             return;
         }
         entries.forEach(([tabel, name]) => {
@@ -2638,8 +3773,8 @@
                 <td><strong>№${escapeHtml(tabel)}</strong></td>
                 <td>${escapeHtml(name)}</td>
                 <td style="text-align:right;">
-                    <button class="edit-btn" onclick="openEditDriverModal('${escapeHtml(tabel)}')">Изменить</button>
-                    <button class="danger" onclick="deleteDriverFromBase('${escapeHtml(tabel)}')">Удалить</button>
+                    <button class="edit-btn" onclick="openEditDriverModal('${escapeHtml(tabel)}')">${t('editBtn')}</button>
+                    <button class="danger" onclick="deleteDriverFromBase('${escapeHtml(tabel)}')">${t('deleteBtn')}</button>
                 </td>
             `;
             tbody.appendChild(tr);
@@ -2665,7 +3800,9 @@
 
         if (Object.prototype.hasOwnProperty.call(garagesMap, garage)) {
             const errBox = document.getElementById('garagesBaseAlert');
-            errBox.textContent = `❌ Ошибка: самосвал с гаражным №${garage} уже есть в базе. Повторно добавлять нельзя.`;
+            errBox.textContent = currentLang === 'uz'
+                ? `❌ Xato: garaj №${garage} samosvali bazada mavjud.`
+                : `❌ Ошибка: самосвал с гаражным №${garage} уже есть в базе. Повторно добавлять нельзя.`;
             errBox.classList.remove('hidden');
             return;
         }
@@ -2709,7 +3846,9 @@
         if (!newG) return;
         if (newG !== oldG && Object.prototype.hasOwnProperty.call(garagesMap, newG)) {
             const errBox = document.getElementById('editGarageError');
-            errBox.textContent = `❌ Ошибка: самосвал с гаражным №${newG} уже есть в базе.`;
+            errBox.textContent = currentLang === 'uz'
+                ? `❌ Xato: garaj №${newG} samosvali bazada mavjud.`
+                : `❌ Ошибка: самосвал с гаражным №${newG} уже есть в базе.`;
             errBox.classList.remove('hidden');
             return;
         }
@@ -2758,10 +3897,12 @@
         renderQueueEntryTable();
     }
 
-    function deleteGarageFromBase(garage) {
+    async function deleteGarageFromBase(garage) {
         if (!requireAdminAuth()) return;
         const key = normalizeCode(garage);
-        if (!confirm(`Удалить самосвал №${key}?`)) return;
+        const confirmFn = I18N[currentLang]?.deleteGarageConfirmText || I18N.ru.deleteGarageConfirmText;
+        const confirmed = await openDeleteConfirmModal(confirmFn(key));
+        if (!confirmed) return;
         delete garagesMap[key];
         garagesOrder = garagesOrder.filter(g => g !== key);
         saveData();
@@ -2788,7 +3929,7 @@
             });
 
         if (!rows.length) {
-            tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">Самосвалы не найдены</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">${currentLang === 'uz' ? 'Samosvallar topilmadi' : 'Самосвалы не найдены'}</td></tr>`;
             return;
         }
         rows.forEach(({ g, displayNum, note }) => {
@@ -2798,10 +3939,10 @@
                 <td><span class="garage-tag">№${escapeHtml(g)}</span></td>
                 <td>${escapeHtml(note || '—')}</td>
                 <td style="text-align:right;">
-                    <button class="edit-btn" onclick="openEditGarageModal('${escapeHtml(g)}')">Изменить</button>
+                    <button class="edit-btn" onclick="openEditGarageModal('${escapeHtml(g)}')">${t('editBtn')}</button>
                     <button class="order-btn" onclick="moveGarageInOrder('${escapeHtml(g)}', -1)">↑</button>
                     <button class="order-btn" onclick="moveGarageInOrder('${escapeHtml(g)}', 1)">↓</button>
-                    <button class="danger" onclick="deleteGarageFromBase('${escapeHtml(g)}')">Удалить</button>
+                    <button class="danger" onclick="deleteGarageFromBase('${escapeHtml(g)}')">${t('deleteBtn')}</button>
                 </td>
             `;
             tbody.appendChild(tr);
@@ -2818,7 +3959,7 @@
 
         tbody.innerHTML = '';
         if (!garagesOrder.length) {
-            tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">Добавьте самосвалы во вкладке «Самосвалы»</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">${currentLang === 'uz' ? '«Samosvallar» bo‘limida samosval qo‘shing' : 'Добавьте самосвалы во вкладке «Самосвалы»'}</td></tr>`;
             document.getElementById('queueActiveRowBanner').classList.add('hidden');
             updateQueueStats();
             return;
@@ -2835,21 +3976,22 @@
 
             let driverSub = '';
             if (hasT && !driverFound) {
-                driverSub = '<div class="sub-note-err">✕ Нет в базе</div>';
+                driverSub = `<div class="sub-note-err">${currentLang === 'uz' ? '✕ Bazada yo‘q' : '✕ Нет в базе'}</div>`;
             } else if (availWarn) {
                 driverSub = `<div class="sub-note-warn">${escapeHtml(availWarn)}</div>`;
             } else if (driverFound) {
-                driverSub = '<div class="sub-note">✓ Из базы</div>';
+                driverSub = `<div class="sub-note">${currentLang === 'uz' ? '✓ Bazadan' : '✓ Из базы'}</div>`;
             }
 
             const tr = document.createElement('tr');
+            tr.id = `qTr_${idx}`;
             tr.onclick = () => setActiveQueueRow(idx);
             tr.innerHTML = `
                 <td><span class="queue-pos-badge">${idx + 1}</span></td>
                 <td><span class="garage-tag">№${escapeHtml(g)}</span>${note}</td>
                 <td>
                     <input type="text" inputmode="numeric" id="qTabel_${idx}" class="compact-input ${hasT && !driverFound ? 'input-invalid' : ''}"
-                           value="${escapeHtml(d.tabel)}" placeholder="Табель"
+                           value="${escapeHtml(d.tabel)}" placeholder="${currentLang === 'uz' ? 'Tabel' : 'Табель'}"
                            onfocus="setActiveQueueRow(${idx})"
                            oninput="enforceDigitsOnly(this); onQueueDraftChange('${escapeHtml(g)}', 'tabel', this.value, ${idx})"
                            onkeydown="if(event.key==='Enter'){event.preventDefault(); document.getElementById('qTrips_${idx}')?.focus();}">
@@ -2923,11 +4065,11 @@
         if (subEl) {
             const availWarn = driverFound ? getDriverAvailabilityWarning(normT, dateStr, shift) : '';
             if (hasT && !driverFound) {
-                subEl.innerHTML = '<div class="sub-note-err">✕ Нет в базе</div>';
+                subEl.innerHTML = `<div class="sub-note-err">${currentLang === 'uz' ? '✕ Bazada yo‘q' : '✕ Нет в базе'}</div>`;
             } else if (availWarn) {
                 subEl.innerHTML = `<div class="sub-note-warn">${escapeHtml(availWarn)}</div>`;
             } else if (driverFound) {
-                subEl.innerHTML = '<div class="sub-note">✓ Из базы</div>';
+                subEl.innerHTML = `<div class="sub-note">${currentLang === 'uz' ? '✓ Bazadan' : '✓ Из базы'}</div>`;
             } else {
                 subEl.innerHTML = '';
             }
@@ -2964,7 +4106,7 @@
         toast.classList.add('hidden');
         errBox.classList.add('hidden');
 
-        if (!date) return alert('Выберите дату');
+        if (!date) return alert(currentLang === 'uz' ? 'Sanani tanlang' : 'Выберите дату');
         const candidateRows = [];
         const errs = [];
 
@@ -2974,9 +4116,9 @@
             const hasTrips = String(d.trips || '').trim().length > 0;
             const trips = parseInt(d.trips, 10);
             if (!t && !hasTrips) return;
-            if (!Object.prototype.hasOwnProperty.call(garagesMap, g)) return errs.push(`Гар. №${g}: самосвал не найден в базе самосвалов`);
-            if (!t || !Object.prototype.hasOwnProperty.call(driversMap, t)) return errs.push(`Гар. №${g}: табель №${t || '—'} не найден в базе водителей`);
-            if (isNaN(trips) || trips < 1 || trips > 100) return errs.push(`Гар. №${g}: укажите рейсы (1–100)`);
+            if (!Object.prototype.hasOwnProperty.call(garagesMap, g)) return errs.push(currentLang === 'uz' ? `Gar. №${g}: samosval bazada topilmadi` : `Гар. №${g}: самосвал не найден в базе самосвалов`);
+            if (!t || !Object.prototype.hasOwnProperty.call(driversMap, t)) return errs.push(currentLang === 'uz' ? `Gar. №${g}: tabel №${t || '—'} haydovchilar bazasida topilmadi` : `Гар. №${g}: табель №${t || '—'} не найден в базе водителей`);
+            if (isNaN(trips) || trips < 1 || trips > 100) return errs.push(currentLang === 'uz' ? `Gar. №${g}: qatnovni kiriting (1–100)` : `Гар. №${g}: укажите рейсы (1–100)`);
             candidateRows.push({ garage: g, tabel: t, trips });
         });
 
@@ -2985,7 +4127,7 @@
             errBox.classList.remove('hidden');
             return;
         }
-        if (!candidateRows.length) return alert('Заполните хотя бы одну строку');
+        if (!candidateRows.length) return alert(currentLang === 'uz' ? 'Kamida bitta satrni to‘ldiring' : 'Заполните хотя бы одну строку');
 
         const rows = [];
         for (const r of candidateRows) {
@@ -2999,7 +4141,7 @@
         }
 
         if (!rows.length) {
-            toast.textContent = 'Повторные записи не добавлены.';
+            toast.textContent = currentLang === 'uz' ? 'Takroriy yozuvlar qo‘shilmadi.' : 'Повторные записи не добавлены.';
             toast.classList.remove('hidden');
             return;
         }
@@ -3025,7 +4167,7 @@
         saveData();
         populateQueueFromDateShift(date, shift, false);
         renderQueueEntryTable();
-        toast.textContent = `✓ Сохранено записей: ${rows.length}`;
+        toast.textContent = currentLang === 'uz' ? `✓ Saqlangan yozuvlar: ${rows.length}` : `✓ Сохранено записей: ${rows.length}`;
         toast.classList.remove('hidden');
     }
 
@@ -3041,15 +4183,15 @@
             const warn = getDriverAvailabilityWarning(t, dateStr, shift);
             if (warn) {
                 st.className = 'hint-warn';
-                st.textContent = `✓ Найден в базе • ${warn}`;
+                st.textContent = `${currentLang === 'uz' ? '✓ Bazadan topildi' : '✓ Найден в базе'} • ${warn}`;
             } else {
                 st.className = 'hint';
-                st.textContent = '✓ Найден в базе';
+                st.textContent = currentLang === 'uz' ? '✓ Bazadan topildi' : '✓ Найден в базе';
             }
         } else {
             nameEl.value = '';
             st.className = 'hint-error';
-            st.textContent = '✕ Нет в базе водителей';
+            st.textContent = currentLang === 'uz' ? '✕ Haydovchilar bazasida yo‘q' : '✕ Нет в базе водителей';
         }
     }
 
@@ -3059,10 +4201,12 @@
         if (!g) { st.textContent = ''; return; }
         if (Object.prototype.hasOwnProperty.call(garagesMap, g)) {
             st.className = 'hint';
-            st.textContent = garagesMap[g] ? `✓ Самосвал найден (${garagesMap[g]})` : '✓ Самосвал найден в базе';
+            st.textContent = garagesMap[g]
+                ? (currentLang === 'uz' ? `✓ Samosval topildi (${garagesMap[g]})` : `✓ Самосвал найден (${garagesMap[g]})`)
+                : (currentLang === 'uz' ? '✓ Samosval bazadan topildi' : '✓ Самосвал найден в базе');
         } else {
             st.className = 'hint-error';
-            st.textContent = '✕ Нет в базе самосвалов';
+            st.textContent = currentLang === 'uz' ? '✕ Samosvallar bazasida yo‘q' : '✕ Нет в базе самосвалов';
         }
     }
 
@@ -3086,8 +4230,8 @@
         const trips = parseInt(document.getElementById('adminTrips').value, 10);
 
         const errs = [];
-        if (!driversMap[tabel]) errs.push(`Табельный №${tabel || '—'} не найден в базе водителей`);
-        if (!Object.prototype.hasOwnProperty.call(garagesMap, garage)) errs.push(`Гаражный №${garage || '—'} не найден в базе самосвалов`);
+        if (!driversMap[tabel]) errs.push(currentLang === 'uz' ? `Tabel №${tabel || '—'} haydovchilar bazasida topilmadi` : `Табельный №${tabel || '—'} не найден в базе водителей`);
+        if (!Object.prototype.hasOwnProperty.call(garagesMap, garage)) errs.push(currentLang === 'uz' ? `Garaj №${garage || '—'} samosvallar bazasida topilmadi` : `Гаражный №${garage || '—'} не найден в базе самосвалов`);
         if (errs.length) {
             errBox.textContent = '❌ ' + errs.join('\n');
             errBox.classList.remove('hidden');
@@ -3124,7 +4268,9 @@
         document.getElementById('autoFillStatus').textContent = '';
         document.getElementById('garageFillStatus').textContent = '';
 
-        toast.textContent = `✓ Запись добавлена (${formatDateRu(date)}, ${shift}, рейсов: ${trips})`;
+        toast.textContent = currentLang === 'uz'
+            ? `✓ Yozuv qo‘shildi (${formatDateRu(date)}, ${shift}, qatnov: ${trips})`
+            : `✓ Запись добавлена (${formatDateRu(date)}, ${shift}, рейсов: ${trips})`;
         toast.classList.remove('hidden');
     }
 
@@ -3153,6 +4299,30 @@
             return `${cleanReason} (${changeText})`;
         }
         return `Уточнение диспетчера: ${changeText}`;
+    }
+
+    function extractTripsChangeInfo(record) {
+        if (record && record.tripsChange && Number(record.tripsChange.from) !== Number(record.tripsChange.to)) {
+            return {
+                from: Number(record.tripsChange.from),
+                to: Number(record.tripsChange.to),
+                updatedAt: record.tripsChange.updatedAt || record.updatedAt || ''
+            };
+        }
+        if (record && Array.isArray(record.history)) {
+            for (const h of record.history) {
+                const s = String(h?.summary || '');
+                const m = s.match(/рейсы:\s*(\d+)\s*→\s*(\d+)/i);
+                if (m && Number(m[1]) !== Number(m[2])) {
+                    return {
+                        from: Number(m[1]),
+                        to: Number(m[2]),
+                        updatedAt: h.at || record.updatedAt || ''
+                    };
+                }
+            }
+        }
+        return null;
     }
 
     function promptEditTripModal(id) {
@@ -3184,7 +4354,7 @@
         const prevGarage = normalizeCode(item.garage);
         const prevDate = item.date;
         const prevShift = item.shift;
-        const prevTrips = item.trips;
+        const prevTrips = Number(item.trips);
 
         const newTabel = normalizeCode(document.getElementById('editTripTabel').value.trim());
         const newGarage = normalizeCode(document.getElementById('editTripGarage').value.trim());
@@ -3193,8 +4363,8 @@
         const newTrips = parseInt(document.getElementById('editTripTrips').value, 10);
         const customReason = document.getElementById('editTripReason').value.trim();
 
-        if (!driversMap[newTabel]) return alert('Табельный номер не найден в базе водителей');
-        if (!Object.prototype.hasOwnProperty.call(garagesMap, newGarage)) return alert('Гаражный номер не найден в базе самосвалов');
+        if (!driversMap[newTabel]) return alert(currentLang === 'uz' ? 'Tabel raqami haydovchilar bazasida topilmadi' : 'Табельный номер не найден в базе водителей');
+        if (!Object.prototype.hasOwnProperty.call(garagesMap, newGarage)) return alert(currentLang === 'uz' ? 'Garaj raqami samosvallar bazasida topilmadi' : 'Гаражный номер не найден в базе самосвалов');
 
         const dupGarageOther = findExistingShiftGarageRecord(newGarage, newDate, newShift, item.id);
         const dupTabelOther = findExistingShiftTabelRecord(newTabel, newDate, newShift, item.id);
@@ -3210,6 +4380,14 @@
         );
 
         const now = getNowFormatted();
+        if (prevTrips !== newTrips) {
+            item.tripsChange = {
+                from: prevTrips,
+                to: newTrips,
+                updatedAt: now
+            };
+        }
+
         item.tabel = newTabel;
         item.garage = newGarage;
         item.date = newDate;
@@ -3259,13 +4437,15 @@
 
         const titleEl = document.getElementById('historyModalTitle');
         if (titleEl) {
-            titleEl.textContent = `История (${formatDateRu(item.date)}, гар. №${normalizeCode(item.garage) || '—'})`;
+            titleEl.textContent = currentLang === 'uz'
+                ? `Tarix (${formatDateRu(item.date)}, gar. №${normalizeCode(item.garage) || '—'})`
+                : `История (${formatDateRu(item.date)}, гар. №${normalizeCode(item.garage) || '—'})`;
         }
 
         document.getElementById('historyModalContent').innerHTML = hist.map(h => `
             <div class="audit-item">
                 <div><strong>${escapeHtml(h.action)}</strong> — ${escapeHtml(h.at)}</div>
-                <div>Кем: <strong>${escapeHtml(h.user)}</strong></div>
+                <div>${currentLang === 'uz' ? 'Kim' : 'Кем'}: <strong>${escapeHtml(h.user)}</strong></div>
                 <div style="color:var(--text);margin-top:4px;">${escapeHtml(h.summary)}</div>
             </div>
         `).join('');
@@ -3276,9 +4456,10 @@
         document.getElementById('historyModal').classList.add('hidden');
     }
 
-    function deleteTrip(id) {
+    async function deleteTrip(id) {
         if (!requireAdminAuth()) return;
-        if (!confirm('Удалить запись?')) return;
+        const confirmed = await openDeleteConfirmModal(t('deleteTripConfirmText'));
+        if (!confirmed) return;
         tripsLog = tripsLog.filter(r => r.id !== id);
         saveData();
         renderAdminTable();
@@ -3305,7 +4486,7 @@
         tbody.innerHTML = '';
         let sum = 0;
         if (!list.length) {
-            tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">Записей нет</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="4" style="color:var(--text-muted);text-align:center;">${currentLang === 'uz' ? 'Yozuvlar yo‘q' : 'Записей нет'}</td></tr>`;
         } else {
             list.forEach(item => {
                 sum += Number(item.trips) || 0;
@@ -3317,11 +4498,11 @@
                 tr.innerHTML = `
                     <td>${formatDateRu(item.date)}<br><span class="${item.shift === 'День' ? 'shift-day' : 'shift-night'}">${escapeHtml(item.shift)}</span></td>
                     <td><span class="garage-tag">№${escapeHtml(item.garage || '—')}</span><div>№${escapeHtml(normItemT)} — ${escapeHtml(driversMap[normItemT] || '—')}</div></td>
-                    <td><strong>${item.trips}</strong>${item.isEdited ? '<div><span class="edited-badge">Изменено</span></div>' : ''}${reasonHtml}</td>
+                    <td><strong>${item.trips}</strong>${reasonHtml}</td>
                     <td style="text-align:right;">
-                        <button class="edit-btn" onclick="promptEditTripModal(${item.id})">Изменить</button>
-                        <button class="history-btn" onclick="openHistoryModal(${item.id})">История</button>
-                        <button class="danger" onclick="deleteTrip(${item.id})">Удалить</button>
+                        <button class="edit-btn" onclick="promptEditTripModal(${item.id})">${t('editBtn')}</button>
+                        <button class="history-btn" onclick="openHistoryModal(${item.id})">${t('historyBtn')}</button>
+                        <button class="danger" onclick="deleteTrip(${item.id})">${t('deleteBtn')}</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -3360,7 +4541,7 @@
         const garage = gEl.value.trim();
         if (!tabel && !garage) {
             const alertBox = document.getElementById('driverSearchAlert');
-            alertBox.textContent = 'Введите табельный номер или гаражный номер самосвала.';
+            alertBox.textContent = t('searchNeedInput');
             alertBox.classList.remove('hidden');
             return;
         }
@@ -3369,11 +4550,14 @@
         const normT = normalizeCode(tabel);
         const driverName = driversMap[normT] || '';
         const parts = [];
-        if (tabel) parts.push(driverName ? `${driverName} (Таб. №${normT})` : `Таб. №${normT}`);
-        if (garage) parts.push(`Гар. №${normalizeCode(garage)}`);
+        if (tabel) parts.push(driverName ? `${driverName} (${t('tabelShort')}${normT})` : `${t('tabelShort')}${normT}`);
+        if (garage) parts.push(`${t('garageShort')}${normalizeCode(garage)}`);
 
         document.getElementById('foundDriverSummary').textContent = parts.join(' • ');
-        document.getElementById('foundSearchParams').textContent = [tabel ? `Табель: ${normT}` : '', garage ? `Гараж: ${normalizeCode(garage)}` : ''].filter(Boolean).join(' • ');
+        document.getElementById('foundSearchParams').textContent = [
+            tabel ? `${t('tabelShort')}: ${normT}` : '',
+            garage ? `${t('garageShort')}: ${normalizeCode(garage)}` : ''
+        ].filter(Boolean).join(' • ');
         document.getElementById('driverResultsSection').classList.remove('hidden');
         renderDriverTable();
     }
@@ -3407,25 +4591,28 @@
         let totalTrips = 0;
 
         if (!rows.length) {
-            tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">Рейсов не найдено</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="5" style="color:var(--text-muted);text-align:center;">${t('noTripsFound')}</td></tr>`;
         } else {
+            const changeFn = I18N[currentLang]?.tripsChangedLine || I18N.ru.tripsChangedLine;
+
             rows.forEach(r => {
-                totalTrips += Number(r.trips) || 0;
+                const factTrips = Number(r.trips) || 0;
+                totalTrips += factTrips;
+
                 const itemT = normalizeCode(r.tabel);
-                const latestEdit = r.isEdited
-                    ? (r.lastChangeReason || (Array.isArray(r.history) && r.history.find(h => h.action === 'Изменено')?.summary) || 'Данные записи обновлены диспетчером')
-                    : '';
-                const editBlockHtml = r.isEdited
-                    ? `<div><span class="edited-badge">Изменено</span></div><div class="change-reason-box">${escapeHtml(latestEdit)}${r.updatedAt ? `<div class="sub-note" style="margin-top:2px;">${escapeHtml(r.updatedAt)}</div>` : ''}</div><div style="margin-top:5px;"><button type="button" class="history-btn" onclick="openHistoryModal(${r.id})">История</button></div>`
+                const tc = extractTripsChangeInfo(r);
+                const tripsChangeHtml = (tc && tc.from !== tc.to)
+                    ? `<div class="change-reason-box">${escapeHtml(changeFn(tc.from, tc.to, tc.updatedAt))}</div>`
                     : '';
 
+                const shiftLabel = r.shift === 'День' ? t('shiftDayText') : t('shiftNightText');
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${formatDateRu(r.date)}</td>
-                    <td class="${r.shift === 'День' ? 'shift-day' : 'shift-night'}">${r.shift === 'День' ? '☀️ День' : '🌙 Ночь'}</td>
+                    <td class="${r.shift === 'День' ? 'shift-day' : 'shift-night'}">${shiftLabel}</td>
                     <td><span class="garage-tag">№${escapeHtml(normalizeCode(r.garage) || '—')}</span></td>
-                    <td>${escapeHtml(driversMap[itemT] || 'Водитель')} <span style="color:var(--text-muted);">(№${escapeHtml(itemT)})</span></td>
-                    <td><strong>${r.trips}</strong>${editBlockHtml}</td>
+                    <td>${escapeHtml(driversMap[itemT] || t('driverLabel'))} <span style="color:var(--text-muted);">(№${escapeHtml(itemT)})</span></td>
+                    <td><strong>${factTrips}</strong>${tripsChangeHtml}</td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -3443,7 +4630,10 @@
             if (!document.getElementById('editDriverModal').classList.contains('hidden')) closeEditDriverModal();
             if (!document.getElementById('historyModal').classList.contains('hidden')) closeHistoryModal();
             if (!document.getElementById('noticeModal').classList.contains('hidden')) closeNoticeModal();
+            if (!document.getElementById('messageNoteModal').classList.contains('hidden')) closeMessageNoteModal();
+            if (!document.getElementById('photoViewerModal').classList.contains('hidden')) closePhotoViewerModal();
             if (!document.getElementById('duplicateConfirmModal').classList.contains('hidden')) resolveDuplicateConfirm(false);
+            if (!document.getElementById('deleteConfirmModal').classList.contains('hidden')) resolveDeleteConfirm(false);
         }
 
         if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && isAdminLoggedIn && !document.getElementById('adminView').classList.contains('hidden')) {
@@ -3465,12 +4655,17 @@
         }
     });
 
+    window.setLanguage = setLanguage;
     window.handleLogoSecretClick = handleLogoSecretClick;
     window.handleNoticeSecretClick = handleNoticeSecretClick;
     window.openNoticeModal = openNoticeModal;
     window.closeNoticeModal = closeNoticeModal;
     window.clearDispatcherNotice = clearDispatcherNotice;
     window.saveDispatcherNotice = saveDispatcherNotice;
+    window.handleDriverPhotoSelection = handleDriverPhotoSelection;
+    window.clearSelectedDriverPhoto = clearSelectedDriverPhoto;
+    window.openPhotoViewerModal = openPhotoViewerModal;
+    window.closePhotoViewerModal = closePhotoViewerModal;
     window.goToHomePage = goToHomePage;
     window.logoutAdmin = logoutAdmin;
     window.openAuthModal = openAuthModal;
@@ -3486,9 +4681,15 @@
     window.onRepeatFieldChange = onRepeatFieldChange;
     window.stepRepeatTrips = stepRepeatTrips;
     window.saveRepeatTrips = saveRepeatTrips;
+    window.setMessagesFilter = setMessagesFilter;
     window.updateDriverMessageFormState = updateDriverMessageFormState;
     window.sendDriverMessage = sendDriverMessage;
+    window.openMessageNoteModal = openMessageNoteModal;
+    window.closeMessageNoteModal = closeMessageNoteModal;
+    window.saveMessageNote = saveMessageNote;
+    window.restoreMessageFromArchive = restoreMessageFromArchive;
     window.deleteDriverMessage = deleteDriverMessage;
+    window.resolveDeleteConfirm = resolveDeleteConfirm;
     window.registerDriverInBase = registerDriverInBase;
     window.openEditDriverModal = openEditDriverModal;
     window.closeEditDriverModal = closeEditDriverModal;
@@ -3534,6 +4735,7 @@
     updateMessagesTabBadge();
     restoreSavedSession();
     goToHomePage();
+    setLanguage(currentLang);
     pullFromCloud();
 
     const params = new URLSearchParams(window.location.search);
