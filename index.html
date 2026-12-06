@@ -224,7 +224,7 @@
 
         textarea {
             resize: vertical;
-            min-height: 92px;
+            min-height: 84px;
         }
 
         input:not([readonly]):focus, select:focus, textarea:focus {
@@ -658,6 +658,17 @@
             white-space: pre-line;
         }
 
+        .driver-note-box {
+            margin-top: 7px;
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: rgba(59, 130, 246, 0.11);
+            border-left: 3px solid var(--info);
+            font-size: 0.82rem;
+            color: #bfdbfe;
+            white-space: pre-line;
+        }
+
         .photo-preview-box {
             margin-top: 10px;
             padding: 10px;
@@ -912,7 +923,7 @@
         <div class="card">
             <h2 id="driverMsgTitle">Сообщить диспетчеру о нехватке рейсов</h2>
             <p id="driverMsgDesc" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-                Укажите <strong>табельный номер</strong>, <strong>гаражный номер самосвала</strong>, <strong>дату</strong>, <strong>смену</strong> и <strong>сколько рейсов не хватает</strong>. При необходимости добавьте <strong>сколько рейсов за этот день</strong> и фото.
+                Укажите <strong>табельный номер</strong>, <strong>гаражный номер самосвала</strong>, <strong>дату</strong>, <strong>смену</strong> и <strong>сколько рейсов не хватает</strong>. При необходимости добавьте <strong>сколько рейсов за этот день</strong>, примечание и фото.
             </p>
             <div id="driverMsgSuccess" class="save-toast hidden"></div>
             <div id="driverMsgError" class="error-alert hidden"></div>
@@ -921,22 +932,22 @@
                     <div class="form-group">
                         <label id="msgTabelLabel">Табельный номер *</label>
                         <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgTabelInput" required placeholder="Например: 1045"
-                               oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
+                               oninput="enforceDigitsOnly(this); hideDriverMsgError(); updateDriverMessageFormState();">
                     </div>
                     <div class="form-group">
                         <label id="msgGarageLabel">Гаражный номер самосвала *</label>
                         <input type="text" inputmode="numeric" pattern="[0-9]*" id="msgGarageInput" required placeholder="Например: 052"
-                               oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
+                               oninput="enforceDigitsOnly(this); hideDriverMsgError(); updateDriverMessageFormState();">
                     </div>
                 </div>
                 <div class="row">
                     <div class="form-group">
                         <label id="msgDateLabel">Дата *</label>
-                        <input type="date" id="msgDateInput" required onchange="updateDriverMessageFormState();">
+                        <input type="date" id="msgDateInput" required onchange="hideDriverMsgError(); updateDriverMessageFormState();">
                     </div>
                     <div class="form-group">
                         <label id="msgShiftLabel">Смена *</label>
-                        <select id="msgShiftInput" required onchange="updateDriverMessageFormState();">
+                        <select id="msgShiftInput" required onchange="hideDriverMsgError(); updateDriverMessageFormState();">
                             <option value="День" id="msgShiftOptionDay">☀️ День</option>
                             <option value="Ночь" id="msgShiftOptionNight">🌙 Ночь</option>
                         </select>
@@ -946,12 +957,12 @@
                     <div class="form-group">
                         <label id="msgMissingTripsLabel">Сколько рейсов не хватает *</label>
                         <input type="number" min="1" max="100" id="msgMissingTripsInput" required placeholder="Например: 2"
-                               oninput="enforceDigitsOnly(this); updateDriverMessageFormState();">
+                               oninput="enforceDigitsOnly(this); hideDriverMsgError(); updateDriverMessageFormState();">
                     </div>
                     <div class="form-group">
                         <label id="msgTodayTripsLabel">Сколько рейсов за этот день</label>
                         <input type="number" min="0" max="100" id="msgTodayTripsInput" placeholder="Например: 10"
-                               oninput="enforceDigitsOnly(this);">
+                               oninput="enforceDigitsOnly(this); hideDriverMsgError();">
                     </div>
                 </div>
                 <div class="form-group">
@@ -965,6 +976,11 @@
                         <div id="msgPhotoMetaInfo" style="font-size:0.84rem; font-weight:600; color:var(--text);"></div>
                     </div>
                     <button type="button" class="danger" id="clearPhotoBtn" onclick="clearSelectedDriverPhoto()">Убрать фото</button>
+                </div>
+
+                <div class="form-group" style="margin-top: 10px;">
+                    <label id="msgDriverNoteLabel">Примечание к сообщению (необязательно)</label>
+                    <textarea id="msgDriverNoteInput" rows="3" placeholder="Например: стоял на погрузке 40 минут, по путевому листу 12 рейсов..."></textarea>
                 </div>
 
                 <div id="msgRequirementHint" class="sub-note-warn" style="margin-bottom: 10px; margin-top: 8px;">
@@ -1209,28 +1225,59 @@
             </div>
         </div>
 
-        <!-- Вкладка 5: Журнал рейсов -->
+        <!-- Вкладка 5: Журнал рейсов и полная история аккаунта -->
         <div id="adminHistoryTab" class="card hidden">
             <h2 id="historyTabTitle">Журнал всех рейсов</h2>
-            <div class="filter-grid">
-                <input type="text" id="adminFilterTabel" placeholder="Табель или ФИО" oninput="renderAdminTable()">
-                <input type="text" inputmode="numeric" id="adminFilterGarage" placeholder="Гаражный №" oninput="enforceDigitsOnly(this); renderAdminTable();">
-                <input type="date" id="adminFilterDate" onchange="renderAdminTable()">
-                <select id="adminFilterShift" onchange="renderAdminTable()">
-                    <option value="all">Все смены</option>
-                    <option value="День">День</option>
-                    <option value="Ночь">Ночь</option>
-                </select>
+            <div class="mode-switch">
+                <button type="button" id="historyModeTripsBtn" class="mode-btn active" onclick="setHistorySubMode('trips')">🚛 Журнал рейсов</button>
+                <button type="button" id="historyModeAccountBtn" class="mode-btn" onclick="setHistorySubMode('account')">🧾 История аккаунта</button>
             </div>
-            <div class="stats-bar">
-                <span><span id="adminCountLabel">Записей:</span> <strong id="adminFilteredCount">0</strong></span>
-                <span><span id="adminSumLabel">Сумма рейсов:</span> <strong id="adminFilteredTripsSum">0</strong></span>
+
+            <div id="historyTripsSection">
+                <div class="filter-grid">
+                    <input type="text" id="adminFilterTabel" placeholder="Табель или ФИО" oninput="renderAdminTable()">
+                    <input type="text" inputmode="numeric" id="adminFilterGarage" placeholder="Гаражный №" oninput="enforceDigitsOnly(this); renderAdminTable();">
+                    <input type="date" id="adminFilterDate" onchange="renderAdminTable()">
+                    <select id="adminFilterShift" onchange="renderAdminTable()">
+                        <option value="all">Все смены</option>
+                        <option value="День">День</option>
+                        <option value="Ночь">Ночь</option>
+                    </select>
+                </div>
+                <div class="stats-bar">
+                    <span><span id="adminCountLabel">Записей:</span> <strong id="adminFilteredCount">0</strong></span>
+                    <span><span id="adminSumLabel">Сумма рейсов:</span> <strong id="adminFilteredTripsSum">0</strong></span>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th id="thHistDateShift">Дата / Смена</th><th id="thHistGarageDriver">Гараж / Водитель</th><th id="thHistTrips">Рейсов</th><th style="text-align:right;" id="thHistActions">Действия</th></tr></thead>
+                        <tbody id="adminTripsTableBody"></tbody>
+                    </table>
+                </div>
             </div>
-            <div class="table-scroll">
-                <table>
-                    <thead><tr><th id="thHistDateShift">Дата / Смена</th><th id="thHistGarageDriver">Гараж / Водитель</th><th id="thHistTrips">Рейсов</th><th style="text-align:right;" id="thHistActions">Действия</th></tr></thead>
-                    <tbody id="adminTripsTableBody"></tbody>
-                </table>
+
+            <div id="historyAccountSection" class="hidden">
+                <div class="row" style="margin-bottom: 12px;">
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label id="accountAuditSearchLabel">Поиск по истории аккаунта</label>
+                        <input type="text" id="accountAuditSearchInput" placeholder="Действие, номер, имя, дата..." oninput="renderAccountAuditLog()">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label id="accountAuditCategoryLabel">Раздел</label>
+                        <select id="accountAuditCategorySelect" onchange="renderAccountAuditLog()">
+                            <option value="all" id="auditCatAll">Все действия</option>
+                            <option value="trips" id="auditCatTrips">Рейсы</option>
+                            <option value="drivers" id="auditCatDrivers">Водители</option>
+                            <option value="garages" id="auditCatGarages">Самосвалы</option>
+                            <option value="messages" id="auditCatMessages">Сообщения</option>
+                            <option value="notice" id="auditCatNotice">Заметка</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="stats-bar">
+                    <span><span id="accountAuditCountLabel">Событий в аккаунте:</span> <strong id="accountAuditCount">0</strong></span>
+                </div>
+                <div id="accountAuditList"></div>
             </div>
         </div>
 
@@ -1518,7 +1565,7 @@
             historyBtn: 'История',
 
             driverMsgTitle: 'Сообщить диспетчеру о нехватке рейсов',
-            driverMsgDesc: 'Укажите <strong>табельный номер</strong>, <strong>гаражный номер самосвала</strong>, <strong>дату</strong>, <strong>смену</strong> и <strong>сколько рейсов не хватает</strong>. При необходимости добавьте <strong>сколько рейсов за этот день</strong> и фото.',
+            driverMsgDesc: 'Укажите <strong>табельный номер</strong>, <strong>гаражный номер самосвала</strong>, <strong>дату</strong>, <strong>смену</strong> и <strong>сколько рейсов не хватает</strong>. При необходимости добавьте <strong>сколько рейсов за этот день</strong>, примечание и фото.',
             msgTabelLabel: 'Табельный номер *',
             msgGarageLabel: 'Гаражный номер самосвала *',
             msgDateLabel: 'Дата *',
@@ -1531,18 +1578,27 @@
             msgTodayTripsPlaceholder: 'Например: 10',
             msgPhotoFileLabel: 'Фотография (необязательно)',
             clearPhotoBtn: 'Убрать фото',
+            msgDriverNoteLabel: 'Примечание к сообщению (необязательно)',
+            msgDriverNotePlaceholder: 'Например: стоял на погрузке 40 минут, по путевому листу 12 рейсов...',
+            driverNotePrefix: 'Примечание водителя: ',
             msgHintNeedAll: 'Укажите табельный номер, гаражный номер, дату, смену и сколько рейсов не хватает.',
             msgHintReady: '✓ Все поля заполнены — можно отправить.',
             msgNeedTabelGarage: 'Обязательно укажите табельный номер и гаражный номер самосвала.',
             msgNeedDate: 'Выберите дату.',
             msgNeedShift: 'Выберите смену.',
             msgNeedMissingTrips: 'Укажите количество недостающих рейсов (от 1 до 100).',
+            msgNotInRegisteredTrips: (dateRu, garage, shift) =>
+                `❌ Запись с датой ${dateRu}, гаражным №${garage} и сменой «${shift}» не найдена в базе зарегистрированных рейсов. Проверьте данные или обратитесь к диспетчеру.`,
             sendDriverMsgBtn: 'Отправить диспетчеру',
-            msgSentSuccess: (dateRu, shift, missing, todayTrips, hasPhoto) => {
+            msgSentSuccess: (dateRu, shift, missing, todayTrips, hasPhoto, hasNote) => {
                 const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
                     ? `, рейсов за этот день: ${Number(todayTrips)}`
                     : '';
-                return `✓ Отправлено диспетчеру: дата ${dateRu}, смена ${shift}, не хватает рейсов: ${missing}${todayPart}${hasPhoto ? ' (с фото)' : ''}.`;
+                const extras = [];
+                if (hasNote) extras.push('с примечанием');
+                if (hasPhoto) extras.push('с фото');
+                const extraStr = extras.length ? ` (${extras.join(', ')})` : '';
+                return `✓ Отправлено диспетчеру: дата ${dateRu}, смена ${shift}, не хватает рейсов: ${missing}${todayPart}${extraStr}.`;
             },
             msgCardSummary: (dateRu, shift, missing, todayTrips) => {
                 const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
@@ -1615,12 +1671,25 @@
             thGarageBaseNote: 'Примечание',
             thGarageBaseActions: 'Действия',
 
-            historyTabTitle: 'Журнал всех рейсов',
+            historyTabTitle: 'Журнал и история аккаунта',
+            historyModeTripsBtn: '🚛 Журнал рейсов',
+            historyModeAccountBtn: '🧾 История аккаунта',
+            accountAuditSearchLabel: 'Поиск по истории аккаунта',
+            accountAuditSearchPlaceholder: 'Действие, номер, имя, дата...',
+            accountAuditCategoryLabel: 'Раздел',
+            auditCatAll: 'Все действия',
+            auditCatTrips: 'Рейсы',
+            auditCatDrivers: 'Водители',
+            auditCatGarages: 'Самосвалы',
+            auditCatMessages: 'Сообщения',
+            auditCatNotice: 'Заметка',
+            accountAuditCountLabel: 'Событий в аккаунте:',
+            accountAuditEmpty: 'Событий в истории аккаунта пока нет',
             adminCountLabel: 'Записей:',
             adminSumLabel: 'Сумма рейсов:',
             thHistDateShift: 'Дата / Смена',
             thHistGarageDriver: 'Гараж / Водитель',
-            thHistTrips: 'Рейсы',
+            thHistTrips: 'Рейсов',
             thHistActions: 'Действия',
 
             adminMessagesTitle: 'Сообщения и архив от водителей',
@@ -1659,7 +1728,7 @@
 
             dupModalTitle: 'Повтор за смену',
             dupYesBtn: 'Да',
-            dupCancelBtn: 'Отмена',
+            dupCancelBtn: 'Bekor qilish'.replace('Bekor qilish', 'Отмена'),
 
             authCreateTitle: 'Создание учётной записи',
             authCreateDesc: 'Создайте ваш аккаунт диспетчера. После создания регистрация других аккаунтов заблокирована.',
@@ -1740,7 +1809,7 @@
             historyBtn: 'Tarix',
 
             driverMsgTitle: 'Yetishmayotgan qatnovlar haqida dispetcherga xabar berish',
-            driverMsgDesc: '<strong>Tabel raqami</strong>, <strong>samosval garaj raqami</strong>, <strong>sana</strong>, <strong>smena</strong> va <strong>nechta qatnov yetishmayotganini</strong> kiriting. Kerak bo‘lsa <strong>shu kun davomida nechta qatnov</strong> bo‘lganini va rasmni qo‘shing.',
+            driverMsgDesc: '<strong>Tabel raqami</strong>, <strong>samosval garaj raqami</strong>, <strong>sana</strong>, <strong>smena</strong> va <strong>nechta qatnov yetishmayotganini</strong> kiriting. Kerak bo‘lsa <strong>shu kun davomida nechta qatnov</strong> bo‘lganini, izoh va rasmni qo‘shing.',
             msgTabelLabel: 'Tabel raqami *',
             msgGarageLabel: 'Samosval garaj raqami *',
             msgDateLabel: 'Sana *',
@@ -1753,18 +1822,27 @@
             msgTodayTripsPlaceholder: 'Masalan: 10',
             msgPhotoFileLabel: 'Fotosurat (ixtiyoriy)',
             clearPhotoBtn: 'Rasmni olib tashlash',
+            msgDriverNoteLabel: 'Xabarga izoh (ixtiyoriy)',
+            msgDriverNotePlaceholder: 'Masalan: yuklashda 40 daqiqa turdim, yo‘l varaqasida 12 qatnov...',
+            driverNotePrefix: 'Haydovchi izohi: ',
             msgHintNeedAll: 'Tabel raqami, garaj raqami, sana, smena va nechta qatnov yetishmayotganini kiriting.',
             msgHintReady: '✓ Barcha maydonlar to‘ldirildi — yuborish mumkin.',
             msgNeedTabelGarage: 'Tabel raqami va samosval garaj raqamini albatta kiriting.',
             msgNeedDate: 'Sanani tanlang.',
             msgNeedShift: 'Smenani tanlang.',
             msgNeedMissingTrips: 'Yetishmayotgan qatnovlar sonini kiriting (1 dan 100 gacha).',
+            msgNotInRegisteredTrips: (dateRu, garage, shift) =>
+                `❌ ${dateRu} sana, №${garage} garaj va «${shift}» smenasi bo‘yicha yozuv ro‘yxatga olingan qatnovlar bazasida topilmadi. Ma’lumotlarni tekshiring yoki dispetcherga murojaat qiling.`,
             sendDriverMsgBtn: 'Dispetcherga yuborish',
-            msgSentSuccess: (dateRu, shift, missing, todayTrips, hasPhoto) => {
+            msgSentSuccess: (dateRu, shift, missing, todayTrips, hasPhoto, hasNote) => {
                 const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
                     ? `, shu kundagi qatnovlar: ${Number(todayTrips)}`
                     : '';
-                return `✓ Dispetcherga yuborildi: sana ${dateRu}, smena ${shift}, yetishmayotgan qatnovlar: ${missing}${todayPart}${hasPhoto ? ' (rasm bilan)' : ''}.`;
+                const extras = [];
+                if (hasNote) extras.push('izoh bilan');
+                if (hasPhoto) extras.push('rasm bilan');
+                const extraStr = extras.length ? ` (${extras.join(', ')})` : '';
+                return `✓ Dispetcherga yuborildi: sana ${dateRu}, smena ${shift}, yetishmayotgan qatnovlar: ${missing}${todayPart}${extraStr}.`;
             },
             msgCardSummary: (dateRu, shift, missing, todayTrips) => {
                 const todayPart = (todayTrips !== null && todayTrips !== '' && !isNaN(Number(todayTrips)))
@@ -1837,7 +1915,20 @@
             thGarageBaseNote: 'Izoh',
             thGarageBaseActions: 'Amallar',
 
-            historyTabTitle: 'Barcha qatnovlar jurnali',
+            historyTabTitle: 'Jurnal va akkaunt tarixi',
+            historyModeTripsBtn: '🚛 Qatnovlar jurnali',
+            historyModeAccountBtn: '🧾 Akkaunt tarixi',
+            accountAuditSearchLabel: 'Akkaunt tarixi bo‘yicha qidiruv',
+            accountAuditSearchPlaceholder: 'Amal, raqam, ism, sana...',
+            accountAuditCategoryLabel: 'Bo‘lim',
+            auditCatAll: 'Barcha amallar',
+            auditCatTrips: 'Qatnovlar',
+            auditCatDrivers: 'Haydovchilar',
+            auditCatGarages: 'Samosvallar',
+            auditCatMessages: 'Xabarlar',
+            auditCatNotice: 'Eslatma',
+            accountAuditCountLabel: 'Akkauntdagi hodisalar:',
+            accountAuditEmpty: 'Akkaunt tarixida hodisalar hozircha yo‘q',
             adminCountLabel: 'Yozuvlar:',
             adminSumLabel: 'Qatnovlar yig‘indisi:',
             thHistDateShift: 'Sana / Smena',
@@ -1986,6 +2077,8 @@
         setPh('msgTodayTripsInput', t('msgTodayTripsPlaceholder'));
         setTxt('msgPhotoFileLabel', t('msgPhotoFileLabel'));
         setTxt('clearPhotoBtn', t('clearPhotoBtn'));
+        setTxt('msgDriverNoteLabel', t('msgDriverNoteLabel'));
+        setPh('msgDriverNoteInput', t('msgDriverNotePlaceholder'));
         setTxt('sendDriverMsgBtn', t('sendDriverMsgBtn'));
 
         setTxt('tabAddBtn', t('tabAdd'));
@@ -2055,6 +2148,18 @@
         setTxt('thGarageBaseActions', t('thGarageBaseActions'));
 
         setTxt('historyTabTitle', t('historyTabTitle'));
+        setTxt('historyModeTripsBtn', t('historyModeTripsBtn'));
+        setTxt('historyModeAccountBtn', t('historyModeAccountBtn'));
+        setTxt('accountAuditSearchLabel', t('accountAuditSearchLabel'));
+        setPh('accountAuditSearchInput', t('accountAuditSearchPlaceholder'));
+        setTxt('accountAuditCategoryLabel', t('accountAuditCategoryLabel'));
+        setTxt('auditCatAll', t('auditCatAll'));
+        setTxt('auditCatTrips', t('auditCatTrips'));
+        setTxt('auditCatDrivers', t('auditCatDrivers'));
+        setTxt('auditCatGarages', t('auditCatGarages'));
+        setTxt('auditCatMessages', t('auditCatMessages'));
+        setTxt('auditCatNotice', t('auditCatNotice'));
+        setTxt('accountAuditCountLabel', t('accountAuditCountLabel'));
         setTxt('adminCountLabel', t('adminCountLabel'));
         setTxt('adminSumLabel', t('adminSumLabel'));
         setTxt('thHistDateShift', t('thHistDateShift'));
@@ -2142,6 +2247,7 @@
             renderDriversBaseTable();
             renderGaragesBaseTable();
             renderAdminTable();
+            renderAccountAuditLog();
             renderAdminMessages();
         }
     }
@@ -2186,9 +2292,12 @@
         todayTrips: (m.todayTrips !== undefined && m.todayTrips !== null && m.todayTrips !== '') ? Number(m.todayTrips) : null,
         archived: Boolean(m.archived),
         note: typeof m.note === 'string' ? m.note : '',
+        driverNote: typeof m.driverNote === 'string' ? m.driverNote : '',
         photoData: typeof m.photoData === 'string' ? m.photoData : '',
         photoName: typeof m.photoName === 'string' ? m.photoName : ''
     }));
+
+    let accountAuditLog = (safeJsonParse('dump_account_audit_log', []) || []).filter(Boolean);
 
     let adminAccount = safeJsonParse('dump_admin_acc_v2', null);
     let dispatcherNotice = safeJsonParse('dump_dispatcher_notice', { text: '', updatedAt: '', updatedBy: '' }) || { text: '', updatedAt: '', updatedBy: '' };
@@ -2203,6 +2312,7 @@
     let duplicateConfirmResolver = null;
     let deleteConfirmResolver = null;
     let messagesFilterMode = 'active';
+    let historySubMode = 'trips';
 
     let selectedPhotoDataUrl = '';
     let selectedPhotoFileName = '';
@@ -2214,6 +2324,66 @@
     let logoClickTimer = null;
     let noticeClickCount = 0;
     let noticeClickTimer = null;
+
+    /* ==================== ПОЛНАЯ ИСТОРИЯ АККАУНТА ==================== */
+    function recordAccountAudit(category, action, details, actor = null) {
+        const entry = {
+            id: Date.now() + Math.floor(Math.random() * 100000),
+            category: category || 'trips',
+            action: String(action || ''),
+            details: String(details || ''),
+            actor: actor || currentOperator || adminAccount?.login || 'Диспетчер',
+            at: getNowFormatted()
+        };
+        accountAuditLog.unshift(entry);
+        if (accountAuditLog.length > 1000) {
+            accountAuditLog = accountAuditLog.slice(0, 1000);
+        }
+    }
+
+    function setHistorySubMode(mode) {
+        historySubMode = mode === 'account' ? 'account' : 'trips';
+        document.getElementById('historyModeTripsBtn').classList.toggle('active', historySubMode === 'trips');
+        document.getElementById('historyModeAccountBtn').classList.toggle('active', historySubMode === 'account');
+        document.getElementById('historyTripsSection').classList.toggle('hidden', historySubMode !== 'trips');
+        document.getElementById('historyAccountSection').classList.toggle('hidden', historySubMode !== 'account');
+        if (historySubMode === 'trips') renderAdminTable();
+        else renderAccountAuditLog();
+    }
+
+    function renderAccountAuditLog() {
+        const listEl = document.getElementById('accountAuditList');
+        const countEl = document.getElementById('accountAuditCount');
+        if (!listEl || !countEl) return;
+
+        const q = (document.getElementById('accountAuditSearchInput')?.value || '').toLowerCase().trim();
+        const cat = document.getElementById('accountAuditCategorySelect')?.value || 'all';
+
+        const filtered = accountAuditLog.filter(item => {
+            const okCat = cat === 'all' || item.category === cat;
+            const hay = `${item.action || ''} ${item.details || ''} ${item.actor || ''} ${item.at || ''}`.toLowerCase();
+            const okQ = !q || hay.includes(q);
+            return okCat && okQ;
+        });
+
+        countEl.textContent = filtered.length;
+
+        if (!filtered.length) {
+            listEl.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:15px;">${escapeHtml(t('accountAuditEmpty'))}</div>`;
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(item => `
+            <div class="audit-item">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong>${escapeHtml(item.action)}</strong>
+                    <span style="color:var(--text-muted);font-size:0.78rem;">${escapeHtml(item.at)}</span>
+                </div>
+                <div style="color:var(--text);margin-top:4px;">${escapeHtml(item.details)}</div>
+                <div class="sub-note" style="margin-top:4px;">${currentLang === 'uz' ? 'Akkaunt' : 'Аккаунт'}: ${escapeHtml(item.actor || '—')}</div>
+            </div>
+        `).join('');
+    }
 
     /* ==================== ФОТО ==================== */
     function handleDriverPhotoSelection(inputEl) {
@@ -2326,6 +2496,11 @@
             updatedAt: txt ? getNowFormatted() : '',
             updatedBy: txt ? (currentOperator || 'Диспетчер') : ''
         };
+        recordAccountAudit(
+            'notice',
+            txt ? 'Обновлена заметка на главном экране' : 'Скрыта заметка на главном экране',
+            txt ? `Текст: «${txt}»` : 'Заметка очищена'
+        );
         saveData();
         renderDispatcherNotice();
         closeNoticeModal();
@@ -2534,6 +2709,7 @@
                 garagesOrder,
                 tripsLog,
                 driverMessages,
+                accountAuditLog,
                 dispatcherNotice,
                 shiftAssignments,
                 manualLocks,
@@ -2576,9 +2752,13 @@
                             todayTrips: (m.todayTrips !== undefined && m.todayTrips !== null && m.todayTrips !== '') ? Number(m.todayTrips) : null,
                             archived: Boolean(m.archived),
                             note: typeof m.note === 'string' ? m.note : '',
+                            driverNote: typeof m.driverNote === 'string' ? m.driverNote : '',
                             photoData: typeof m.photoData === 'string' ? m.photoData : '',
                             photoName: typeof m.photoName === 'string' ? m.photoName : ''
                         }));
+                    }
+                    if (Array.isArray(data.accountAuditLog)) {
+                        accountAuditLog = data.accountAuditLog.filter(Boolean);
                     }
                     if (data.dispatcherNotice && typeof data.dispatcherNotice === 'object') {
                         dispatcherNotice = data.dispatcherNotice;
@@ -2604,6 +2784,7 @@
                         renderDriversBaseTable();
                         renderGaragesBaseTable();
                         renderAdminTable();
+                        renderAccountAuditLog();
                         renderAdminMessages();
                     }
                 }
@@ -2623,6 +2804,7 @@
         try { localStorage.setItem('dump_garages_order', JSON.stringify(garagesOrder)); } catch (e) {}
         try { localStorage.setItem('dump_trips_log', JSON.stringify(tripsLog)); } catch (e) {}
         try { localStorage.setItem('dump_driver_messages', JSON.stringify(driverMessages)); } catch (e) {}
+        try { localStorage.setItem('dump_account_audit_log', JSON.stringify(accountAuditLog)); } catch (e) {}
         try { localStorage.setItem('dump_dispatcher_notice', JSON.stringify(dispatcherNotice)); } catch (e) {}
         try { localStorage.setItem('dump_shift_assignments', JSON.stringify(shiftAssignments)); } catch (e) {}
         try { localStorage.setItem('dump_manual_locks', JSON.stringify(manualLocks)); } catch (e) {}
@@ -2741,6 +2923,10 @@
     }
 
     function logoutAdmin() {
+        if (currentOperator) {
+            recordAccountAudit('notice', 'Выход из аккаунта диспетчера', `Оператор: ${currentOperator}`);
+            saveData();
+        }
         isAdminLoggedIn = false;
         currentOperator = null;
         try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
@@ -2782,8 +2968,12 @@
         if (!adminAccount) {
             adminAccount = { login, passHash: hash };
             try { localStorage.setItem('dump_admin_acc_v2', JSON.stringify(adminAccount)); } catch (err) {}
+            recordAccountAudit('notice', 'Создан аккаунт диспетчера', `Логин: ${login}`, login);
+            saveLocalOnly();
             enterAdminMode(login);
         } else if (login === adminAccount.login && hash === adminAccount.passHash) {
+            recordAccountAudit('notice', 'Вход в аккаунт диспетчера', `Логин: ${login}`, login);
+            saveLocalOnly();
             enterAdminMode(login);
         } else {
             alert(currentLang === 'uz' ? 'Login yoki parol noto‘g‘ri.' : 'Неверный логин или пароль.');
@@ -2856,7 +3046,10 @@
         }
         if (tab === 'drivers') renderDriversBaseTable();
         if (tab === 'garages') renderGaragesBaseTable();
-        if (tab === 'history') renderAdminTable();
+        if (tab === 'history') {
+            if (historySubMode === 'account') renderAccountAuditLog();
+            else renderAdminTable();
+        }
         if (tab === 'messages') renderAdminMessages();
     }
 
@@ -2880,6 +3073,17 @@
         ) || null;
     }
 
+    function hasRegisteredTripForDateGarageShift(dateStr, garageStr, shiftStr) {
+        const normG = normalizeCode(garageStr);
+        const normS = shiftStr === 'Ночь' ? 'Ночь' : 'День';
+        if (!dateStr || !normG) return false;
+        return tripsLog.some(item =>
+            item.date === dateStr &&
+            normalizeCode(item.garage) === normG &&
+            item.shift === normS
+        );
+    }
+
     function resolveDuplicateConfirm(choice) {
         document.getElementById('duplicateConfirmModal').classList.add('hidden');
         const resolver = duplicateConfirmResolver;
@@ -2887,24 +3091,24 @@
         if (resolver) resolver(Boolean(choice));
     }
 
-    function confirmDuplicateShiftEntry(garage, tabel, date, shift, newTrips, dupGarageRec, dupTabelRec) {
+    function confirmDuplicateShiftEntry(garage, tabel, date, shift, newTrips, dupGarage, dupTabel) {
         const normG = normalizeCode(garage);
         const normT = normalizeCode(tabel);
         const newName = driversMap[normT] || (currentLang === 'uz' ? 'Haydovchi' : 'Водитель');
         const reasons = [];
 
-        if (dupGarageRec) {
-            const oldT = normalizeCode(dupGarageRec.tabel);
+        if (dupGarage) {
+            const oldT = normalizeCode(dupGarage.tabel);
             const oldName = driversMap[oldT] || (currentLang === 'uz' ? 'Haydovchi' : 'Водитель');
             reasons.push(currentLang === 'uz'
-                ? `• Garaj №${normG} ${formatDateRu(date)}, «${shift}» smenasi uchun allaqachon kiritilgan: ${dupGarageRec.trips} qatnov (tab. №${oldT} — ${oldName})`
-                : `• Гаражный №${normG} уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupGarageRec.trips} рейсов (таб. №${oldT} — ${oldName})`);
+                ? `• Garaj №${normG} ${formatDateRu(date)}, «${shift}» smenasi uchun allaqachon kiritilgan: ${dupGarage.trips} qatnov (tab. №${oldT} — ${oldName})`
+                : `• Гаражный №${normG} уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupGarage.trips} рейсов (таб. №${oldT} — ${oldName})`);
         }
-        if (dupTabelRec) {
-            const oldG = normalizeCode(dupTabelRec.garage) || '—';
+        if (dupTabel) {
+            const oldG = normalizeCode(dupTabel.garage) || '—';
             reasons.push(currentLang === 'uz'
-                ? `• Tabel №${normT} (${newName}) ${formatDateRu(date)}, «${shift}» smenasi uchun allaqachon kiritilgan: ${dupTabelRec.trips} qatnov (gar. №${oldG})`
-                : `• Табель №${normT} (${newName}) уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupTabelRec.trips} рейсов (гар. №${oldG})`);
+                ? `• Tabel №${normT} (${newName}) ${formatDateRu(date)}, «${shift}» smenasi uchun allaqachon kiritilgan: ${dupTabel.trips} qatnov (gar. №${oldG})`
+                : `• Табель №${normT} (${newName}) уже вбит за ${formatDateRu(date)}, смена «${shift}»: ${dupTabel.trips} рейсов (гар. №${oldG})`);
         }
 
         if (!reasons.length) return Promise.resolve(true);
@@ -3355,6 +3559,11 @@
                     summary: `Рейсов: ${c.trips}, ${shift}, ${formatDateRu(date)}, гар. №${c.garage}, таб. №${c.tabel}`
                 }]
             });
+            recordAccountAudit(
+                'trips',
+                'Добавлены повторные рейсы',
+                `Дата: ${formatDateRu(date)}, смена: ${shift}, гар. №${c.garage}, таб. №${c.tabel} (${driversMap[c.tabel] || '—'}), рейсов: ${c.trips}`
+            );
             repeatRows[c.rowIndex].garage = c.garage;
             repeatRows[c.rowIndex].tabel = c.tabel;
             repeatRows[c.rowIndex].trips = '';
@@ -3369,6 +3578,11 @@
     }
 
     /* ==================== ЗАЯВКИ ВОДИТЕЛЕЙ (АКТИВНЫЕ + АРХИВ ПРИ УДАЛЕНИИ) ==================== */
+    function hideDriverMsgError() {
+        const el = document.getElementById('driverMsgError');
+        if (el) el.classList.add('hidden');
+    }
+
     function setMessagesFilter(mode) {
         messagesFilterMode = mode === 'archive' ? 'archive' : 'active';
         document.getElementById('msgFilterActiveBtn').classList.toggle('active', messagesFilterMode === 'active');
@@ -3412,6 +3626,7 @@
         const sEl = document.getElementById('msgShiftInput');
         const mEl = document.getElementById('msgMissingTripsInput');
         const tdEl = document.getElementById('msgTodayTripsInput');
+        const dnEl = document.getElementById('msgDriverNoteInput');
         const okBox = document.getElementById('driverMsgSuccess');
         const errBox = document.getElementById('driverMsgError');
 
@@ -3430,6 +3645,7 @@
         const missingTrips = parseInt(mEl.value, 10);
         const rawToday = tdEl ? String(tdEl.value || '').trim() : '';
         const todayTrips = rawToday.length ? parseInt(rawToday, 10) : null;
+        const driverNote = dnEl ? String(dnEl.value || '').trim() : '';
 
         if (!tabel || !garage) {
             errBox.textContent = t('msgNeedTabelGarage');
@@ -3459,7 +3675,16 @@
         await pullFromCloud();
 
         const dateRu = formatDateRu(tripDate);
+        if (!hasRegisteredTripForDateGarageShift(tripDate, garage, shift)) {
+            const errFn = I18N[currentLang]?.msgNotInRegisteredTrips || I18N.ru.msgNotInRegisteredTrips;
+            errBox.textContent = errFn(dateRu, garage, shift);
+            errBox.classList.remove('hidden');
+            errBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return;
+        }
+
         const hasPhoto = Boolean(selectedPhotoDataUrl);
+        const hasNote = Boolean(driverNote);
         const cleanToday = (todayTrips !== null && !isNaN(todayTrips)) ? todayTrips : null;
 
         driverMessages.unshift({
@@ -3476,8 +3701,16 @@
             photoName: hasPhoto ? selectedPhotoFileName : '',
             archived: false,
             note: '',
+            driverNote,
             createdAt: getNowFormatted()
         });
+
+        recordAccountAudit(
+            'messages',
+            'Получено сообщение от водителя',
+            `Таб. №${tabel}, гар. №${garage}, дата: ${dateRu}, смена: ${shift}, не хватает: ${missingTrips}${cleanToday !== null ? `, за день: ${cleanToday}` : ''}${hasNote ? `, примечание: «${driverNote}»` : ''}`,
+            `Водитель №${tabel}`
+        );
 
         saveData();
         updateMessagesTabBadge();
@@ -3486,11 +3719,12 @@
         gEl.value = '';
         mEl.value = '';
         if (tdEl) tdEl.value = '';
+        if (dnEl) dnEl.value = '';
         clearSelectedDriverPhoto();
         updateDriverMessageFormState();
 
         const fn = I18N[currentLang]?.msgSentSuccess || I18N.ru.msgSentSuccess;
-        okBox.textContent = fn(dateRu, shift, missingTrips, cleanToday, hasPhoto);
+        okBox.textContent = fn(dateRu, shift, missingTrips, cleanToday, hasPhoto, hasNote);
         okBox.classList.remove('hidden');
     }
 
@@ -3524,7 +3758,13 @@
         const id = Number(document.getElementById('msgNoteTargetId').value);
         const msg = driverMessages.find(m => m.id === id);
         if (!msg) return;
-        msg.note = document.getElementById('msgNoteTextarea').value.trim();
+        const nextNote = document.getElementById('msgNoteTextarea').value.trim();
+        msg.note = nextNote;
+        recordAccountAudit(
+            'messages',
+            'Изменено примечание к сообщению водителя',
+            `Таб. №${normalizeCode(msg.tabel) || '—'}, гар. №${normalizeCode(msg.garage) || '—'}, дата: ${msg.tripDate ? formatDateRu(msg.tripDate) : '—'}, смена: ${msg.shift || 'День'}: ${nextNote ? `«${nextNote}»` : 'очищено'}`
+        );
         saveData();
         closeMessageNoteModal();
         renderAdminMessages();
@@ -3539,6 +3779,11 @@
             const confirmed = await openDeleteConfirmModal(t('deleteMsgConfirmText'));
             if (!confirmed) return;
             msg.archived = true;
+            recordAccountAudit(
+                'messages',
+                'Сообщение водителя перенесено в архив',
+                `Таб. №${normalizeCode(msg.tabel) || '—'}, гар. №${normalizeCode(msg.garage) || '—'}, дата: ${msg.tripDate ? formatDateRu(msg.tripDate) : '—'}, смена: ${msg.shift || 'День'}`
+            );
             saveData();
             updateMessagesTabBadge();
             renderAdminMessages();
@@ -3546,6 +3791,11 @@
             const confirmed = await openDeleteConfirmModal(t('deletePermanentConfirmText'));
             if (!confirmed) return;
             driverMessages = driverMessages.filter(m => m.id !== id);
+            recordAccountAudit(
+                'messages',
+                'Сообщение водителя удалено навсегда',
+                `Таб. №${normalizeCode(msg.tabel) || '—'}, гар. №${normalizeCode(msg.garage) || '—'}, дата: ${msg.tripDate ? formatDateRu(msg.tripDate) : '—'}, смена: ${msg.shift || 'День'}`
+            );
             saveData();
             updateMessagesTabBadge();
             renderAdminMessages();
@@ -3557,6 +3807,11 @@
         const msg = driverMessages.find(m => m.id === id);
         if (!msg) return;
         msg.archived = false;
+        recordAccountAudit(
+            'messages',
+            'Сообщение водителя возвращено из архива',
+            `Таб. №${normalizeCode(msg.tabel) || '—'}, гар. №${normalizeCode(msg.garage) || '—'}, дата: ${msg.tripDate ? formatDateRu(msg.tripDate) : '—'}, смена: ${msg.shift || 'День'}`
+        );
         saveData();
         updateMessagesTabBadge();
         renderAdminMessages();
@@ -3583,6 +3838,7 @@
 
         const restoreLabel = I18N[currentLang]?.restoreFromArchiveBtn || I18N.ru.restoreFromArchiveBtn;
         const delLabel = mArchived => mArchived ? t('deletePermanentBtn') : t('deleteBtn');
+        const driverNotePrefix = I18N[currentLang]?.driverNotePrefix || I18N.ru.driverNotePrefix;
 
         listEl.innerHTML = visibleList.map(m => {
             const normT = normalizeCode(m.tabel);
@@ -3597,6 +3853,11 @@
             const shiftStr = m.shift || 'День';
             const missingStr = m.missingTrips != null ? m.missingTrips : '—';
             const summaryFn = I18N[currentLang]?.msgCardSummary || I18N.ru.msgCardSummary;
+
+            const driverNoteHtml = m.driverNote
+                ? `<div class="driver-note-box"><strong>${escapeHtml(driverNotePrefix)}</strong>${escapeHtml(m.driverNote)}</div>`
+                : '';
+
             const noteHtml = m.note
                 ? `<div class="dispatcher-note-box"><strong>${escapeHtml(t('myNotePrefix'))}</strong>${escapeHtml(m.note)}</div>`
                 : '';
@@ -3624,6 +3885,7 @@
                             <span style="color:var(--text-muted);font-size:0.8rem;">— ${escapeHtml(m.createdAt || '')}</span>
                         </div>
                         <div style="color:var(--text);font-weight:600;">${escapeHtml(summaryFn(dateStr, shiftStr, missingStr, m.todayTrips))}</div>
+                        ${driverNoteHtml}
                         ${photoHtml}
                         ${noteHtml}
                     </div>
@@ -3664,6 +3926,7 @@
         }
 
         driversMap[tabel] = name;
+        recordAccountAudit('drivers', 'Добавлен водитель в базу', `Таб. №${tabel} — ${name}`);
         saveData();
         el.value = '';
         nameEl.value = '';
@@ -3695,6 +3958,7 @@
         e.preventDefault();
         if (!requireAdminAuth()) return;
         const oldTabel = normalizeCode(document.getElementById('editDriverOldTabel').value);
+        const oldName = driversMap[oldTabel] || '';
         const newTabel = normalizeCode(document.getElementById('editDriverNewTabel').value.trim());
         const newName = document.getElementById('editDriverNewName').value.trim();
 
@@ -3728,6 +3992,11 @@
             });
         }
 
+        recordAccountAudit(
+            'drivers',
+            'Изменён водитель в базе',
+            `Было: таб. №${oldTabel} (${oldName}) → Стало: таб. №${newTabel} (${newName})`
+        );
         saveData();
         closeEditDriverModal();
         renderDriversBaseTable();
@@ -3739,10 +4008,12 @@
     async function deleteDriverFromBase(tabel) {
         if (!requireAdminAuth()) return;
         const normT = normalizeCode(tabel);
+        const oldName = driversMap[normT] || '';
         const confirmFn = I18N[currentLang]?.deleteDriverConfirmText || I18N.ru.deleteDriverConfirmText;
         const confirmed = await openDeleteConfirmModal(confirmFn(normT));
         if (!confirmed) return;
         delete driversMap[normT];
+        recordAccountAudit('drivers', 'Удалён водитель из базы', `Таб. №${normT}${oldName ? ` (${oldName})` : ''}`);
         saveData();
         renderDriversBaseTable();
         renderQueueEntryTable();
@@ -3809,6 +4080,7 @@
 
         garagesMap[garage] = note;
         if (!garagesOrder.includes(garage)) garagesOrder.push(garage);
+        recordAccountAudit('garages', 'Добавлен самосвал в базу', `Гар. №${garage}${note ? ` (${note})` : ''}`);
         saveData();
         el.value = '';
         noteEl.value = '';
@@ -3840,6 +4112,7 @@
         e.preventDefault();
         if (!requireAdminAuth()) return;
         const oldG = normalizeCode(document.getElementById('editGarageOldNumber').value);
+        const oldNote = garagesMap[oldG] || '';
         const newG = normalizeCode(document.getElementById('editGarageNewNumber').value.trim());
         const newNote = document.getElementById('editGarageNewNote').value.trim();
 
@@ -3876,6 +4149,11 @@
             });
         }
 
+        recordAccountAudit(
+            'garages',
+            'Изменён самосвал в базе',
+            `Было: гар. №${oldG}${oldNote ? ` (${oldNote})` : ''} → Стало: гар. №${newG}${newNote ? ` (${newNote})` : ''}`
+        );
         saveData();
         closeEditGarageModal();
         renderGaragesBaseTable();
@@ -3900,11 +4178,13 @@
     async function deleteGarageFromBase(garage) {
         if (!requireAdminAuth()) return;
         const key = normalizeCode(garage);
+        const oldNote = garagesMap[key] || '';
         const confirmFn = I18N[currentLang]?.deleteGarageConfirmText || I18N.ru.deleteGarageConfirmText;
         const confirmed = await openDeleteConfirmModal(confirmFn(key));
         if (!confirmed) return;
         delete garagesMap[key];
         garagesOrder = garagesOrder.filter(g => g !== key);
+        recordAccountAudit('garages', 'Удалён самосвал из базы', `Гар. №${key}${oldNote ? ` (${oldNote})` : ''}`);
         saveData();
         renderGaragesBaseTable();
         renderQueueEntryTable();
@@ -4161,6 +4441,11 @@
                 isEdited: false,
                 history: [{ action: 'Создано', user: currentOperator, at: now, summary: `Рейсов: ${r.trips}, ${shift}, ${formatDateRu(date)}, гар. №${r.garage}, таб. №${r.tabel}` }]
             });
+            recordAccountAudit(
+                'trips',
+                'Добавлены рейсы (по списку)',
+                `Дата: ${formatDateRu(date)}, смена: ${shift}, гар. №${r.garage}, таб. №${r.tabel} (${driversMap[r.tabel] || '—'}), рейсов: ${r.trips}`
+            );
             queueDrafts[r.garage] = { tabel: '', trips: '' };
         });
 
@@ -4259,6 +4544,11 @@
             isEdited: false,
             history: [{ action: 'Создано', user: currentOperator, at: now, summary: `Рейсов: ${trips}, ${shift}, ${formatDateRu(date)}, гар. №${garage}, таб. №${tabel}` }]
         });
+        recordAccountAudit(
+            'trips',
+            'Добавлена запись рейсов',
+            `Дата: ${formatDateRu(date)}, смена: ${shift}, гар. №${garage}, таб. №${tabel} (${driversMap[tabel] || '—'}), рейсов: ${trips}`
+        );
         saveData();
 
         tabelEl.value = '';
@@ -4415,6 +4705,11 @@
         });
 
         recordManualAssignment(newDate, newShift, newGarage, newTabel);
+        recordAccountAudit(
+            'trips',
+            'Изменена запись рейсов',
+            `Было: гар. №${prevGarage || '—'}, таб. №${prevTabel}, ${formatDateRu(prevDate)}, ${prevShift}, рейсов ${prevTrips} → Стало: гар. №${newGarage}, таб. №${newTabel}, ${formatDateRu(newDate)}, ${newShift}, рейсов ${newTrips}${customReason ? ` (${customReason})` : ''}`
+        );
         saveData();
         closeEditModal();
         renderAdminTable();
@@ -4458,9 +4753,17 @@
 
     async function deleteTrip(id) {
         if (!requireAdminAuth()) return;
+        const item = tripsLog.find(r => r.id === id);
         const confirmed = await openDeleteConfirmModal(t('deleteTripConfirmText'));
         if (!confirmed) return;
         tripsLog = tripsLog.filter(r => r.id !== id);
+        if (item) {
+            recordAccountAudit(
+                'trips',
+                'Удалена запись рейсов',
+                `Дата: ${formatDateRu(item.date)}, смена: ${item.shift}, гар. №${normalizeCode(item.garage) || '—'}, таб. №${normalizeCode(item.tabel)}, рейсов: ${item.trips}`
+            );
+        }
         saveData();
         renderAdminTable();
     }
@@ -4673,6 +4976,8 @@
     window.handleAuth = handleAuth;
     window.switchEntryMode = switchEntryMode;
     window.switchAdminTab = switchAdminTab;
+    window.setHistorySubMode = setHistorySubMode;
+    window.renderAccountAuditLog = renderAccountAuditLog;
     window.onShiftOrDateChanged = onShiftOrDateChanged;
     window.rebuildRepeatRows = rebuildRepeatRows;
     window.addEmptyRepeatRow = addEmptyRepeatRow;
@@ -4682,6 +4987,7 @@
     window.stepRepeatTrips = stepRepeatTrips;
     window.saveRepeatTrips = saveRepeatTrips;
     window.setMessagesFilter = setMessagesFilter;
+    window.hideDriverMsgError = hideDriverMsgError;
     window.updateDriverMessageFormState = updateDriverMessageFormState;
     window.sendDriverMessage = sendDriverMessage;
     window.openMessageNoteModal = openMessageNoteModal;
